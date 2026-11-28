@@ -1,0 +1,7 @@
+﻿3D NGV CFD — 23 vanes, SU2 Euler, one periodic passage; exit metal angles 67° / 68° / 70° (intermediate variant, -3°)
+  outlet static pressure (boundary, uniform): 1.523 bar (same as the baseline run in cfd/ngv_3d)
+  The run was quasi-steady between iterations 300 and 600, then became unsteady and diverged at iteration ~1450
+  (growing supersonic region; CFL limit 20, Venkatakrishnan 0.05). Values from the quasi-steady window:
+  passage mass flow 10.10–10.14 g/s -> annulus 0.2329 kg/s, required 0.2571 kg/s -> capacity -9.4 %
+  baseline (70/71/73°) at the same boundary condition: 0.2056 kg/s (-20.0 %) -> +13.3 % for -3° restagger
+  (geometric throat area: +10.8 %). The final variant 66/67/69° was rerun with CFL limit 4 and limiter 0.3 (cfd/ngv_3d_66_67_69).

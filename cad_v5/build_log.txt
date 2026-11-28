@@ -133,3 +133,35 @@
 [19:00:54]   image: v5_2_casing_hidden.png OK
 [19:00:58]   image: v5_3_rotor.png OK
 [19:01:05] ==== Done ====
+[22:07:56] ==== Turbojet v5 (manufacturing model) started ====
+[22:07:56] -- NGV_Stator
+[22:11:28]   material: AISI 304
+[22:11:36]   NGV_Stator -> bodies: 1 | X 173,0..198,0 | Y -35,0..35,0 | Z -35,0..35,0 mm | mass: 0,138 kg
+[22:11:38]   saved: NGV_Stator.SLDPRT
+[22:11:38] -- Assembly
+[22:12:22]   added + fixed: Shaft-1
+[22:12:23]   added + fixed: Spinner_Nut-1
+[22:12:24]   added + fixed: Rear_Nut-1
+[22:12:25]   added + fixed: Front_Shim-1
+[22:12:26]   added + fixed: Rear_Spacer-1
+[22:12:26]   added + fixed: Bearings-1
+[22:12:27]   added + fixed: Circlips_Spring-1
+[22:12:28]   added + fixed: Compressor_Impeller-1
+[22:12:29]   added + fixed: Turbine-1
+[22:12:30]   added + fixed: Compressor_Cover-1
+[22:12:31]   added + fixed: Diffuser-1
+[22:12:32]   added + fixed: Shaft_Tunnel-1
+[22:12:33]   added + fixed: Combustor-1
+[22:12:34]   added + fixed: NGV_Stator-1
+[22:12:35]   added + fixed: Outer_Casing-1
+[22:12:35]   added + fixed: Nozzle-1
+[22:12:37]   added + fixed: Tail_Cone-1
+[22:12:37]   added + fixed: Fuel_Oil_Lines-1
+[22:12:38]   added + fixed: Glow_Plug-1
+[22:13:34]   assembly saved: Turbojet_Assembly_v5.SLDASM
+[22:13:36]   total mass: 1,812 kg
+[22:13:42]   interference count: 0
+[22:13:46]   image: v5_1_outside.png OK
+[22:13:49]   image: v5_2_casing_hidden.png OK
+[22:13:54]   image: v5_3_rotor.png OK
+[22:14:07] ==== Done ====

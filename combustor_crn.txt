@@ -1,0 +1,61 @@
+COMBUSTOR REACTOR NETWORK — TJ-100, Cantera 3.2.0, nDodecane_Reitz.yaml (100 species)
+  PZ/SZ/DZ air shares 30/20/50 %, effective volumes 50 %, fuel vaporised at 500 K; adiabatic, ideal mixing
+
+  100 %      Jet A-1           done: exit 1081 K, η 98.17 %
+  100 %      50/50 HEFA blend  done: exit 1081 K, η 98.22 %
+  100 %      HEFA-SPK 100 %    done: exit 1081 K, η 98.27 %
+  idle 67 %  Jet A-1           done: exit 977 K, η 97.27 %
+  idle 67 %  50/50 HEFA blend  done: exit 977 K, η 97.33 %
+  idle 67 %  HEFA-SPK 100 %    done: exit 977 K, η 97.39 %
+
+  100 %: P3 2.45 bar, T3 405 K, air 0.2525 kg/s, cycle TIT 1000 K
+                                                      Jet A-1   50/50 HEFA blend     HEFA-SPK 100 %
+  surrogate (mol: n-C12H26 / benzene)             0.66 / 0.34        0.81 / 0.19        1.00 / 0.00
+  primary zone T (K)                                     2044               2044               2043
+  primary zone residence time (ms)                       0.39               0.39               0.39
+  secondary zone T (K)                                   1618               1618               1617
+  exit T, adiabatic (K)                                  1081               1081               1081
+  combustion efficiency (%)                             98.17              98.22              98.27
+  exit CO (ppm)                                          1449               1407               1366
+  exit unburnt hydrocarbons (ppm)                         2.2                2.3                2.5
+  NO estimate, thermal (ppm)                             10.1                9.7                9.4
+  stick-exit φ (stick air) / pocket T (K)         2.61 / 1321        2.62 / 1321        2.63 / 1320
+  rich pocket residence time (ms)                       0.018              0.018              0.018
+  rich pocket acetylene C2H2 (ppm)                       1802               1896               1981
+  rich pocket PAH A2+A3+A4 (ppm)                        17.22               5.07               0.00
+
+  idle 67 %: P3 1.53 bar, T3 343 K, air 0.1477 kg/s, cycle TIT 895 K
+                                                      Jet A-1   50/50 HEFA blend     HEFA-SPK 100 %
+  surrogate (mol: n-C12H26 / benzene)             0.66 / 0.34        0.81 / 0.19        1.00 / 0.00
+  primary zone T (K)                                     1891               1890               1890
+  primary zone residence time (ms)                       0.45               0.45               0.45
+  secondary zone T (K)                                   1483               1482               1482
+  exit T, adiabatic (K)                                   977                977                977
+  combustion efficiency (%)                             97.27              97.33              97.39
+  exit CO (ppm)                                          1958               1903               1850
+  exit unburnt hydrocarbons (ppm)                        10.4               11.2               11.9
+  NO estimate, thermal (ppm)                              2.1                2.0                2.0
+  stick-exit φ (stick air) / pocket T (K)         2.42 / 1219        2.43 / 1220        2.43 / 1221
+  rich pocket residence time (ms)                       0.021              0.021              0.021
+  rich pocket acetylene C2H2 (ppm)                        692                729                763
+  rich pocket PAH A2+A3+A4 (ppm)                         4.33               1.30               0.00
+
+  Lean blow-out of the primary zone at idle 67 % (fuel reduced at constant air, same PZ volume)
+    Jet A-1           operating PZ φ 0.81; still burning at 70 % fuel (φ 0.56); margin ≥ 30 % fuel reduction
+    50/50 HEFA blend  operating PZ φ 0.81; still burning at 70 % fuel (φ 0.57); margin ≥ 30 % fuel reduction
+    HEFA-SPK 100 %    operating PZ φ 0.81; still burning at 70 % fuel (φ 0.57); margin ≥ 30 % fuel reduction
+
+  Interpretation:
+  - Chemistry is fast compared with the residence time (PZ ≈ 0.4 ms): the kinetic combustion efficiency is
+    ≥ 97.3 % for all fuels. The cycle value η_b = 0.90 is therefore dominated by
+    mixing quality, evaporation and liner heat loss, not by chemistry; it stays a conservative assumption.
+  - SAF vs Jet A-1: exit temperature, efficiency and CO are practically equal (CO 1366 vs 1449 ppm at 100 %, 1850 vs 1958 ppm at idle).
+  - Soot precursors in the fuel-rich pockets at the stick exits (PAH A2–A4) with the paraffinic SAF: < 1 % of
+    the Jet A-1 value (C2H2 110 %): the aromatics of Jet A-1 are the main PAH source, consistent
+    with the much lower soot of SAF in engine tests (indicator only, no soot model).
+  - The adiabatic exit temperature is ~80 K above the cycle TIT because the cycle fuel flow contains η_b = 0.90
+    (heat loss, incomplete evaporation/mixing); the network itself burns 97–98 % of the fuel.
+  - CO is high (1400–2000 ppm) because the dilution air freezes CO oxidation — typical for small model-jet combustors.
+  - Lean blow-out: the primary zone still burns at the listed fuel fraction and goes out at the next 5 % step;
+    the margin is the same for all fuels. The real limit is set by evaporation and mixing (test stand).
+  - NO is very low (low pressure ratio, short hot residence time); the estimate is only an order of magnitude.

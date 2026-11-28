@@ -147,6 +147,40 @@ Chronological record of the design work, from the first cycle estimate to the ma
   ECU start/acceleration recalibration, grounding when refuelling. Life-cycle CO2 ≈ −84 % with HEFA from used cooking oil.
 - Test plan: Jet A-1 baseline → 50/50 → 100 %, lean blow-out and cold starts, seal and carbon inspection after 1 h / 5 h.
 
+## 20. Combustor chemical kinetics (reactor network)
+- `combustor_crn.py` (Cantera 3.2, skeletal n-dodecane mechanism, 100 species): primary zone PSR (30 % air), secondary
+  PSR (+20 %), dilution 4 PSRs (+50 %), effective volumes 50 %; fuel vaporised at 500 K. Surrogates with the real H/C:
+  Jet A-1 = n-dodecane + 34 mol% benzene, 50/50 = 19 mol% benzene, HEFA/ATJ = n-dodecane.
+- 100 %: primary zone 2044 K, τ 0.39 ms; **combustion efficiency 98.2–98.3 %**, CO ≈ 1400 ppm (frozen by dilution air),
+  NO ≈ 10 ppm. Idle 67 %: 97.3–97.4 %, CO ≈ 1900 ppm. The cycle value η_b = 0.90 is therefore governed by evaporation,
+  mixing and liner heat loss, not by chemistry.
+- Lean blow-out of the primary zone at idle: still burning with 30 % less fuel (φ 0.57), same for all fuels.
+- Soot precursors in the fuel-rich stick-exit pockets (φ ≈ 2.6 with entrained hot gas): PAH A2–A4 17 ppm (Jet A-1),
+  5 ppm (50/50), ≈ 0 (paraffinic SAF) — the chemistry behind the lower soot of SAF.
+
+## 21. 3D NGV CFD — capacity deficit found and fixed (NGV Rev c)
+- `ngv3d.py`: one NGV passage, 0.78–0.80 M tetrahedra (gmsh OCC loft of the CAD sections, trimmed by the hub/shroud
+  cylinders), SU2 Euler with rotational periodicity; inlet 1000 K / 2.397 bar axial, outlet static pressure uniform.
+- **Finding:** the final v5 NGV (70/71/73°) passed only 0.206 kg/s (−20 % at the uniform design outlet pressure);
+  exit angle 69.9 / 65.0 / 63.4° hub/mid/tip. The 2D sections had hidden this: the hub section choked at 79 % of its
+  share and the span integration balanced it with the tip (+11 %). Geometric throat check: −11 %.
+- **Root cause:** the NGV flow path (r 19.5–31.0 mm, 18.24 cm²) is 10 % smaller than the meanline turbine annulus
+  (r 19.3–31.9, 20.27 cm²). For the design mass flow and swirl (Cθ2 427 m/s, i.e. turbine work) the NGV exit needs an
+  11 % higher axial velocity → exit flow angle **≈ 61°**, not 64.3°. Retwisting the vane therefore restores capacity
+  without losing turbine work.
+- Effect if left unfixed (`ngv_capacity_effect.py`, engine re-matched): −10 % capacity → 82 N, idle surge margin 10.6 %;
+  −15 % → 74 N, idle surge margin 5.9 %.
+- 2D check at the hub (66° / 67.5°): opening the hub section alone does not help (choked, exit angle collapses to 54–58°).
+- **Fix (Rev c): metal exit angles 66 / 67 / 69°** (−4° everywhere). Geometric throat 8.03 → 9.17 cm² (+1.6 % vs the
+  requirement). 3D Euler at the same boundary condition: −3° variant −9.4 %, **−4° variant −4.1 %** (baseline −20 %),
+  exit angle 64.1 / 59.9 / 57.8° hub/mid/tip (mass average 59.9°, target ≈ 61°); part of the remaining deficit is the
+  bias of the uniform outlet pressure (hub backflow, unsteady beyond ~1300 iterations; result taken at 1200).
+  CAD v5 NGV rebuilt (assembly 1.812 kg, 0 interferences), STEP, drawing sheet 12 updated.
+- Swirl at the rotor inlet is ~4–8 % below the design value → mid-span rotor incidence ≈ −6° (metal 37.3°); turbine
+  blades tolerate negative incidence well, so the rotor is kept.
+- First engine test: compare measured thrust/EGT/speed with the off-design model; if the capacity is still short,
+  the NGV vanes can be opened another 1° (+3 % area).
+
 ---
 
 ## Status
@@ -158,7 +192,9 @@ be done on a computer:
    O-ring stiffness measurement, tip-clearance setting, assembled-rotor balancing.
 3. First-run programme: cold motoring → ignition → idle 67 % → stepwise to 100 % (dwell-free bands in the ECU);
    afterwards the SAF programme of `saf_results.txt`.
-4. Optional analyses: 3D turbine stage CFD, compressor URANS, combustion CFD.
+4. Optional analyses still open: 3D NGV+rotor stage CFD with a mixing plane and radial-equilibrium outlet (would remove
+   the outlet bias of `ngv3d.py`), compressor URANS, spray combustion CFD. Done since: 3D NGV passage (Euler),
+   combustor reactor network, SAF assessment.
 
 ## Sources (Whittle WU)
 - [Power Jets WU — Wikipedia](https://en.wikipedia.org/wiki/Power_Jets_WU)

@@ -96,7 +96,23 @@ def main():
     out("\nNGV, final version (23 vanes, axial chord 8.0 mm, metal exit angle 70 / 71 / 73° hub / mid / tip)")
     out(f"  throat o: hub {o2[0]:.3f}, mid {np.interp(25.25, rr, o2):.3f}, tip {o2[-1]:.3f} mm")
     out(f"  geometric throat area {A_new*1e4:.3f} cm² -> capacity {m_new:.4f} kg/s -> ratio {m_new/mg:.3f}")
-    out("  (2D RANS of the final NGV: flow 65.1 / 64.6 / 64.4°, span-integrated capacity −1.4 %)")
+    out("  (2D RANS sections: flow 65.1 / 64.6 / 64.4°; the hub section choked at 79 % of its share, which the span")
+    out("   integration had balanced with the tip; 3D Euler (ngv3d.py): annulus capacity well below the requirement)")
+
+    # ---------------- retwisted NGV (v5c): annulus-consistent exit angle
+    # The NGV flow path (r 19.5–31.0, 18.24 cm²) is 10 % smaller than the meanline turbine annulus (r 19.3–31.9,
+    # 20.27 cm²). Same mass flow and same swirl Cθ2 (turbine work) need an 11 % higher axial velocity at the NGV exit,
+    # i.e. an exit flow angle of ≈ 61° instead of 64.3°.
+    A_ngv_ann = math.pi * (0.031 ** 2 - 0.0195 ** 2)
+    Ca_ngv = mg / (tr["rho2"] * A_ngv_ann)
+    a_req = math.degrees(math.atan(tr["v2"] / Ca_ngv))
+    out(f"\nAnnulus check: NGV annulus {A_ngv_ann*1e4:.2f} cm² vs meanline turbine annulus {tr['A']*1e4:.2f} cm² -> NGV exit "
+        f"Ca {Ca_ngv:.0f} m/s (meanline {tr['Ca']:.0f}); exit flow angle for Cθ2 = {tr['v2']:.0f} m/s: {a_req:.1f}°")
+    A_c, o4 = ngv_area(8.0, [(19.0, 66.0), (25.25, 67.0), (31.5, 69.0)], rr)
+    m_c = Cd * A_c * P03 / math.sqrt(1000.0) * Phi(P03 / p2)
+    out("NGV v5c (retwisted, metal exit angle 66 / 67 / 69°, otherwise unchanged)")
+    out(f"  throat o: hub {o4[0]:.3f}, mid {np.interp(25.25, rr, o4):.3f}, tip {o4[-1]:.3f} mm")
+    out(f"  geometric throat area {A_c*1e4:.3f} cm² -> capacity {m_c:.4f} kg/s -> ratio {m_c/mg:.3f}")
 
     # ---------------- rotor: 40 blades, hub/mid/tip sections, cx 7.6, t 1.0, passage r 20.0–31.9
     sec = [(19.0, 46.1, -51.7), (25.6, 37.3, -57.7), (31.9, 21.0, -64.9)]

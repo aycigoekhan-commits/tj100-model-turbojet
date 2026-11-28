@@ -115,19 +115,19 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
   <div class="main">
     <span class="eyebrow">Design review · manufacturing readiness</span>
     <h1>TJ-100 model turbojet: prototype design review</h1>
-    <p>100 N class model turbojet with radial compressor (103 470 rpm, 0.2525 kg/s, PR 2.47, TIT 1000 K). The 8 blocking and 6 major findings of Rev A were addressed in the v5 manufacturing model; this revision shows how each was closed and lists the remaining verification steps.</p>
+    <p>100 N class model turbojet with radial compressor (103 470 rpm, 0.2525 kg/s, PR 2.47, TIT 1000 K). The 8 blocking and 6 major findings of Rev A were addressed in the v5 manufacturing model; this revision shows how each was closed and lists the remaining verification steps. Rev D adds the 3D NGV check (capacity deficit found and fixed: NGV Rev c), the combustor chemistry check and the SAF assessment.</p>
   </div>
   <div class="meta">
     <div><b>Document</b><span>TJ-100-DR-01</span></div>
-    <div><b>Revision</b><span>C</span></div>
+    <div><b>Revision</b><span>D</span></div>
     <div><b>Date</b><span>28.11.2026</span></div>
-    <div><b>CAD status</b><span>v5b · 19 parts · 1.81 kg</span></div>
+    <div><b>CAD status</b><span>v5c · 19 parts · 1.81 kg</span></div>
   </div>
 </header>
 
 <section>
   <div class="verdict ok">
-    <span class="label">Verdict (Rev C)</span>
+    <span class="label">Verdict (Rev D)</span>
     <p class="big">The manufacturing package can go to the workshop. Parts can be assembled, load paths are defined, drawings are dimensioned and toleranced.</p>
     <p>Before cutting metal, a qualified mechanical engineer should sign the drawings, and a foundry should be consulted for the turbine. The pre-run verification steps (spin test, O-ring stiffness measurement, balancing) are listed below; they can only be done once the parts exist.</p>
   </div>
@@ -263,12 +263,24 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
         <dt>Result</dt><dd>Integrated over the span, the rotor section CFDs are ≈ 2 % below the required capacity (tip deficit balanced by the hub). Off-design model updated with η_c 0.73: <b>99.8 N</b> at 1000 K, TSFC 166 g/(N·h); 34 N at the 67 % idle with ≈ 18 % surge margin.</dd>
       </dl>
     </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">N6</span><h3>NGV capacity deficit (3D)</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Finding</dt><dd>3D Euler of one NGV passage: the 70/71/73° NGV passed only 0.206 kg/s (−20 %). The 2D sections had hidden it (hub choked at 79 %, balanced by the tip in the span integration). Root cause: the NGV annulus (r 19.5–31.0) is 10 % smaller than the meanline turbine annulus, so the design swirl needs an exit flow angle of ≈ 61°, not 64.3°. Unfixed, −15 % capacity would leave only ≈ 6 % surge margin at idle.</dd>
+        <dt>Fix</dt><dd>Vanes retwisted to <b>66 / 67 / 69°</b> (NGV Rev c): geometric throat 8.03 → 9.17 cm² (+1.6 % vs requirement), 3D Euler at the same boundary −4.1 % instead of −20 % (the uniform outlet pressure biases it low), exit angle 59.9° (target ≈ 61°), rotor incidence ≈ −6° (tolerable). CAD, STEP and drawing sheet 12 updated. Confirm with measured thrust/EGT in the first run; another 1° opening gives +3 % if needed.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">N7</span><h3>Combustor chemistry and SAF</h3><span class="chip ok">Checked</span></div>
+      <dl>
+        <dt>Result</dt><dd>Reactor network (Cantera): kinetic combustion efficiency 98 % (100 %) / 97 % (idle), CO 1400–2000 ppm (frozen by dilution), primary-zone blow-out margin ≥ 30 % fuel. SAF (HEFA/ATJ, 50/50 blend): no geometry change, thrust unchanged, fuel volume +3.5 %, PAH soot precursors ≈ 0; FKM/PTFE in the fuel path, keep 5 % oil, recalibrate the ECU start ramp.</dd>
+      </dl>
+    </article>
   </div>
 </section>
 
 <section>
-  <h2>Critical tolerances on the drawings (summary)</h2>
-  <div class="tbl">
+  <h2>Critical tolerances on the drawings (summary)</h2>  <div class="tbl">
     <table>
       <thead><tr><th>Feature</th><th>Value</th><th>Reason</th></tr></thead>
       <tbody>
@@ -311,7 +323,9 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
       <tbody>
         <tr><td>Compressor</td><td class="num">PR 2.47 · η 0.73</td><td>Meanline, 3D Euler, hex RANS</td></tr>
         <tr><td>Performance</td><td class="num">≈ 100 N @ 1000 K · TSFC 166 g/(N·h)</td><td>Off-design matching (η_c 0.73)</td></tr>
-        <tr><td>NGV</td><td class="num">Flow 64.4–65.1° · capacity −1.4 %</td><td>2D RANS, 3 sections</td></tr>
+        <tr><td>NGV (Rev c)</td><td class="num">66/67/69° · throat 9.17 cm² (+1.6 %)</td><td>Throat geometry, 3D Euler passage</td></tr>
+        <tr><td>Combustor</td><td class="num">Kinetic η 97–98 % · PZ blow-out margin ≥ 30 % fuel</td><td>Cantera reactor network</td></tr>
+        <tr><td>SAF</td><td class="num">No geometry change · fuel volume +3.5 %</td><td>Cycle + off-design + kinetics</td></tr>
         <tr><td>Turbine vibration</td><td class="num">Stationary excitations ≥ 12 % away</td><td>Campbell, final stator layout</td></tr>
         <tr><td>Impeller strength</td><td class="num">SF 1.93 (yield)</td><td>FEA, with hub boss</td></tr>
         <tr><td>Turbine strength</td><td class="num">SF 1.48 (incl. thermal)</td><td>FEA, Inconel 713C</td></tr>
@@ -322,5 +336,5 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
   </div>
 </section>
 
-<footer>TJ-100-DR-01 Rev C · Of the 14 findings in Rev A, 12 were closed by CAD/analysis and 2 are procurement decisions; 5 further findings raised during the revisions (EO6, idle, NGV turning, EO12, performance) were closed. The review is based on computer design and analysis; the drawings should be approved by a qualified mechanical engineer before manufacture.</footer>
+<footer>TJ-100-DR-01 Rev D · Of the 14 findings in Rev A, 12 were closed by CAD/analysis and 2 are procurement decisions; 7 further findings raised during the revisions (EO6, idle, NGV turning, EO12, performance, 3D NGV capacity, combustor/SAF) were closed or checked. The review is based on computer design and analysis; the drawings should be approved by a qualified mechanical engineer before manufacture.</footer>
 </div>

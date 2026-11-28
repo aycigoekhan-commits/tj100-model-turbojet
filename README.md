@@ -53,6 +53,9 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | `offdesign.py` | Engine matching and off-design performance |
 | `combustor.py` | Combustor air split and hole sizing |
 | `saf_fuel.py` | Sustainable aviation fuel (SAF) assessment: Jet A-1 vs HEFA/ATJ blends → `saf_results.txt` |
+| `combustor_crn.py` | Combustor chemical reactor network (Cantera): combustion efficiency, CO, NO, lean blow-out, soot precursors, Jet A-1 vs SAF → `combustor_crn.txt` |
+| `ngv3d.py` | 3D NGV passage CFD (gmsh + SU2 Euler, rotational periodicity): spanwise exit angle, capacity → `cfd/ngv_3d*/` |
+| `ngv_capacity_effect.py` | Engine re-matching with reduced NGV capacity (thrust, surge margin) |
 | `manufacturing_calcs.py` | Rotor clamping, O-ring mounts, tolerance chain, balancing |
 | `manufacturing_drawings.py` | Dimensioned manufacturing drawings (PDF) generated from the CAD script (set `DRAWING_PNG=1` for PNG previews) |
 | `build_turbojet_v5.ps1` + `sw_lib.ps1` | CAD v5 via SolidWorks COM automation (PowerShell) |
@@ -63,7 +66,7 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 All code, comments, outputs, file names and documents are in English (only the SolidWorks material names come from the Turkish-language SolidWorks material library).
 ## Reproducing
 
-- **Python 3.11+**: `pip install numpy scipy matplotlib gmsh`
+- **Python 3.11+**: `pip install numpy scipy matplotlib gmsh cantera`
 - **SU2 8.6.0** (CFD): [github.com/su2code/SU2/releases](https://github.com/su2code/SU2/releases) → `tools/su2/bin/SU2_CFD.exe`
   (not included).
 - **SolidWorks** (CAD scripts; tested with 2027 Student): `powershell -File build_turbojet_v5.ps1`
@@ -96,15 +99,21 @@ All code, comments, outputs, file names and documents are in English (only the S
   (SAF lubricity is lower), recalibrate the ECU start ramp and acceleration limit, ground the tank when refuelling.
 - Fuel properties are typical literature values; the test plan in `saf_results.txt` (Jet A-1 → 50/50 → 100 %) has to
   confirm them on the test stand.
+- Chemical kinetics (`combustor_crn.py`, n-dodecane/benzene surrogates with the real H/C ratio): combustion efficiency
+  97–98 % for all fuels, CO and lean blow-out margin unchanged, soot precursors (PAH) in the fuel-rich vaporiser-exit
+  pockets drop from ≈ 17 ppm (Jet A-1) to ≈ 5 ppm (50/50) and ≈ 0 (neat paraffinic SAF).
 
 ## Known limitations
 
-- The NGV was designed from 2D sections; flow at the hub is locally supersonic. 3D redistribution has to be confirmed by
-  measured thrust and exhaust temperature in the first test.
+- NGV capacity: the 3D Euler check (`ngv3d.py`) found a 20 % capacity deficit of the 70/71/73° NGV (annulus 10 % smaller
+  than the meanline turbine annulus); the vanes were retwisted to 66/67/69° (Rev c, geometric throat +14 %). The 3D
+  outlet boundary (uniform static pressure) is biased, so the capacity has to be confirmed by measured thrust, speed
+  and EGT in the first test (see `ngv_capacity_effect.py` for the sensitivity).
 - The compressor RANS did not fully converge (mass-flow balance 2–7 %); efficiency is consistent at 0.72–0.74 over three
   operating points.
 - O-ring bearing-mount stiffness is estimated (0.5–2×10⁶ N/m) and should be measured at assembly.
-- No combustion CFD or full-engine 3D CFD.
+- No combustion CFD or full-engine 3D CFD; the combustor is checked with a chemical reactor network
+  (`combustor_crn.py`) and the NGV with an inviscid 3D passage model.
 
 ## How it was made
 

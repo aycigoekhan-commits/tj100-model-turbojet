@@ -1,0 +1,10 @@
+                                                    CFD (SU2 RANS)  meanline / design
+  Inlet (relative) flow angle β2                             -0.0°  0.0° (boundary condition)
+  Incidence (relative to metal 0.0°)                         +0.0°  
+  Meanline reaction (at this radius)                           nan  
+  Exit (relative) flow angle β3 (0.5 cx down)                 53.9°  64.3°
+  Deviation (from metal 66.0°)                              -12.1°  
+  Passage mass flow (per unit height)                0.74 kg/(s·m)  0.81
+  Total-pressure loss coefficient Y                          0.174  typical 0.05–0.15
+  Outlet static pressure                                 0.699 bar  1.168 (boundary condition)
+  Max. Mach                                                   2.20  

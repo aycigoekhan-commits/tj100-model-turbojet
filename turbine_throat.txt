@@ -9,7 +9,13 @@ NGV, first version (23 vanes, axial chord 5.2 mm, exit metal angle 66.3°)
 NGV, final version (23 vanes, axial chord 8.0 mm, metal exit angle 70 / 71 / 73° hub / mid / tip)
   throat o: hub 2.191, mid 3.055, tip 3.860 mm
   geometric throat area 8.032 cm² -> capacity 0.2289 kg/s -> ratio 0.890
-  (2D RANS of the final NGV: flow 65.1 / 64.6 / 64.4°, span-integrated capacity −1.4 %)
+  (2D RANS sections: flow 65.1 / 64.6 / 64.4°; the hub section choked at 79 % of its share, which the span
+   integration had balanced with the tip; 3D Euler (ngv3d.py): annulus capacity well below the requirement)
+
+Annulus check: NGV annulus 18.24 cm² vs meanline turbine annulus 20.27 cm² -> NGV exit Ca 237 m/s (meanline 213); exit flow angle for Cθ2 = 427 m/s: 61.0°
+NGV v5c (retwisted, metal exit angle 66 / 67 / 69°, otherwise unchanged)
+  throat o: hub 2.521, mid 3.482, tip 4.398 mm
+  geometric throat area 9.170 cm² -> capacity 0.2613 kg/s -> ratio 1.016
 
 Rotor (40 blades)
   throat o: hub 1.914, mid 2.346, tip 2.540 mm
