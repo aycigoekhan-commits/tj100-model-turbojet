@@ -1,0 +1,117 @@
+SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
+============================================================================================================
+1. Fuel properties (typical values; use the batch certificate for a real test)
+                                               Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
+  density at 15 °C (kg/L)                        0.800             0.778             0.757             0.758
+  lower heating value (MJ/kg)                    43.20             43.64             44.10             43.90
+  energy per litre (MJ/L)                        34.56             33.97             33.38             33.28
+  hydrogen mass fraction (%)                      13.8              14.5              15.3              15.3
+  stoichiometric f/a ratio                      0.0682            0.0675            0.0667            0.0667
+  aromatics (vol %)                               17.0               8.5               0.0               0.0
+  viscosity at -20 °C (cSt)                        3.8               3.8               3.9               4.8
+  flash point (°C)                                  42                44                45                48
+  T10 / final boiling point (°C)               170/255           168/262           165/270           178/250
+  freezing point (°C)                              -50               -52               -55               -75
+
+2. Engine performance
+  a) cycle design point (cycle.py inputs: PR 2.5, TIT 1000 K, F = 100 N)
+                                               Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
+  fuel/air ratio f                             0.01819           0.01800           0.01781           0.01789
+  fuel flow (g/s)                                4.594             4.548             4.501             4.521
+  TSFC (g/(N·h))                                 165.4             163.7             162.0             162.8
+  TSFC change                                   +0.0 %            -1.0 %            -2.0 %            -1.6 %
+
+  b) operating line, same geometry, η_c peak 0.73 (offdesign.py) — ECU holds the speed
+  100 % (103470 rpm)                           Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
+  thrust (N)                                      99.8              99.8              99.8              99.8
+  TIT (K)                                         1000              1000              1000              1000
+  EGT (K)                                          897               898               898               898
+  fuel mass flow (g/s)                           4.577             4.532             4.485             4.505
+  fuel volume flow (mL/min)                      343.3             349.3             355.4             356.6
+  volume flow change                            +0.0 %            +1.7 %            +3.5 %            +3.9 %
+  TSFC (g/(N·h))                                 165.2             163.5             161.8             162.6
+  surge margin (%)                                25.9              26.0              26.0              26.0
+
+  idle 67 % (69325 rpm)                        Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
+  thrust (N)                                      33.8              33.8              33.8              33.8
+  TIT (K)                                          895               895               896               895
+  EGT (K)                                          847               847               848               848
+  fuel mass flow (g/s)                           2.479             2.454             2.428             2.439
+  fuel volume flow (mL/min)                      185.9             189.1             192.5             193.1
+  volume flow change                            +0.0 %            +1.7 %            +3.5 %            +3.9 %
+  TSFC (g/(N·h))                                 264.3             261.7             259.0             260.2
+  surge margin (%)                                18.5              18.6              18.6              18.6
+
+  c) combustion gas at 100 %, ~900 K           Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
+  cp (J/kg K)                                   1153.0            1153.9            1154.9            1155.0
+  R (J/kg K)                                    286.99            287.25            287.53            287.53
+  γ                                             1.3314            1.3314            1.3315            1.3314
+  cp·T·(1-π^-R/cp) change*                      +0.0 %            +0.1 %            +0.2 %            +0.2 %
+
+  * turbine specific work at the same expansion ratio (~1.87): the water-richer SAF exhaust gives slightly more
+    work per kg gas, so the real SAF engine runs at a marginally lower TIT for the same speed. The effect is
+    below 0.5 % and is not included in the operating-line numbers above (cycle uses fixed cp_g, γ_g).
+
+3. Combustor (combustor.py air split, primary zone = vaporiser air 10 % + primary holes 15 %)
+                                               Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
+  primary-zone φ at 100 %                        1.063             1.064             1.065             1.070
+  overall φ at 100 %                             0.266             0.266             0.266             0.267
+  primary-zone φ at idle 67 %                    0.984             0.985             0.986             0.991
+  overall φ at idle 67 %                         0.246             0.246             0.247             0.248
+  fuel per stick at 100 % (mL/min)               57.21             58.21             59.24             59.43
+  needle velocity Ø0.8 at 100 % (m/s)              1.90              1.93              1.96              1.97
+  needle velocity Ø0.8 at idle (m/s)              1.03              1.05              1.06              1.07
+
+  - Equivalence ratios are practically unchanged (+0.2 % at idle): SAF needs ~2 % less fuel mass, but its
+    higher hydrogen content also needs ~2 % more air per kg fuel (heat released per kg of air is nearly the same).
+    Primary zone stays near stoichiometric (φ ≈ 1.0–1.07); lean blow-out margin is unchanged in this model.
+    Check on the test stand: lowest stable speed with each fuel.
+  - Paraffinic SAF burns with far fewer soot particles (no aromatics): less carbon on the liner, the vaporiser
+    sticks and the turbine; flame radiation to the liner walls is lower, so liner temperatures fall slightly.
+  - Boiling range is similar (T10 165–178 °C vs 170 °C), so vaporisation in the sticks is unchanged. HEFA ends
+    a little higher (FBP ~270 °C): watch for carbon deposits at the stick exits after the first runs.
+  - The hole sizes of combustor.py do not need to change; air split and geometry are fuel-independent.
+
+4. Fuel system
+  Jet A-1            pump volume flow at 100 %:  343.3 mL/min (+0.0 %), oil delivered with 5 % premix: 17.16 mL/min
+  50/50 HEFA blend   pump volume flow at 100 %:  349.3 mL/min (+1.7 %), oil delivered with 5 % premix: 17.46 mL/min
+  HEFA-SPK 100 %     pump volume flow at 100 %:  355.4 mL/min (+3.5 %), oil delivered with 5 % premix: 17.77 mL/min
+  ATJ-SPK 100 %      pump volume flow at 100 %:  356.6 mL/min (+3.9 %), oil delivered with 5 % premix: 17.83 mL/min
+  - Volume flow rises only ~3–4 % with neat SAF: the gear pump and the ECU pump-voltage range are sufficient.
+    The ECU holds the speed in closed loop; only the open-loop start ramp and the acceleration limit (pump
+    voltage vs. speed) need a new calibration run, otherwise starts and accelerations are ~3 % leaner.
+  - Seals: low-aromatic fuel makes nitrile (NBR) seals shrink and leak, especially after they had swollen in
+    Jet A-1. TJ-100 already uses FKM (Viton) O-rings in the bearing seats; the pump, solenoid valves, filter
+    and tank clunk must also be FKM or PTFE. Use PTFE or fuel-rated tubing (e.g. Tygon F-4040-A), not PVC/NBR.
+  - Lubricity: neat paraffinic SAF has noticeably poorer lubricity than Jet A-1 (no sulphur/polar compounds).
+    The 5 % turbine-oil premix (synthetic ester, MIL-PRF-23699 type) restores it for the pump gears and the
+    bearings. Keep 5 %; do not reduce the oil share with SAF.
+  - Miscibility check before the first run: mix the oil and the SAF in a glass jar, keep it 24 h at 0–5 °C and
+    look for haze or separation.
+  - Electrical conductivity of neat SAF is very low: ground the tank and the refuelling can when transferring fuel.
+  - Approval context: ASTM D7566 currently allows up to 50 % SAF in aviation turbine fuel; 100 % SAF is in
+    testing for manned aviation. For an experimental model engine no fuel approval is needed, but the 50/50
+    blend must keep ≥ 8 vol% aromatics (blend here: 8.5 %).
+
+5. CO2 emissions at 100 % (one hour of running)
+  Jet A-1            fuel 16.48 kg/h, tailpipe CO2  52.0 kg/h (+0.0 %)
+  50/50 HEFA blend   fuel 16.31 kg/h, tailpipe CO2  51.1 kg/h (-1.8 %)
+  HEFA-SPK 100 %     fuel 16.14 kg/h, tailpipe CO2  50.1 kg/h (-3.7 %)
+  ATJ-SPK 100 %      fuel 16.22 kg/h, tailpipe CO2  50.3 kg/h (-3.3 %)
+  Life-cycle (well-to-wake, CORSIA defaults): fossil 89.0 g CO2e/MJ, HEFA from used cooking oil 13.9 g CO2e/MJ
+    Jet A-1 63.4 kg CO2e/h | 50/50 blend ≈ 36.6 kg CO2e/h (-42.2 %) | HEFA-UCO 100 % 9.9 kg CO2e/h (-84.4 %)
+  The life-cycle saving depends on the feedstock and the producer's certified value (ATJ and other HEFA
+  feedstocks are typically between these numbers); the tailpipe CO2 is almost the same for all fuels.
+
+6. Conclusion
+  - TJ-100 can run on SAF without geometry changes. At design speed: thrust 99.8 N vs 99.8 N, fuel mass -2.0 %, volume +3.5 %, TIT/EGT unchanged.
+  - Required changes: FKM/PTFE in the whole fuel path, ECU start/acceleration recalibration, keep 5 % oil.
+  - Benefits: less soot and carbon deposits, cleaner exhaust, lower life-cycle CO2.
+
+  Test plan (after the Jet A-1 baseline runs of the new engine):
+   1. Jet A-1 baseline: thrust, speed, EGT, fuel mass flow (scale), pump voltage, idle stability, start count.
+   2. 50/50 HEFA blend: same points; then lowest stable speed (lean blow-out) and 3 cold starts.
+   3. 100 % HEFA (or ATJ): same points; recalibrate the ECU start ramp and acceleration limit.
+   4. After 1 h and 5 h on SAF: inspect O-rings, pump and tubing for leaks/shrinkage; liner, sticks and
+      turbine for carbon; bearing condition.
+   Expected: thrust within ±1 %, fuel mass flow ~-2 %, volume flow ~+3 %, EGT within ±10 K.

@@ -52,8 +52,9 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | `rotordynamics.py`, `rotor_options.py`, `bearings.py` | Rotordynamics, shaft options, bearing life |
 | `offdesign.py` | Engine matching and off-design performance |
 | `combustor.py` | Combustor air split and hole sizing |
+| `saf_fuel.py` | Sustainable aviation fuel (SAF) assessment: Jet A-1 vs HEFA/ATJ blends → `saf_results.txt` |
 | `manufacturing_calcs.py` | Rotor clamping, O-ring mounts, tolerance chain, balancing |
-| `manufacturing_drawings.py` | Dimensioned manufacturing drawings (PDF) generated from the CAD script; `DRAWING_PNG for previews` for English |
+| `manufacturing_drawings.py` | Dimensioned manufacturing drawings (PDF) generated from the CAD script (set `DRAWING_PNG=1` for PNG previews) |
 | `build_turbojet_v5.ps1` + `sw_lib.ps1` | CAD v5 via SolidWorks COM automation (PowerShell) |
 | `build_turbojet.ps1` | v4 layout model (cad_v2) |
 | `build_wu.ps1` | Whittle WU CAD |
@@ -71,10 +72,30 @@ All code, comments, outputs, file names and documents are in English (only the S
   python -X utf8 cycle.py
   python -X utf8 meanline.py
   python -X utf8 hex_compressor.py mesh   # then: run, post
-  python -X utf8 fem_rotor.py carki_v5
+  python -X utf8 fem_rotor.py impeller_v5
   python -X utf8 manufacturing_drawings.py
+  python -X utf8 saf_fuel.py
   ```
 - CFD runs take hours (compressor RANS ≈ 3–4 h on 10 cores).
+
+## Running on SAF
+
+`saf_fuel.py` compares Jet A-1 with a 50/50 HEFA blend, neat HEFA-SPK and neat ATJ-SPK at the same engine geometry
+(cycle + off-design operating line + combustor + fuel system). Results ([`saf_results.txt`](saf_results.txt)):
+
+| at 100 % speed | Jet A-1 | 50/50 HEFA | HEFA 100 % | ATJ 100 % |
+|---|---|---|---|---|
+| Thrust (N) | 99.8 | 99.8 | 99.8 | 99.8 |
+| Fuel mass flow | ref. | −1.0 % | −2.0 % | −1.6 % |
+| Fuel volume flow (pump) | 343 mL/min | +1.7 % | +3.5 % | +3.9 % |
+| TSFC (g/(N·h)) | 165.2 | 163.5 | 161.8 | 162.6 |
+| Life-cycle CO2 (CORSIA defaults, HEFA from used cooking oil) | ref. | ≈ −42 % | ≈ −84 % | feedstock dependent |
+
+- No geometry change is needed; TIT, EGT, surge margin and combustor equivalence ratios are practically unchanged.
+- Required: FKM/PTFE in the whole fuel path (low-aromatic fuel shrinks NBR seals), keep the 5 % oil premix
+  (SAF lubricity is lower), recalibrate the ECU start ramp and acceleration limit, ground the tank when refuelling.
+- Fuel properties are typical literature values; the test plan in `saf_results.txt` (Jet A-1 → 50/50 → 100 %) has to
+  confirm them on the test stand.
 
 ## Known limitations
 

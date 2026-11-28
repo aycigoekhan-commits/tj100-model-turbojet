@@ -138,6 +138,15 @@ Chronological record of the design work, from the first cycle estimate to the ma
   the nose was blunted (x 0.5) and the part now builds; assembly 1.81 kg, 0 interferences.
 - Off-design model with η_c = 0.73: **99.8 N at 1000 K**, TSFC 166 g/(N·h); idle 67 % gives 34 N with ~18 % surge margin.
 
+## 19. Sustainable aviation fuel (SAF)
+- `saf_fuel.py`: Jet A-1 vs 50/50 HEFA blend, neat HEFA-SPK and neat ATJ-SPK, same geometry; cycle, off-design
+  operating line (100 % and idle), combustion-gas properties, combustor equivalence ratios, fuel system, CO2.
+- Result: thrust unchanged (99.8 N), fuel mass −2 %, fuel **volume +3.5 %** (lower density), TSFC 161.8 vs 165.2 g/(N·h);
+  TIT, EGT, surge margin and primary-zone φ practically unchanged (less fuel but higher stoichiometric air need).
+- Changes: FKM/PTFE in the whole fuel path (NBR shrinks in aromatic-free fuel), keep 5 % oil (lower lubricity),
+  ECU start/acceleration recalibration, grounding when refuelling. Life-cycle CO2 ≈ −84 % with HEFA from used cooking oil.
+- Test plan: Jet A-1 baseline → 50/50 → 100 %, lean blow-out and cold starts, seal and carbon inspection after 1 h / 5 h.
+
 ---
 
 ## Status
@@ -147,7 +156,8 @@ be done on a computer:
    608 hybrid P4 bearings, ECU, pump, glow plug, propane start kit).
 2. Post-manufacture verification: CMM, dye-penetrant / X-ray, 120 % spin test of impeller and turbine,
    O-ring stiffness measurement, tip-clearance setting, assembled-rotor balancing.
-3. First-run programme: cold motoring → ignition → idle 67 % → stepwise to 100 % (dwell-free bands in the ECU).
+3. First-run programme: cold motoring → ignition → idle 67 % → stepwise to 100 % (dwell-free bands in the ECU);
+   afterwards the SAF programme of `saf_results.txt`.
 4. Optional analyses: 3D turbine stage CFD, compressor URANS, combustion CFD.
 
 ## Sources (Whittle WU)
