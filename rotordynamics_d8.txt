@@ -1,0 +1,11 @@
+ROTORDYNAMICS — Ø8.0 mm journals, Ø20/Ø14 tube between, bearings x = 54.0 / 179.5 mm
+   bearing stiffness  forward-whirl critical speeds (rpm, % design)
+           2e+05 N/m  mode1: 9,192 (9%), mode2: 9,522 (9%), mode3: 129,622 (125%)
+           5e+05 N/m  mode1: 14,454 (14%), mode2: 14,988 (14%), mode3: 129,931 (126%)
+           1e+06 N/m  mode1: 20,232 (20%), mode2: 21,067 (20%), mode3: 130,444 (126%)
+           2e+06 N/m  mode1: 27,969 (27%), mode2: 29,535 (29%), mode3: 131,459 (127%)
+           5e+06 N/m  mode1: 41,296 (40%), mode2: 45,902 (44%), mode3: 134,398 (130%)
+           1e+07 N/m  mode1: 52,822 (51%), mode2: 63,513 (61%)
+           3e+07 N/m  mode1: 69,026 (67%), mode2: 102,888 (99%)
+           1e+08 N/m  mode1: 78,713 (76%)
+  free-free first bending (forward, at design speed): 83 Hz = 4,955 rpm (5%)

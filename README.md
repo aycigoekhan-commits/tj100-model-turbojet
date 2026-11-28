@@ -4,7 +4,7 @@ Clean-sheet design of a model turbojet with a radial compressor, annular combust
 0D cycle → 1D meanline → CFD (SU2) → FEA and vibration → rotordynamics → manufacturing model with dimensioned drawings.
 Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)** engine.
 
-![Engine](cad_v5/v5_1_dis.png)
+![Engine](cad_v5/v5_1_outside.png)
 
 > **Status:** design and manufacturing package complete; **the engine has not been built or tested.** All results come
 > from calculation and simulation. A real turbojet spins above 100 000 rpm; rotor burst and fire can cause serious injury.
@@ -22,7 +22,7 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | Compressor pressure ratio / efficiency | 2.47 / ≈ 0.73 | structured hex RANS (SU2, k-ω SST) |
 | Specific fuel consumption | 166 g/(N·h) | off-design model |
 | Idle | 67 % (≈ 34 N), surge margin ≈ 18 % | off-design + Campbell |
-| Mass | 1.80 kg (19 parts) | SolidWorks |
+| Mass | 1.81 kg (19 parts) | SolidWorks |
 | Impeller / turbine safety factor to yield | 1.93 / 1.48 (incl. thermal) | in-house FE solver |
 | Bending critical speed | 126 % | Timoshenko beam rotor model |
 
@@ -32,12 +32,11 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 |---|---|
 | [`WORK_SUMMARY.md`](WORK_SUMMARY.md) | Step-by-step log of the whole project (most complete document) |
 | [`design_review.html`](design_review.html) | Manufacturing-readiness design review (Rev C) — download and open in a browser |
-| [`cad_v5/`](cad_v5) | **Current manufacturing model**: SolidWorks parts and assembly, `step/` (STEP AP214), `imalat/TJ-100_manufacturing_drawings.pdf` (20 A3 sheets) |
-| `cad_v2/`, `cad/` | STEP files and images of earlier versions |
+| [`cad_v5/`](cad_v5) | **Current manufacturing model**: SolidWorks parts and assembly, `step/` (STEP AP214), `drawings/TJ-100_manufacturing_drawings.pdf` (20 A3 sheets) |
+| `cad_v2/` | STEP files and images of the v4 layout model (before the manufacturing redesign) |
 | `cad_wu/` | Whittle WU reconstruction (STEP, images) |
 | `cfd/` | CFD result summaries, solver configs and plots (raw meshes/solutions not included) |
 | `fea/` | Stress and Campbell results |
-| `colab/` | Google Colab RANS attempt (tetrahedral mesh; did not converge, kept for reference) |
 
 ### Scripts
 
@@ -46,20 +45,21 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | `cycle.py` | 0D Brayton cycle |
 | `meanline.py` | Compressor, vaned diffuser and turbine meanline design |
 | `compressor_cfd.py`, `compressor_lowspeed.py` | Impeller 3D Euler (gmsh + SU2, rotating frame) |
-| `hex_kompresor.py` | Structured hex mesh generator for the impeller + 3D RANS |
+| `hex_compressor.py` | Structured hex mesh generator for the impeller + 3D RANS |
 | `diffuser_cfd.py`, `cascade.py` | Diffuser, turbine rotor and NGV 2D RANS cascades |
-| `turbin_bogaz.py` | NGV / rotor throat area and flow capacity check |
+| `turbine_throat.py` | NGV / rotor throat area and flow capacity check |
 | `fem_rotor.py`, `campbell.py` | Rotating-part FEA (cyclic symmetry), modal analysis and Campbell diagrams |
-| `rotordinamik.py`, `rotor_secenek.py`, `rulman.py` | Rotordynamics, shaft options, bearing life |
+| `rotordynamics.py`, `rotor_options.py`, `bearings.py` | Rotordynamics, shaft options, bearing life |
 | `offdesign.py` | Engine matching and off-design performance |
-| `yanma.py` | Combustor air split and hole sizing |
-| `imalat_hesaplari.py` | Rotor clamping, O-ring mounts, tolerance chain, balancing |
-| `imalat_resimleri.py` | Dimensioned manufacturing drawings (PDF) generated from the CAD script; `RESIM_DIL=en` for English |
+| `combustor.py` | Combustor air split and hole sizing |
+| `manufacturing_calcs.py` | Rotor clamping, O-ring mounts, tolerance chain, balancing |
+| `manufacturing_drawings.py` | Dimensioned manufacturing drawings (PDF) generated from the CAD script; `DRAWING_PNG for previews` for English |
 | `build_turbojet_v5.ps1` + `sw_lib.ps1` | CAD v5 via SolidWorks COM automation (PowerShell) |
+| `build_turbojet.ps1` | v4 layout model (cad_v2) |
 | `build_wu.ps1` | Whittle WU CAD |
+| `dashboard.py`, `package_for_github.py` | design dashboard image, repository packaging |
 
-Script comments and console output are in Turkish; documentation and drawings are in English.
-
+All code, comments, outputs, file names and documents are in English (only the SolidWorks material names come from the Turkish-language SolidWorks material library).
 ## Reproducing
 
 - **Python 3.11+**: `pip install numpy scipy matplotlib gmsh`
@@ -70,9 +70,9 @@ Script comments and console output are in Turkish; documentation and drawings ar
   ```
   python -X utf8 cycle.py
   python -X utf8 meanline.py
-  python -X utf8 hex_kompresor.py mesh   # then: run, post
+  python -X utf8 hex_compressor.py mesh   # then: run, post
   python -X utf8 fem_rotor.py carki_v5
-  python -X utf8 imalat_resimleri.py
+  python -X utf8 manufacturing_drawings.py
   ```
 - CFD runs take hours (compressor RANS ≈ 3–4 h on 10 cores).
 

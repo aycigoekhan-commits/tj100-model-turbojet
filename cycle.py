@@ -1,26 +1,29 @@
-"""Basit tek şaftlı turbojet - ön tasarım (0D çevrim + ana ölçüler).
+"""Simple single-spool turbojet - preliminary design (0D cycle + main dimensions).
 
-Konfigürasyon: radyal (santrifüj) kompresör -> yanma odası ->
-tek kademe eksenel türbin -> yakınsak nozul.
-Standart dışı paket gerektirmez (yalnızca Python standart kütüphanesi).
+Configuration: radial (centrifugal) compressor -> combustor ->
+single-stage axial turbine -> convergent nozzle.
+Only the Python standard library is needed.
 
-Kullanım:
-    py -X utf8 cycle.py            -> model jet (100 N) tasarımı
-    from cycle import analiz       -> başka motorlar için (ör. wu_cycle.py)
+Usage:
+    py -X utf8 cycle.py            -> model jet (100 N) design, written to cycle_results.txt
+    from cycle import analyze      -> other engines (e.g. wu_cycle.py)
 """
 import math
+import os
 
-cp_a, g_a = 1005.0, 1.40   # soğuk hava
-cp_g, g_g = 1150.0, 1.33   # sıcak gaz
+cp_a, g_a = 1005.0, 1.40   # cold air
+cp_g, g_g = 1150.0, 1.33   # hot gas
 R = 287.0
-T0, P0 = 288.15, 101325.0  # ISA deniz seviyesi, statik
+T0, P0 = 288.15, 101325.0  # ISA sea level, static
+
+_lines = []
 
 
-def analiz(PR_c, TIT, eta_c, eta_t, F_target=None, m_air=None,
-           eta_b=0.90, eta_m=0.98, eta_n=0.95, dp_b=0.05, LHV=43.0e6,
-           D2=None, N_rpm=None, sigma=0.90, mu=1.04):
-    """Çevrimi çözer. F_target ya da m_air verilmeli.
-    D2 (m) verilirse devir, N_rpm verilirse çark çapı hesaplanır."""
+def analyze(PR_c, TIT, eta_c, eta_t, F_target=None, m_air=None,
+            eta_b=0.90, eta_m=0.98, eta_n=0.95, dp_b=0.05, LHV=43.0e6,
+            D2=None, N_rpm=None, sigma=0.90, mu=1.04):
+    """Solves the cycle. Either F_target or m_air must be given.
+    If D2 (m) is given the speed is computed, if N_rpm is given the impeller diameter."""
     T2 = T0 * (1 + (PR_c ** ((g_a - 1) / g_a) - 1) / eta_c)
     P2 = P0 * PR_c
     w_c = cp_a * (T2 - T0)
@@ -71,46 +74,51 @@ def analiz(PR_c, TIT, eta_c, eta_t, F_target=None, m_air=None,
                 eta_th=eta_th, U2=U2, D2=D2, N_rpm=N_rpm, A5=A5, P_turb=P_turb, w_t=w_t)
 
 
+def out(s=""):
+    print(s)
+    _lines.append(s)
+
+
 def row(name, val, unit=""):
-    print(f"  {name:<38}{val:>14}  {unit}")
+    out(f"  {name:<38}{val:>14}  {unit}")
 
 
-def yazdir(r, baslik):
-    print("=" * 66)
-    print(f" {baslik}")
-    print("=" * 66)
-    print(" Çevrim")
-    row("Kompresör çıkış sıcaklığı T2", f"{r['T2']:.1f}", "K")
-    row("Kompresör çıkış basıncı P2", f"{r['P2']/1e5:.3f}", "bar")
-    row("Kompresör işi", f"{r['w_c']/1e3:.1f}", "kJ/kg")
-    row("Yakıt/hava oranı f", f"{r['f']:.4f}", "")
-    row("Türbin çıkış sıcaklığı T4", f"{r['T4']:.1f}", "K")
-    row("Türbin çıkış basıncı P4", f"{r['P4']/1e5:.3f}", "bar")
-    row("Nozul basınç oranı (boğulma?)", f"{r['NPR']:.3f} ({'evet' if r['choked'] else 'hayır'})", "")
-    row("Egzoz hızı V5", f"{r['V5']:.1f}", "m/s")
-    print(" Performans")
-    row("Özgül itki", f"{r['F_sp']:.1f}", "N/(kg/s)")
-    row("Hava debisi", f"{r['m_air']:.4f}", "kg/s")
-    row("İtki", f"{r['F']:.1f}", "N")
-    row("Yakıt debisi", f"{r['m_fuel']*1e3*60:.1f}", "g/dk")
+def print_report(r, title):
+    out("=" * 66)
+    out(f" {title}")
+    out("=" * 66)
+    out(" Cycle")
+    row("Compressor exit temperature T2", f"{r['T2']:.1f}", "K")
+    row("Compressor exit pressure P2", f"{r['P2']/1e5:.3f}", "bar")
+    row("Compressor work", f"{r['w_c']/1e3:.1f}", "kJ/kg")
+    row("Fuel/air ratio f", f"{r['f']:.4f}", "")
+    row("Turbine exit temperature T4", f"{r['T4']:.1f}", "K")
+    row("Turbine exit pressure P4", f"{r['P4']/1e5:.3f}", "bar")
+    row("Nozzle pressure ratio (choked?)", f"{r['NPR']:.3f} ({'yes' if r['choked'] else 'no'})", "")
+    row("Exhaust velocity V5", f"{r['V5']:.1f}", "m/s")
+    out(" Performance")
+    row("Specific thrust", f"{r['F_sp']:.1f}", "N/(kg/s)")
+    row("Air mass flow", f"{r['m_air']:.4f}", "kg/s")
+    row("Thrust", f"{r['F']:.1f}", "N")
+    row("Fuel flow", f"{r['m_fuel']*1e3*60:.1f}", "g/min")
     row("TSFC", f"{r['TSFC']:.1f}", "g/(N·h)")
-    row("Isıl verim", f"{r['eta_th']*100:.1f}", "%")
-    row("Türbin gücü", f"{r['P_turb']/1e3:.1f}", "kW")
-    print(" Ana ölçüler")
-    row("Kompresör uç hızı U2", f"{r['U2']:.1f}", "m/s")
+    row("Thermal efficiency", f"{r['eta_th']*100:.1f}", "%")
+    row("Turbine power", f"{r['P_turb']/1e3:.1f}", "kW")
+    out(" Main dimensions")
+    row("Compressor tip speed U2", f"{r['U2']:.1f}", "m/s")
     if r['D2']:
-        row("Kompresör çark çapı D2", f"{r['D2']*1e3:.1f}", "mm")
+        row("Impeller diameter D2", f"{r['D2']*1e3:.1f}", "mm")
     if r['N_rpm']:
-        row("Devir", f"{r['N_rpm']:,.0f}", "rpm")
-    row("Nozul çıkış alanı", f"{r['A5']*1e4:.1f}", "cm²")
-    print("=" * 66)
+        row("Speed", f"{r['N_rpm']:,.0f}", "rpm")
+    row("Nozzle exit area", f"{r['A5']*1e4:.1f}", "cm²")
+    out("=" * 66)
 
 
 if __name__ == "__main__":
-    # Model jet (100 N) tasarımı
-    r = analiz(PR_c=2.5, TIT=1000.0, eta_c=0.75, eta_t=0.80, F_target=100.0, D2=0.066)
-    yazdir(r, "BASİT TURBOJET - ÖN TASARIM SONUÇLARI")
-    # Ek boyutlar (model jet için)
+    # model jet (100 N) design
+    r = analyze(PR_c=2.5, TIT=1000.0, eta_c=0.75, eta_t=0.80, F_target=100.0, D2=0.066)
+    print_report(r, "SIMPLE TURBOJET - PRELIMINARY DESIGN RESULTS")
+    # additional dimensions (model jet)
     m_air, f = r['m_air'], r['f']
     D1h = 0.016
     Ca1 = 150.0
@@ -120,6 +128,8 @@ if __name__ == "__main__":
     U_t = math.sqrt(r['w_t'] / 1.6)
     D_t = U_t * 60 / (math.pi * r['N_rpm'])
     D5 = math.sqrt(4 * r['A5'] / math.pi + 0.020 ** 2)
-    row("Inducer uç çapı D1t", f"{D1t*1e3:.1f}", "mm")
-    row("Türbin ortalama çapı", f"{D_t*1e3:.1f}", "mm")
-    row("Nozul çıkış çapı (koni ile)", f"{D5*1e3:.1f}", "mm")
+    row("Inducer tip diameter D1t", f"{D1t*1e3:.1f}", "mm")
+    row("Turbine mean diameter", f"{D_t*1e3:.1f}", "mm")
+    row("Nozzle exit diameter (with cone)", f"{D5*1e3:.1f}", "mm")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cycle_results.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(_lines) + "\n")

@@ -1,0 +1,139 @@
+{
+  "whittle_wu": {
+    "engine": "Whittle WU",
+    "gas": {
+      "air_cp": 1005.0,
+      "air_gamma": 1.4,
+      "hot_cp": 1150.0,
+      "hot_gamma": 1.33,
+      "R": 287.0
+    },
+    "compressor": {
+      "domain": "single blade passage, 12.00° periodic, double-sided: one face modelled",
+      "inlet_total_pressure_Pa": 101325.0,
+      "inlet_total_temperature_K": 288.15,
+      "inlet_flow_direction": "axial",
+      "speed_rpm": 17750,
+      "outlet_mass_flow_kg_s": 5.85,
+      "outlet_static_pressure_estimate_Pa": 251925,
+      "first_cell_height_um": 1.41,
+      "turbulence_model": "k-omega SST",
+      "check_values": {
+        "pressure_ratio": 4.531,
+        "M2": 1.117,
+        "alpha2_from_radial_deg": 72.2
+      }
+    },
+    "turbine": {
+      "domain": "single blade passage, 5.45° periodic",
+      "inlet_total_pressure_Pa": 436121,
+      "inlet_total_temperature_K": 1052.0,
+      "inlet_flow_angle_from_axis_deg (rotor inlet if no NGV)": 70.5,
+      "speed_rpm": 17750,
+      "outlet_static_pressure_estimate_Pa": 175213,
+      "mass_flow_kg_s": 11.9044,
+      "first_cell_height_um": 2.83,
+      "turbulence_model": "k-omega SST",
+      "check_values": {
+        "psi": 2.01,
+        "phi": 0.712,
+        "M_rel2": 0.674
+      }
+    }
+  },
+  "model_jet": {
+    "engine": "Model jet (corrected)",
+    "gas": {
+      "air_cp": 1005.0,
+      "air_gamma": 1.4,
+      "hot_cp": 1150.0,
+      "hot_gamma": 1.33,
+      "R": 287.0
+    },
+    "compressor": {
+      "domain": "single blade passage, 15.00° periodic",
+      "inlet_total_pressure_Pa": 101325.0,
+      "inlet_total_temperature_K": 288.15,
+      "inlet_flow_direction": "axial",
+      "speed_rpm": 101674,
+      "outlet_mass_flow_kg_s": 0.2525,
+      "outlet_static_pressure_estimate_Pa": 162435,
+      "first_cell_height_um": 1.22,
+      "turbulence_model": "k-omega SST",
+      "check_values": {
+        "pressure_ratio": 2.54,
+        "M2": 0.957,
+        "alpha2_from_radial_deg": 65.2
+      }
+    },
+    "turbine": {
+      "domain": "single blade passage, 9.00° periodic",
+      "inlet_total_pressure_Pa": 244449,
+      "inlet_total_temperature_K": 1000.0,
+      "inlet_flow_angle_from_axis_deg (rotor inlet if no NGV)": 64.1,
+      "speed_rpm": 101674,
+      "outlet_static_pressure_estimate_Pa": 140541,
+      "mass_flow_kg_s": 0.2571,
+      "first_cell_height_um": 4.48,
+      "turbulence_model": "k-omega SST",
+      "check_values": {
+        "psi": 1.589,
+        "phi": 0.772,
+        "M_rel2": 0.452
+      }
+    }
+  },
+  "model_jet_v3": {
+    "engine": "Model jet v3",
+    "gas": {
+      "air_cp": 1005.0,
+      "air_gamma": 1.4,
+      "hot_cp": 1150.0,
+      "hot_gamma": 1.33,
+      "R": 287.0
+    },
+    "compressor": {
+      "domain": "single blade passage, 15.00° periodic",
+      "inlet_total_pressure_Pa": 101325.0,
+      "inlet_total_temperature_K": 288.15,
+      "inlet_flow_direction": "axial",
+      "speed_rpm": 103470.0,
+      "outlet_mass_flow_kg_s": 0.2525,
+      "outlet_static_pressure_estimate_Pa": 165970,
+      "first_cell_height_um": 1.2,
+      "turbulence_model": "k-omega SST",
+      "check_values": {
+        "pressure_ratio": 2.54,
+        "M2": 0.938,
+        "alpha2_from_radial_deg": 65.2
+      }
+    },
+    "turbine": {
+      "domain": "single blade passage, 9.00° periodic",
+      "inlet_total_pressure_Pa": 244459,
+      "inlet_total_temperature_K": 1000.0,
+      "inlet_flow_angle_from_axis_deg (rotor inlet if no NGV)": 64.0,
+      "speed_rpm": 103470.0,
+      "outlet_static_pressure_estimate_Pa": 140542,
+      "mass_flow_kg_s": 0.2571,
+      "first_cell_height_um": 4.59,
+      "turbulence_model": "k-omega SST",
+      "check_values": {
+        "psi": 1.534,
+        "phi": 0.75,
+        "M_rel2": 0.435
+      }
+    },
+    "diffuser": {
+      "vane_count": 17,
+      "r3_m": 0.0355,
+      "r4_m": 0.045,
+      "width_m": 0.0067,
+      "inlet_total_pressure_Pa": 292618,
+      "inlet_total_temperature_K": 405.37,
+      "inlet_flow_angle_from_radial_deg": 72.72,
+      "outlet_static_pressure_estimate_Pa": 268515,
+      "mass_flow_kg_s": 0.2525
+    }
+  }
+}

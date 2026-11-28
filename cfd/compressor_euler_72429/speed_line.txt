@@ -1,0 +1,21 @@
+a: p_out 1.10 bar
+  Mass flow (12 sectors)                             0.2253 / 0.2234  0.2525 kg/s (inlet / outlet)
+  Slip factor σ = ΔrCθ/(r2·U2)                         0.880  0.918 (Stanitz, 24 blades)
+  Total pressure ratio (r=40 mm)                          1.556  1.655 (with η_c=0.75)
+b: p_out 1.20 bar
+  Mass flow (12 sectors)                             0.1882 / 0.1983  0.2525 kg/s (inlet / outlet)
+  Slip factor σ = ΔrCθ/(r2·U2)                         0.850  0.918 (Stanitz, 24 blades)
+  Total pressure ratio (r=40 mm)                          1.603  1.655 (with η_c=0.75)
+c: p_out 1.28 bar
+  Mass flow (12 sectors)                             0.1681 / 0.1756  0.2525 kg/s (inlet / outlet)
+  Slip factor σ = ΔrCθ/(r2·U2)                         0.856  0.918 (Stanitz, 24 blades)
+  Total pressure ratio (r=40 mm)                          1.642  1.655 (with η_c=0.75)
+d: p_out 1.35 bar
+  Mass flow (12 sectors)                             0.1273 / 0.1433  0.2525 kg/s (inlet / outlet)
+  Slip factor σ = ΔrCθ/(r2·U2)                         0.864  0.918 (Stanitz, 24 blades)
+  Total pressure ratio (r=40 mm)                          1.697  1.655 (with η_c=0.75)
+e: p_out 1.42 bar
+  Mass flow (12 sectors)                             0.0696 / 0.0681  0.2525 kg/s (inlet / outlet)
+  Slip factor σ = ΔrCθ/(r2·U2)                         0.872  0.918 (Stanitz, 24 blades)
+  Total pressure ratio (r=40 mm)                          1.722  1.655 (with η_c=0.75)
+f: p_out 1.50 bar -> DIVERGED (flow collapsed: stall/surge region)

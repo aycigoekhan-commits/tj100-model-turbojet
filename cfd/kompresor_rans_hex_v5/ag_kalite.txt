@@ -1,2 +1,0 @@
-hücre 507232, düğüm 533139, D1 = 10 µm
-en küçük hacim 2.736e-15 m³, en-boy oranı medyan 12.7 / %99 119 / maks 185

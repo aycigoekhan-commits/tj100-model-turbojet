@@ -1,0 +1,9 @@
+turbine_in713c (Inconel 713C (E at 650 °C)) @ 103470 rpm — sector 9.0°, 124723 elements
+  von Mises max            :    754.3 MPa  (x = 194.9 mm, r = 20.5 mm)
+  von Mises 99.5 % value   :    459.6 MPa  (free of singular points)
+  max. displacement        :   0.0842 mm
+  disc hub                :    501.0 MPa (99.5 %), mean 218.9 MPa
+  disc rim                :    204.5 MPa (99.5 %), mean 122.0 MPa
+  blade root              :    541.3 MPa (99.5 %), mean 217.4 MPa
+  blade                   :    345.7 MPa (99.5 %), mean 147.9 MPa
+  root fillet (excl. edge corners): max 411.8 MPa, 99 % 360.0 MPa

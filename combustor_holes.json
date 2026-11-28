@@ -1,0 +1,26 @@
+[
+  {
+    "zone": "primary holes",
+    "x": 74.0,
+    "outer_n": 6,
+    "outer_d": 6.72,
+    "inner_n": 6,
+    "inner_d": 4.2
+  },
+  {
+    "zone": "secondary holes",
+    "x": 100.0,
+    "outer_n": 6,
+    "outer_d": 6.72,
+    "inner_n": 6,
+    "inner_d": 4.2
+  },
+  {
+    "zone": "dilution holes",
+    "x": 135.0,
+    "outer_n": 6,
+    "outer_d": 11.63,
+    "inner_n": 6,
+    "inner_d": 7.28
+  }
+]

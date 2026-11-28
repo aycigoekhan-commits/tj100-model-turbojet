@@ -1,0 +1,8 @@
+                                                CFD (hex RANS)  meanline
+  Mass flow (12 sectors)                       0.1540 / 0.1729  0.2525 kg/s (inlet / outlet)
+  Inlet swirl r·Cθ (should be ≈0)                        0.000  m²/s
+  Slip factor σ = ΔrCθ/(r2·U2)                           0.863  0.918 (Stanitz, 24 blades)
+  Specific work cp·ΔT0                                   109.2  122.0 kJ/kg (incl. μ=1.04)
+  Total pressure ratio (r=40 mm)                         2.243  2.614 (with η_c=0.75)
+  Isentropic efficiency (total-to-total)                 0.688  
+  Outlet static pressure                             1.355 bar  boundary condition

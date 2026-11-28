@@ -1,0 +1,8 @@
+                                                   CFD (2D RANS)  meanline
+  Mass flow (17 passages × 6.7 mm)                   0.2602 kg/s  0.2525
+  Vane inlet flow angle α3 (from radial)                   71.3°  72.7° (vane)
+  Vane exit flow angle α4                                  64.7°  55.0° (vane)
+  Static pressure r3 → r4                      1.763 → 2.365 bar  
+  Pressure recovery coefficient Cp                          0.54  0.77 (with assumed ζ=0.12)
+  Total-pressure loss coefficient ζ                        0.094  0.12 assumed
+  Max. Mach                                                 1.04  

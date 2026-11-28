@@ -1,0 +1,8 @@
+turbine_v4 (AISI 304 (CAD)) @ 103470 rpm — sector 9.0°, 106577 elements
+  von Mises max            :    850.6 MPa  (x = 194.9 mm, r = 20.1 mm)
+  von Mises 99.5 % value   :    401.5 MPa  (free of singular points)
+  max. displacement        :   0.0372 mm
+  disc hub                :    432.2 MPa (99.5 %), mean 216.7 MPa
+  disc rim                :    190.3 MPa (99.5 %), mean 151.7 MPa
+  blade root              :    548.5 MPa (99.5 %), mean 238.9 MPa
+  blade                   :    309.4 MPa (99.5 %), mean 139.5 MPa

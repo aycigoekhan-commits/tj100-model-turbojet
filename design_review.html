@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Düzen: teknik resim antetli tek sütun rapor; bulgular önem şeridiyle, tablolar kendi kaydırma kutusunda */
+/* Layout: single-column report with a drawing-style title block; findings with a severity stripe, tables in their own scroll box */
 :root {
   --paper: #f6f7f5;
   --sheet: #ffffff;
@@ -48,7 +48,7 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
 .eyebrow { font: 500 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
-/* antet */
+/* title block */
 .titleblock { display: grid; grid-template-columns: 1fr auto; border: 2px solid var(--ink); background: var(--sheet); }
 .titleblock .main { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .titleblock .meta { border-left: 2px solid var(--ink); display: grid; grid-template-rows: repeat(4, auto); font-size: 0.82rem; min-width: 190px; }
@@ -61,12 +61,12 @@ section { display: flex; flex-direction: column; gap: 16px; }
   .titleblock .meta { border-left: 0; border-top: 2px solid var(--ink); grid-template-columns: 1fr 1fr; grid-template-rows: none; min-width: 0; }
 }
 
-/* karar */
+/* verdict */
 .verdict { border-left: 6px solid var(--block); background: var(--block-bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
 .verdict .label { font: 700 0.8rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--block); }
 .verdict p.big { font: 700 1.25rem/1.35 var(--f-display); }
 
-/* hazırlık şeridi */
+/* readiness strip */
 .readiness { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
 .ready { background: var(--sheet); border: 1px solid var(--rule); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .ready .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -78,7 +78,7 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .chip.warn { color: var(--warn); background: var(--warn-bg); }
 .chip.ok { color: var(--ok); background: var(--ok-bg); }
 
-/* bulgular */
+/* findings */
 .findings { display: flex; flex-direction: column; gap: 12px; }
 .finding { background: var(--sheet); border: 1px solid var(--rule); border-left: 5px solid var(--block); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
 .finding.warn { border-left-color: var(--warn); }
@@ -92,7 +92,7 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .finding dd { margin: 0; min-width: 0; }
 @media (max-width: 560px) { .finding dl { grid-template-columns: 1fr; } .finding dt { line-height: 1.2; } }
 
-/* tablolar */
+/* tables */
 .tbl { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
 table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -121,7 +121,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
     <div><b>Document</b><span>TJ-100-DR-01</span></div>
     <div><b>Revision</b><span>C</span></div>
     <div><b>Date</b><span>28.11.2026</span></div>
-    <div><b>CAD status</b><span>v5b · 19 parts · 1.80 kg</span></div>
+    <div><b>CAD status</b><span>v5b · 19 parts · 1.81 kg</span></div>
   </div>
 </header>
 
@@ -139,11 +139,11 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
     <table>
       <thead><tr><th>File</th><th>Content</th></tr></thead>
       <tbody>
-        <tr><td><code>cad_v5/imalat/TJ-100_manufacturing_drawings.pdf</code></td><td>20 A3 sheets: parts list + assembly sequence; for 19 parts a half section, coordinate table (x, Ø), hole table, critical tolerances and manufacturing notes. Geometry is read directly from the CAD script.</td></tr>
+        <tr><td><code>cad_v5/drawings/TJ-100_manufacturing_drawings.pdf</code></td><td>20 A3 sheets: parts list + assembly sequence; for 19 parts a half section, coordinate table (x, Ø), hole table, critical tolerances and manufacturing notes. Geometry is read directly from the CAD script.</td></tr>
         <tr><td><code>cad_v5/step/*.step</code></td><td>19 parts + assembly (master data for blade surfaces)</td></tr>
-        <tr><td><code>cad_v5/*.SLDPRT, Turbojet_Montaj_v5.SLDASM</code></td><td>SolidWorks model; interference check 0</td></tr>
-        <tr><td><code>imalat_hesaplari.txt</code></td><td>Clamp load, thermal preload, O-ring, tolerance chain, balancing and cooling-air calculations</td></tr>
-        <tr><td><code>fea/fea_carki_v5.txt</code>, <code>fea/campbell_*_v5.txt</code></td><td>Stress and vibration analysis of the impeller with hub boss and of the turbine</td></tr>
+        <tr><td><code>cad_v5/*.SLDPRT, Turbojet_Assembly_v5.SLDASM</code></td><td>SolidWorks model; interference check 0</td></tr>
+        <tr><td><code>manufacturing_calcs.txt</code></td><td>Clamp load, thermal preload, O-ring, tolerance chain, balancing and cooling-air calculations</td></tr>
+        <tr><td><code>fea/fea_impeller_v5.txt</code>, <code>fea/campbell_*_v5.txt</code></td><td>Stress and vibration analysis of the impeller with hub boss and of the turbine</td></tr>
       </tbody>
     </table>
   </div>
@@ -155,7 +155,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
     <article class="finding ok">
       <div class="head"><span class="id">B1</span><h3>One-piece casing → three parts</h3><span class="chip ok">Closed</span></div>
       <dl>
-        <dt>Done</dt><dd><b>Compressor cover</b> (6061-T6, machined: intake + 4×M3 mounting flange, shroud contour, diffuser front wall, spigot sleeve), <b>outer casing</b> (0.8 mm AISI 321 sheet, Ø110) and <b>nozzle</b> (0.8 mm 321, spun). Shroud contour and sleeve are machined in one setup (concentricity ≤ 0.01). Cover + casing + nozzle 0.57 kg (old one-piece casing 1.22 kg); engine 2.50 → 1.80 kg.</dd>
+        <dt>Done</dt><dd><b>Compressor cover</b> (6061-T6, machined: intake + 4×M3 mounting flange, shroud contour, diffuser front wall, spigot sleeve), <b>outer casing</b> (0.8 mm AISI 321 sheet, Ø110) and <b>nozzle</b> (0.8 mm 321, spun). Shroud contour and sleeve are machined in one setup (concentricity ≤ 0.01). Cover + casing + nozzle 0.57 kg (old one-piece casing 1.22 kg); engine 2.50 → 1.81 kg.</dd>
       </dl>
     </article>
     <article class="finding ok">
@@ -316,7 +316,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
         <tr><td>Impeller strength</td><td class="num">SF 1.93 (yield)</td><td>FEA, with hub boss</td></tr>
         <tr><td>Turbine strength</td><td class="num">SF 1.48 (incl. thermal)</td><td>FEA, Inconel 713C</td></tr>
         <tr><td>Rotordynamics</td><td class="num">Bending critical 126 %</td><td>Timoshenko beam, O-ring mounts</td></tr>
-        <tr><td>Assembly</td><td class="num">19 parts · 0 interferences · 1.80 kg</td><td>SolidWorks</td></tr>
+        <tr><td>Assembly</td><td class="num">19 parts · 0 interferences · 1.81 kg</td><td>SolidWorks</td></tr>
       </tbody>
     </table>
   </div>

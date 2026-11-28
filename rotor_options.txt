@@ -1,0 +1,57 @@
+ROTOR OPTIONS — synchronous forward criticals (% design speed); forbidden band 55–115 %
+
+A: bearings 50/168, plain Ø8 (v3)
+  O-ring very soft 3e5      : 10%, 13%, 55%   OK
+  O-ring soft 1e6           : 18%, 22%, 58%   <- CRITICAL IN RANGE
+  O-ring medium 3e6         : 26%, 32%, 67%   <- CRITICAL IN RANGE
+  stiff 1e7                 : 31%, 46%, 88%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 33%, 57%, 111%   <- CRITICAL IN RANGE
+
+F: bearings 49/179.5, plain Ø8
+  O-ring very soft 3e5      : 12%, 13%, 54%   OK
+  O-ring soft 1e6           : 21%, 22%, 55%   OK
+  O-ring medium 3e6         : 33%, 36%, 59%   <- CRITICAL IN RANGE
+  stiff 1e7                 : 42%, 59%, 75%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 44%, 82%, 104%   <- CRITICAL IN RANGE
+
+G: bearings 49/179.5, Ø8 journals + Ø14 between
+  O-ring very soft 3e5      : 11%, 11%, 88%   <- CRITICAL IN RANGE
+  O-ring soft 1e6           : 20%, 21%, 88%   <- CRITICAL IN RANGE
+  O-ring medium 3e6         : 35%, 35%, 89%   <- CRITICAL IN RANGE
+  stiff 1e7                 : 60%, 61%, 89%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 84%, 94%, 102%   <- CRITICAL IN RANGE
+
+H: bearings 49/179.5, Ø8 journals + Ø16/Ø10 tube
+  O-ring very soft 3e5      : 11%, 12%, 115%   <- CRITICAL IN RANGE
+  O-ring soft 1e6           : 21%, 21%, 115%   <- CRITICAL IN RANGE
+  O-ring medium 3e6         : 35%, 36%, 115%   <- CRITICAL IN RANGE
+  stiff 1e7                 : 61%, 63%, 116%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 91%, 101%, 119%   <- CRITICAL IN RANGE
+
+I: bearings 49/179.5, plain Ø10
+  O-ring very soft 3e5      : 11%, 12%, 63%   <- CRITICAL IN RANGE
+  O-ring soft 1e6           : 20%, 22%, 63%   <- CRITICAL IN RANGE
+  O-ring medium 3e6         : 34%, 37%, 65%   <- CRITICAL IN RANGE
+  stiff 1e7                 : 52%, 63%, 74%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 57%, 93%, 107%   <- CRITICAL IN RANGE
+
+J: bearings 49/179.5, Ø8 journals + Ø20/Ø14 tube (v4)
+  O-ring very soft 3e5      : 11%, 11%   OK
+  O-ring soft 1e6           : 20%, 21%   OK
+  O-ring medium 3e6         : 34%, 35%   OK
+  stiff 1e7                 : 61%, 61%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 93%, 99%   <- CRITICAL IN RANGE
+
+K: bearings 54/179.5, Ø8 journals + Ø20/Ø14 tube (v5)
+  O-ring very soft 3e5      : 11%, 11%, 125%   OK
+  O-ring soft 1e6           : 20%, 20%, 126%   OK
+  O-ring medium 3e6         : 32%, 35%, 128%   OK
+  stiff 1e7                 : 51%, 61%, 134%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 67%, 99%   <- CRITICAL IN RANGE
+
+L: bearings 54/179.5, Ø8 journals + solid Ø20
+  O-ring very soft 3e5      : 10%, 10%, 106%   <- CRITICAL IN RANGE
+  O-ring soft 1e6           : 18%, 19%, 106%   <- CRITICAL IN RANGE
+  O-ring medium 3e6         : 30%, 32%, 108%   <- CRITICAL IN RANGE
+  stiff 1e7                 : 50%, 55%, 112%   <- CRITICAL IN RANGE
+  very stiff 3e7            : 67%, 89%, 125%   <- CRITICAL IN RANGE

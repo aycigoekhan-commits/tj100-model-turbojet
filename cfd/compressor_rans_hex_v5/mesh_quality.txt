@@ -1,0 +1,2 @@
+cells 507232, nodes 533139, D1 = 10 µm
+smallest volume 2.736e-15 m³, aspect ratio median 12.7 / 99 % 119 / max 185

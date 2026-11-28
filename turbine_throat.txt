@@ -1,0 +1,18 @@
+Design point: m_g 0.2571 kg/s, P03 2.397 bar, T03 1000 K, NGV exit static p2 1.538 bar (meanline), turbine exit T03 897 K
+
+NGV, first version (23 vanes, axial chord 5.2 mm, exit metal angle 66.3°)
+  throat o: hub 2.776, mid 4.002, tip 5.325 mm; o/s at mid 0.580 (cos 66.3° = 0.402)
+  geometric throat area 10.627 cm² -> capacity (Cd 0.97) 0.3028 kg/s; required 0.2571 kg/s -> ratio 1.178
+  required geometric throat area 9.023 cm²
+  -> low solidity: the 2D RANS (cascade.py) showed the flow leaving at 52.5° instead of 64.3°
+
+NGV, final version (23 vanes, axial chord 8.0 mm, metal exit angle 70 / 71 / 73° hub / mid / tip)
+  throat o: hub 2.191, mid 3.055, tip 3.860 mm
+  geometric throat area 8.032 cm² -> capacity 0.2289 kg/s -> ratio 0.890
+  (2D RANS of the final NGV: flow 65.1 / 64.6 / 64.4°, span-integrated capacity −1.4 %)
+
+Rotor (40 blades)
+  throat o: hub 1.914, mid 2.346, tip 2.540 mm
+  geometric throat area 11.002 cm²; relative total P 1.752 bar, T 931 K, exit p3 1.258 bar
+  capacity 0.2249 kg/s; required 0.2571 -> ratio 0.875 (excl. tip leakage, ~2–3 % more)
+  (this throat estimate is crude; the rotor section CFDs integrated over the span give ≈ −2 %)

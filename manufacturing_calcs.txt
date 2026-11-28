@@ -1,0 +1,56 @@
+1) ROTOR CLAMPING (friction torque transmission)
+   Turbine power 30.4 kW, torque 2.81 N·m @ 103,470 rpm
+   Contact ring Ø8/Ø13 mm, effective radius 5.35 mm, μ = 0.15, 2 faces, safety 2.0
+   Required clamp load 3,501 N -> selected 4,000 N
+   Nut torque (K = 0.2) ≈ 6.4 N·m; shaft thread stress 98 MPa (4340 Q&T yield ~900 MPa, ~700 MPa at 400 °C)
+   Rear nut: Inconel 718 or A-286 (relaxation resistance at 400 °C); front nut 4340. Thread locking: staked lock
+   washer at the nut instead of a liquid locker (temperature > 250 °C).
+
+2) PRELOAD CHANGE WITH THERMAL EXPANSION (rear stack: shoulder x176 -> nut x197.5)
+   bearing inner ring + spacer    shaft +13.2 µm, part +12.2 µm
+   turbine hub (713C)             shaft +71.8 µm, part +74.6 µm
+   Net stack growth − shaft growth = +1.9 µm -> preload change +552 N (k_eff 298 N/µm)
+   With the hot modulus (−15 %) the preload is ~3,400 N + 552 N = 3,952 N (required 3,501 N) -> SUFFICIENT
+
+3) O-RING BEARING MOUNTS
+   Seat Ø22.1 (50 µm radial clearance to the Ø22.0 bearing), groove bottom Ø23.7, width 1.4 mm
+   O-ring 22 × 1 FKM (Viton) 75 ShA: gland depth 0.85 mm -> squeeze 15 % (target 10–20 %)
+   k = 5e+05 N/m: critical speeds 14 %, 14 %, 126 %
+   k = 1e+06 N/m: critical speeds 20 %, 20 %, 126 %
+   k = 2e+06 N/m: critical speeds 27 %, 29 %, 127 %
+   k = 3e+06 N/m: critical speeds 32 %, 35 %, 128 %
+   k = 6e+06 N/m: critical speeds 43 %, 48 %, 131 %
+   Estimated stiffness (2 O-rings): 0.5–2×10⁶ N/m. Rigid-body criticals ≤ 35 % (passed during start), bending ≥ 125 %.
+   Limit: k ≤ 3×10⁶ N/m (above it the rigid-body modes approach the idle region). Static check at first assembly:
+   20 N radial load on the bearing, deflection by dial gauge; k = 20 N / deflection (expected 10–40 µm).
+
+4) IMPELLER TIP CLEARANCE (exit, axial) TOLERANCE CHAIN — nominal 0.40 mm
+   ±0.02  Diffuser plate rear face -> vane tip (41.5 + 6.45 + 1.0 thickness)
+   ±0.02  Tunnel flange face -> circlip groove front face
+   ±0.03  Circlip thickness (DIN 472, 1.0 mm)
+   ±0.06  608 bearing width (0/−0.12 -> ±0.06)
+   ±0.01  Bearing axial play (under preload)
+   ±0.02  Impeller hub face -> blade exit edge (14.5 mm)
+   ±0.02  Flatness of the cover front-wall inner face
+   Worst case ±0.18 mm, statistical (RSS) ±0.08 mm -> without a shim the clearance is 0.22–0.58 mm (not acceptable)
+   Shim (front, nominal 0.50 mm, set 0.30–0.70 mm in 0.02 mm steps): fit the impeller without torquing the nut,
+   measure the clearance at the impeller exit at 4 points with feeler / depth micrometer, shim = 0.50 + (measured − 0.40).
+   Remaining uncertainty ±0.03 mm (measurement + shim step).
+   Radial centring chain: bearing seats ↔ tunnel front pilot (one setup, ≤ 0.01) ↔ diffuser bore (H7/g6)
+   ↔ diffuser arm ends R51.6 ↔ cover sleeve (H7/g6) ↔ shroud contour (one setup, ≤ 0.01) -> total ≤ 0.05 mm.
+
+5) CENTRIFUGAL GROWTH OF THE IMPELLER BORE
+   Bore hoop stress ~200 MPa -> radial growth 11 µm (22 µm on diameter): the k5/H5 fit
+   opens at speed. Centring is held by the friction of the clamp faces: the centrifugal force of a 11 µm offset
+   is 136 N < friction 600 N (μ·F) -> the impeller does not slip. Balance on the assembled rotor and
+   re-assemble the parts at their marked angular positions.
+
+6) BALANCE (ISO 21940-11, G2.5)
+   compressor impeller + spinner nut  m = 0.112 kg -> permissible residual unbalance 0.026 g·mm (e = 231 nm)
+   turbine + rear nut                 m = 0.131 kg -> permissible residual unbalance 0.030 g·mm (e = 231 nm)
+   complete rotor                     m = 0.430 kg -> permissible residual unbalance 0.099 g·mm (e = 231 nm)
+   Practical target: ≤ 0.02 g·mm per part, two-plane dynamic balance (impeller and turbine planes).
+
+7) COMBUSTOR WALL COOLING HOLES
+   116 holes (outer 3×24×Ø1.9, inner 2×22×Ø1.4) = 272 mm² -> flow ≈ 37.6 g/s = 15 % of the total air (design share 15 %; Cd 0.62, jet velocity 97.0 m/s)
+   Adjust the number of rows after the first runs from the liner colour / hot-streak marks.

@@ -1,0 +1,17 @@
+COMBUSTOR PRELIMINARY DESIGN — model jet v3
+  Air flow 0.2525 kg/s, fuel 4.60 g/s (f = 0.0182, overall φ = 0.268)
+  Inlet T3 = 405.4 K, P3 = 2.573 bar, ρ3 = 2.212 kg/m³
+  Liner pressure drop 4 % → hole jet velocity 96.5 m/s (Cd = 0.6)
+
+  zone                                         share   x mm     cumul. φ     outer holes     inner holes
+  vaporiser sticks (6, dome)                     10%     60         2.68                                
+  primary holes                                  15%     74         1.07       6 × Ø6.72       6 × Ø4.20
+  secondary holes                                15%    100         0.67       6 × Ø6.72       6 × Ø4.20
+  dilution holes                                 45%    135         0.32      6 × Ø11.63       6 × Ø7.28
+  wall cooling (small holes)                     15%      -         0.27                                
+
+  Notes:
+  - Primary zone φ ≈ 1 (stable flame); after dilution φ = overall value, exit 1000 K.
+  - Vaporiser sticks: 6, bore ~3 mm (6-fold pattern: EO6 ≥ 20 % from the turbine blade modes; 12/15 holes were
+    too close to blade modes with EO12/EO15, see campbell.py). Fuel is sprayed into the stick and vaporises.
+  - Wall cooling air (15 %): rows of small liner holes (CAD v5: outer 3×24×Ø1.9, inner 2×22×Ø1.4).

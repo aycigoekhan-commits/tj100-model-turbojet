@@ -1,12 +1,12 @@
-# Montajdan secili parcalarin belirli bir standart gorunumde resmini alir.
-# Kullanim: snap_views.ps1 -Asm cad_v2\Turbojet_Montaj_v2.SLDASM -Show Turbin,NGV_Stator -View 5 -Out cad_v2\v2_4_turbin_ust.png
-# View: 1 On, 2 Arka, 3 Sol, 4 Sag, 5 Ust, 6 Alt, 7 Izometrik
+# Saves an image of selected parts of an assembly in a standard view.
+# Usage: snap_views.ps1 -Asm cad_v5\Turbojet_Assembly_v5.SLDASM -Show Turbine,NGV_Stator -View 5 -Out cad_v5\v5_4_turbine_top.png
+# View: 1 Front, 2 Back, 3 Left, 4 Right, 5 Top, 6 Bottom, 7 Isometric
 param([string]$Asm, [string[]]$Show, [int]$View = 7, [string]$Out)
 . (Join-Path $PSScriptRoot 'sw_lib.ps1')
 $Show = @($Show | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
 $apath = (Resolve-Path (Join-Path $PSScriptRoot $Asm)).Path
 $doc = I $sw 'OpenDoc' $apath 2
-if (-not $doc) { throw "Acilamadi: $apath" }
+if (-not $doc) { throw "Could not open: $apath" }
 foreach ($c in @(I $doc 'GetComponents' $true)) {
     $nm = (G $c 'Name2') -replace '-\d+$', ''
     S $c 'Visible' $(if ($Show -contains $nm) { 1 } else { 0 })
@@ -18,4 +18,4 @@ if (Test-Path $p) { Remove-Item $p -Force }
 [void](I $doc 'SaveAs3' $p 0 1)
 foreach ($c in @(I $doc 'GetComponents' $true)) { S $c 'Visible' 1 }
 [void](I $doc 'ShowNamedView2' '' 7); [void](I $doc 'ViewZoomtofit2')
-Write-Host ("gorsel: {0} {1}" -f $Out, $(if (Test-Path $p) { 'OK' } else { 'YOK' }))
+Write-Host ("image: {0} {1}" -f $Out, $(if (Test-Path $p) { 'OK' } else { 'MISSING' }))

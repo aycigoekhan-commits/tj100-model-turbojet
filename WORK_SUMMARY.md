@@ -1,7 +1,7 @@
 # TJ-100 Turbojet Design — Work Log
 
 Chronological record of the design work, from the first cycle estimate to the manufacturing package.
-(Script comments and console output are in Turkish; this document and the README are in English.)
+(File names in this log are the current English names; the earlier Turkish-named versions are not part of the repository.)
 
 ---
 
@@ -75,7 +75,7 @@ Chronological record of the design work, from the first cycle estimate to the ma
   bore 429 MPa; with a thickened hub and thermal stresses: bore 501 MPa, SF 1.48 to yield (1.28 at 110 % speed).
 
 ## 12. Combustor preliminary design
-- [yanma.py](yanma.py): fuel 4.6 g/s, overall φ 0.27, liner Δp 4 % (97 m/s jets); air split: vaporisers 10 %,
+- [combustor.py](combustor.py): fuel 4.6 g/s, overall φ 0.27, liner Δp 4 % (97 m/s jets); air split: vaporisers 10 %,
   primary 15 % (φ ≈ 1.07), secondary 15 %, dilution 45 %, wall cooling 15 %. Six vaporiser sticks.
 
 ## 13. Off-design (engine matching)
@@ -90,15 +90,15 @@ Chronological record of the design work, from the first cycle estimate to the ma
   combustor and 23 NGV vanes.
 
 ## 15. Rotordynamics and bearings
-- [rotordinamik.py](rotordinamik.py): Timoshenko beam FE, rigid discs with gyroscopics, state-space eigenvalues.
+- [rotordynamics.py](rotordynamics.py): Timoshenko beam FE, rigid discs with gyroscopics, state-space eigenvalues.
 - A plain Ø8 shaft puts the bending critical inside the operating range. Selected: Ø20/Ø14 tube shaft between bearings,
   O-ring mounted bearings (k ≈ 1×10⁶ N/m).
-- [rulman.py](rulman.py): 2 × 608 hybrid ceramic angular-contact bearings, 20 N spring preload; n·dm 1.55×10⁶
+- [bearings.py](bearings.py): 2 × 608 hybrid ceramic angular-contact bearings, 20 N spring preload; n·dm 1.55×10⁶
   (above catalogue limit, usual for model jets); L10 ≈ 5 500 h, practical service interval 25–50 h.
 
 ## 16. Compressor RANS
 - Tetrahedral-mesh RANS (local and Google Colab) diverged after 150–400 iterations.
-- [hex_kompresor.py](hex_kompresor.py): structured hexahedral single-passage mesh generated directly in Python
+- [hex_compressor.py](hex_compressor.py): structured hexahedral single-passage mesh generated directly in Python
   (507 k cells, 10 µm first cell, tip gap resolved, 7 s to generate). SU2 SST converged far enough to read efficiency.
 - With the original shroud (tip gap 0.5–1.1 mm): **η_c ≈ 0.69**, PR 2.25.
 - Shroud redrawn for a constant **0.4 mm** tip gap: **η_c ≈ 0.73**, PR 2.47 (mass-flow balance within 2–7 %;
@@ -108,7 +108,7 @@ Chronological record of the design work, from the first cycle estimate to the ma
 - Review ([design_review.html](design_review.html)) found 8 blockers: one-piece casing could not be assembled, no load
   path for stator parts, no torque transmission, impeller bore SF 1.3, no O-ring seats, no fuel/oil/ignition, drawings
   without dimensions, undefined tip-clearance chain.
-- **CAD v5** ([build_turbojet_v5.ps1](build_turbojet_v5.ps1), `cad_v5/`): 19 parts, 0 interferences, **1.80 kg**.
+- **CAD v5** ([build_turbojet_v5.ps1](build_turbojet_v5.ps1), `cad_v5/`): 19 parts, 0 interferences, **1.81 kg**.
   - Casing split into a machined aluminium compressor cover, 0.8 mm AISI 321 outer casing and nozzle.
   - Separate aluminium diffuser with 4 arms piloting into the cover; AISI 321 shaft tunnel with O-ring grooves,
     DIN 472 circlip grooves and a front pilot.
@@ -121,9 +121,9 @@ Chronological record of the design work, from the first cycle estimate to the ma
   mode 2 exactly at 100 % speed (EO6) → **4 arms**. Idle moved to **67 %** (EO17 crossing at 62 %).
   Rotordynamics with k = 0.5–3×10⁶ N/m: rigid-body criticals 14–35 %, bending critical 125–128 % (a solid shaft drops it to
   106 %, so the welded tube shaft is required).
-- [imalat_hesaplari.py](imalat_hesaplari.py): clamp load 4 000 N (6.4 N·m nut torque, +550 N when hot), O-ring 22×1 FKM
+- [manufacturing_calcs.py](manufacturing_calcs.py): clamp load 4 000 N (6.4 N·m nut torque, +550 N when hot), O-ring 22×1 FKM
   at 15 % squeeze, tip-clearance chain ±0.18 mm → set to 0.40 ± 0.03 mm with a shim, balance G2.5 (impeller ≤ 0.026 g·mm).
-- [imalat_resimleri.py](imalat_resimleri.py): 20-sheet A3 drawing set generated from the CAD script
+- [manufacturing_drawings.py](manufacturing_drawings.py): 20-sheet A3 drawing set generated from the CAD script
   (half sections with coordinate tables per ISO 129, detail views, hole tables, critical tolerances, notes).
 
 ## 18. Final check round
@@ -134,6 +134,8 @@ Chronological record of the design work, from the first cycle estimate to the ma
 - **Turbine Campbell with the final stator layout:** 12 inner cooling holes (EO12) crossed blade mode 2 at 66 % (idle)
   → changed to **22 × Ø1.4**. All stationary excitations are ≥ 12 % away at design speed.
 - Rotor capacity from the section CFDs ≈ −2 % of the requirement (tip deficit balanced by the hub); accepted.
+- **Spinner nut:** its first profile intersected itself, so the part silently failed to build in CAD v5 (the drawing was correct);
+  the nose was blunted (x 0.5) and the part now builds; assembly 1.81 kg, 0 interferences.
 - Off-design model with η_c = 0.73: **99.8 N at 1000 K**, TSFC 166 g/(N·h); idle 67 % gives 34 N with ~18 % surge margin.
 
 ---

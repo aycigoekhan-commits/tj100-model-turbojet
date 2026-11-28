@@ -1,0 +1,26 @@
+TURBINE STRENGTH ASSESSMENT — Inconel 713C, 103 470 rpm (fem_rotor.py turbine_in713c)
+
+FEA (single sector, cyclic symmetry, 107 k P1 elements, sharp-cornered root):
+  blade mid-span mean          140 MPa
+  blade root mean              236 MPa   (nominal; analytical AN² ~200 MPa)
+  disc bore (99.5 %)           429 MPa
+  sharp root corner            777 MPa   (singular: grows with mesh refinement, not a real value)
+
+Stress concentration for a R0.5 root fillet (blade thickness ~1 mm, r/t = 0.5): Kt ≈ 1.5 (Peterson, shoulder fillet in tension):
+  root peak stress ≈ 1.5 × 236 ≈ 355 MPa
+
+Material limits (cast Inconel 713C, approximate literature values):
+  0.2 % yield        ~740 MPa (nearly constant from room temperature to 650 °C)
+  1000 h rupture     ~600 MPa @ 650 °C,  ~370 MPa @ 760 °C
+
+Temperatures (estimate): blade ~650 °C (relative total temperature 930 K), root ~600 °C, disc bore ~450 °C
+
+Safety factors (design speed):
+  blade root: to yield 740/355 = 2.1 ; to 1000 h rupture (650 °C) 600/355 = 1.7
+  disc bore:  to yield 740/429 = 1.7 ; at 10 % overspeed (stress ×1.21) 740/519 = 1.4
+  blade mid-span: 740/140 = 5.3
+
+Result: with a cast Inconel 713C blisk and a R0.5 root fillet the turbine has acceptable margins for a model jet.
+AISI 304 (as modelled in CAD) cannot be used at this temperature (yield ~100 MPa at 650 °C).
+Open at that stage: thermal stresses (disc centre-rim temperature difference), creep accumulation, vibration (Campbell);
+these were added later (fea_turbine_in713c_thermal.txt, campbell_*.txt).

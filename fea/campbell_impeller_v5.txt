@@ -1,0 +1,27 @@
+CAMPBELL ANALYSIS (ND0 modes, centrifugal stiffening + spin softening included)
+
+Compressor impeller v5 with hub boss (7075-T6)
+  mode         0k       41k       72k      103k      109k  type (at design speed)
+    1        8.8k      8.8k      8.9k      8.9k      8.9k  disc
+    2       10.3k     10.3k     10.3k     10.4k     10.4k  disc
+    3       18.3k     18.3k     18.3k     18.3k     18.3k  blade
+    4       22.4k     22.4k     22.5k     22.5k     22.5k  blade
+    5       23.7k     23.7k     23.7k     23.7k     23.7k  disc
+    6       35.9k     35.9k     35.9k     35.9k     35.9k  disc
+    7       40.8k     40.9k     40.9k     41.0k     41.0k  blade
+    8       41.2k     41.3k     41.3k     41.5k     41.5k  disc
+  ! EO6 × mode 1: 88,708 rpm (86 %) — IN OPERATING RANGE
+  ! EO6 × mode 2: 103,838 rpm (100 %) — IN OPERATING RANGE
+  ! EO17 × mode 2: 36,369 rpm (35 %) — edge of range
+  ! EO17 × mode 3: 64,601 rpm (62 %) — IN OPERATING RANGE
+  ! EO17 × mode 4: 79,296 rpm (77 %) — IN OPERATING RANGE
+  ! EO17 × mode 5: 83,642 rpm (81 %) — IN OPERATING RANGE
+  EO1   at design speed    1.7 kHz; nearest mode 1    8.9 kHz (margin +415 %)
+  EO2   at design speed    3.4 kHz; nearest mode 1    8.9 kHz (margin +157 %)
+  EO3   at design speed    5.2 kHz; nearest mode 1    8.9 kHz (margin +72 %)
+  EO4   at design speed    6.9 kHz; nearest mode 1    8.9 kHz (margin +29 %)
+  EO6   at design speed   10.3 kHz; nearest mode 2   10.4 kHz (margin +0 %)
+  EO17  at design speed   29.3 kHz; nearest mode 5   23.7 kHz (margin -19 %)
+
+Note: EO6 is the excitation of the 6 diffuser arms of the first v5 layout (resonance with mode 2 at 100 % speed).
+The final design has 4 arms (EO4: first crossing at 129 % speed, margin +29 % at design speed). EO17 crossing at 62 % -> idle set to 67 %.

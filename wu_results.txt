@@ -1,0 +1,60 @@
+==================================================================
+ WHITTLE WU - DESIGN ASSUMPTION (eta_c = eta_t = 0.80)
+==================================================================
+ Cycle
+  Compressor exit temperature T2                 478.0  K
+  Compressor exit pressure P2                    4.458  bar
+  Compressor work                                190.8  kJ/kg
+  Fuel/air ratio f                              0.0176  
+  Turbine exit temperature T4                    885.7  K
+  Turbine exit pressure P4                       1.744  bar
+  Nozzle pressure ratio (choked?)           1.721 (no)  
+  Exhaust velocity V5                            493.8  m/s
+ Performance
+  Specific thrust                                502.5  N/(kg/s)
+  Air mass flow                                11.7000  kg/s
+  Thrust                                        5879.0  N
+  Fuel flow                                    12360.8  g/min
+  TSFC                                           126.2  g/(N·h)
+  Thermal efficiency                              16.4  %
+  Turbine power                                 2277.6  kW
+ Main dimensions
+  Compressor tip speed U2                        451.5  m/s
+  Impeller diameter D2                           485.8  mm
+  Speed                                         17,750  rpm
+  Nozzle exit area                               532.5  cm²
+==================================================================
+==================================================================
+ WHITTLE WU - REALISTIC 1937 EFFICIENCIES (eta_c 0.68, eta_t 0.75)
+==================================================================
+ Cycle
+  Compressor exit temperature T2                 494.1  K
+  Compressor exit pressure P2                    4.053  bar
+  Compressor work                                207.0  kJ/kg
+  Fuel/air ratio f                              0.0171  
+  Turbine exit temperature T4                    871.4  K
+  Turbine exit pressure P4                       1.308  bar
+  Nozzle pressure ratio (choked?)           1.291 (no)  
+  Exhaust velocity V5                            342.1  m/s
+ Performance
+  Specific thrust                                347.9  N/(kg/s)
+  Air mass flow                                11.7000  kg/s
+  Thrust                                        4070.5  N
+  Fuel flow                                    12013.8  g/min
+  TSFC                                           177.1  g/(N·h)
+  Thermal efficiency                               8.1  %
+  Turbine power                                 2471.0  kW
+ Main dimensions
+  Compressor tip speed U2                        470.2  m/s
+  Impeller diameter D2                           506.0  mm
+  Speed                                         17,750  rpm
+  Nozzle exit area                               808.6  cm²
+==================================================================
+ Comparison with the source (design target)
+  Source thrust                                   6180  N
+  Computed thrust (assumed / realistic)    5879 / 4071  N
+  Source TSFC                                     96.1  g/(N·h)
+  Computed TSFC (assumed / realistic)    126.2 / 177.1  g/(N·h)
+  Source impeller tip speed                        465  m/s
+  Computed impeller tip speed (assumed)            451  m/s
+  Computed impeller diameter @17 750 rpm           486  mm (source 483-500)

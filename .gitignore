@@ -1,7 +1,7 @@
-# SU2 programı (ayrıca indirilir)
+# SU2 program (downloaded separately)
 tools/
 
-# CFD ham verisi (ağlar, çözümler)
+# raw CFD data (meshes, solutions)
 *.su2
 restart*.dat
 restart*.csv
@@ -14,7 +14,7 @@ history*.csv
 log*.txt
 su2_log*.txt
 
-# SolidWorks geçici dosyaları
+# SolidWorks temporary files
 ~$*
 *.SLDBAK
 *.swp
@@ -24,5 +24,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Yerel paketleme çıktısı
+# local packaging output
 github_paketi/

@@ -1,0 +1,29 @@
+==================================================================
+ SIMPLE TURBOJET - PRELIMINARY DESIGN RESULTS
+==================================================================
+ Cycle
+  Compressor exit temperature T2                 403.1  K
+  Compressor exit pressure P2                    2.533  bar
+  Compressor work                                115.6  kJ/kg
+  Fuel/air ratio f                              0.0183  
+  Turbine exit temperature T4                    899.3  K
+  Turbine exit pressure P4                       1.399  bar
+  Nozzle pressure ratio (choked?)           1.381 (no)  
+  Exhaust velocity V5                            388.9  m/s
+ Performance
+  Specific thrust                                396.0  N/(kg/s)
+  Air mass flow                                 0.2525  kg/s
+  Thrust                                         100.0  N
+  Fuel flow                                      276.9  g/min
+  TSFC                                           166.2  g/(N·h)
+  Thermal efficiency                               9.8  %
+  Turbine power                                   29.8  kW
+ Main dimensions
+  Compressor tip speed U2                        351.4  m/s
+  Impeller diameter D2                            66.0  mm
+  Speed                                        101,674  rpm
+  Nozzle exit area                                15.6  cm²
+==================================================================
+  Inducer tip diameter D1t                        46.8  mm
+  Turbine mean diameter                           50.5  mm
+  Nozzle exit diameter (with cone)                48.9  mm
