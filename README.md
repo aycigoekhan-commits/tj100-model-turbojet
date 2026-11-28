@@ -1,96 +1,95 @@
-# TJ-100 — 100 N sınıfı model turbojet
+# TJ-100 — 100 N class model turbojet
 
-Radyal kompresörlü, halkasal yanma odalı, tek kademe eksenel türbinli bir model turbojetin sıfırdan tasarımı:
-0D çevrim → 1D meanline → CFD (SU2) → FEA ve titreşim → rotor dinamiği → imalat modeli ve ölçülü resimler.
-Ek olarak tarihî **Power Jets Whittle WU (1937)** motorunun bir rekonstrüksiyonu.
+Clean-sheet design of a model turbojet with a radial compressor, annular combustor and single-stage axial turbine:
+0D cycle → 1D meanline → CFD (SU2) → FEA and vibration → rotordynamics → manufacturing model with dimensioned drawings.
+Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)** engine.
 
-*English summary: open design of a 100 N class model turbojet (radial compressor, annular combustor, single-stage
-axial turbine), taken from cycle analysis through meanline design, SU2 CFD, in-house FEA/Campbell/rotordynamics to a
-manufacturing CAD model with dimensioned drawings. Documentation is in Turkish.*
+![Engine](cad_v5/v5_1_dis.png)
 
-![Motor](cad_v5/v5_1_dis.png)
+> **Status:** design and manufacturing package complete; **the engine has not been built or tested.** All results come
+> from calculation and simulation. A real turbojet spins above 100 000 rpm; rotor burst and fire can cause serious injury.
+> Before manufacturing, the drawings should be approved by a qualified mechanical engineer, the impeller and turbine
+> should be spin-tested, and the engine should be run remotely on a guarded test stand.
+> This repository is provided **as is**; any use is at your own risk.
 
-> **Durum:** Tasarım ve imalat paketi tamam; **motor üretilmedi ve test edilmedi.** Bütün sonuçlar hesap ve
-> simülasyondur. Gerçek bir turbojet 100 000 d/dk üzerinde döner; rotor patlaması ve yangın ciddi yaralanma
-> riski taşır. İmalattan önce resimlerin yetkin bir makine mühendisi tarafından onaylanması, çark ve türbinin
-> spin testinden geçirilmesi ve motorun korumalı bir test sehpasında uzaktan çalıştırılması gerekir.
-> Bu depo **olduğu gibi** paylaşılır; kullanımdan doğan sorumluluk kullanıcıya aittir.
+## Key figures (design point)
 
-## Ana değerler (tasarım noktası)
-
-| Büyüklük | Değer | Kaynak |
+| Quantity | Value | Source |
 |---|---|---|
-| İtki | ≈ 100 N (1000 K türbin giriş sıcaklığında) | tasarım dışı eşleştirme, η_c 0,73 |
-| Devir | 103 470 d/dk | meanline + 3B Euler (kayma faktörü) |
-| Hava debisi | 0,2525 kg/s | çevrim |
-| Kompresör basınç oranı / verimi | 2,47 / ≈ 0,73 | yapısal hex RANS (SU2, k-ω SST) |
-| Özgül yakıt tüketimi | 166 g/(N·h) | tasarım dışı model |
-| Rölanti | %67 (≈ 34 N), surge payı ≈ %18 | tasarım dışı + Campbell |
-| Kütle | 1,80 kg (19 parça) | SolidWorks |
-| Çark / türbin akmaya güvenlik katsayısı | 1,93 / 1,48 (termal dahil) | kendi FEA çözücümüz |
-| Bükülme kritik devri | %126 | Timoshenko kiriş rotor modeli |
+| Thrust | ≈ 100 N at 1000 K turbine inlet temperature | off-design matching, η_c 0.73 |
+| Speed | 103 470 rpm | meanline + 3D Euler (slip factor) |
+| Air mass flow | 0.2525 kg/s | cycle |
+| Compressor pressure ratio / efficiency | 2.47 / ≈ 0.73 | structured hex RANS (SU2, k-ω SST) |
+| Specific fuel consumption | 166 g/(N·h) | off-design model |
+| Idle | 67 % (≈ 34 N), surge margin ≈ 18 % | off-design + Campbell |
+| Mass | 1.80 kg (19 parts) | SolidWorks |
+| Impeller / turbine safety factor to yield | 1.93 / 1.48 (incl. thermal) | in-house FE solver |
+| Bending critical speed | 126 % | Timoshenko beam rotor model |
 
-## Depo yapısı
+## Repository layout
 
-| Yol | İçerik |
+| Path | Content |
 |---|---|
-| [`CALISMA_OZETI.md`](CALISMA_OZETI.md) | Bütün çalışmanın adım adım kaydı (en kapsamlı belge) |
-| [`prototip_degerlendirme.html`](prototip_degerlendirme.html) | İmalata hazırlık değerlendirmesi (Rev C) |
-| [`cad_v5/`](cad_v5) | **Güncel imalat modeli**: SolidWorks parçaları + montaj, `step/` (STEP AP214), `imalat/TJ-100_imalat_resimleri.pdf` (20 sayfa A3) |
-| `cad_v2/`, `cad/` | Önceki sürümlerin STEP ve görselleri |
-| `cad_wu/` | Whittle WU rekonstrüksiyonu (STEP, görseller) |
-| `cfd/` | CFD sonuç özetleri, ayar dosyaları ve görseller (ham ağ/çözüm dosyaları dahil değil) |
-| `fea/` | Gerilme ve Campbell sonuçları |
-| `colab/` | Google Colab RANS denemesi (dört yüzlü ağ; sonuç vermedi, kayıt amaçlı) |
+| [`WORK_SUMMARY.md`](WORK_SUMMARY.md) | Step-by-step log of the whole project (most complete document) |
+| [`design_review.html`](design_review.html) | Manufacturing-readiness design review (Rev C) — download and open in a browser |
+| [`cad_v5/`](cad_v5) | **Current manufacturing model**: SolidWorks parts and assembly, `step/` (STEP AP214), `imalat/TJ-100_manufacturing_drawings.pdf` (20 A3 sheets) |
+| `cad_v2/`, `cad/` | STEP files and images of earlier versions |
+| `cad_wu/` | Whittle WU reconstruction (STEP, images) |
+| `cfd/` | CFD result summaries, solver configs and plots (raw meshes/solutions not included) |
+| `fea/` | Stress and Campbell results |
+| `colab/` | Google Colab RANS attempt (tetrahedral mesh; did not converge, kept for reference) |
 
-### Betikler
+### Scripts
 
-| Betik | Ne yapar |
+| Script | Purpose |
 |---|---|
-| `cycle.py` | 0D Brayton çevrimi |
-| `meanline.py` | Kompresör, kanatlı difüzör ve türbin meanline tasarımı |
-| `compressor_cfd.py`, `compressor_lowspeed.py` | Çark 3B Euler (gmsh + SU2, dönen çerçeve) |
-| `hex_kompresor.py` | Çark için yapısal hex ağ üreticisi + 3B RANS |
-| `diffuser_cfd.py`, `cascade.py` | Difüzör, türbin rotoru ve NGV 2B RANS kafes analizleri |
-| `turbin_bogaz.py` | NGV/rotor boğaz alanı ve kapasite kontrolü |
-| `fem_rotor.py`, `campbell.py` | Dönen parça FEA (döngüsel simetri), modal analiz ve Campbell |
-| `rotordinamik.py`, `rotor_secenek.py`, `rulman.py` | Rotor dinamiği, mil seçenekleri, rulman ömrü |
-| `offdesign.py` | Motor eşleştirmesi, tasarım dışı performans |
-| `yanma.py` | Yanma odası hava dağılımı ve delik boyutları |
-| `imalat_hesaplari.py` | Rotor sıkma, O-halka, tolerans zinciri, balans |
-| `imalat_resimleri.py` | CAD betiğinden ölçülü imalat resimleri (PDF) |
-| `build_turbojet_v5.ps1` + `sw_lib.ps1` | SolidWorks COM otomasyonu ile CAD v5 (PowerShell) |
+| `cycle.py` | 0D Brayton cycle |
+| `meanline.py` | Compressor, vaned diffuser and turbine meanline design |
+| `compressor_cfd.py`, `compressor_lowspeed.py` | Impeller 3D Euler (gmsh + SU2, rotating frame) |
+| `hex_kompresor.py` | Structured hex mesh generator for the impeller + 3D RANS |
+| `diffuser_cfd.py`, `cascade.py` | Diffuser, turbine rotor and NGV 2D RANS cascades |
+| `turbin_bogaz.py` | NGV / rotor throat area and flow capacity check |
+| `fem_rotor.py`, `campbell.py` | Rotating-part FEA (cyclic symmetry), modal analysis and Campbell diagrams |
+| `rotordinamik.py`, `rotor_secenek.py`, `rulman.py` | Rotordynamics, shaft options, bearing life |
+| `offdesign.py` | Engine matching and off-design performance |
+| `yanma.py` | Combustor air split and hole sizing |
+| `imalat_hesaplari.py` | Rotor clamping, O-ring mounts, tolerance chain, balancing |
+| `imalat_resimleri.py` | Dimensioned manufacturing drawings (PDF) generated from the CAD script; `RESIM_DIL=en` for English |
+| `build_turbojet_v5.ps1` + `sw_lib.ps1` | CAD v5 via SolidWorks COM automation (PowerShell) |
 | `build_wu.ps1` | Whittle WU CAD |
 
-## Yeniden çalıştırma
+Script comments and console output are in Turkish; documentation and drawings are in English.
+
+## Reproducing
 
 - **Python 3.11+**: `pip install numpy scipy matplotlib gmsh`
 - **SU2 8.6.0** (CFD): [github.com/su2code/SU2/releases](https://github.com/su2code/SU2/releases) → `tools/su2/bin/SU2_CFD.exe`
-  (depoya dahil değil).
-- **SolidWorks** (CAD betikleri; 2027 Student ile denendi): `powershell -File build_turbojet_v5.ps1`
-- Örnekler:
+  (not included).
+- **SolidWorks** (CAD scripts; tested with 2027 Student): `powershell -File build_turbojet_v5.ps1`
+- Examples:
   ```
   python -X utf8 cycle.py
   python -X utf8 meanline.py
-  python -X utf8 hex_kompresor.py mesh   # ardından: run, post
+  python -X utf8 hex_kompresor.py mesh   # then: run, post
   python -X utf8 fem_rotor.py carki_v5
   python -X utf8 imalat_resimleri.py
   ```
-- CFD koşuları saatler sürer (10 çekirdekte kompresör RANS ≈ 3–4 saat).
+- CFD runs take hours (compressor RANS ≈ 3–4 h on 10 cores).
 
-## Bilinen sınırlamalar
+## Known limitations
 
-- NGV 2B kesitlerle tasarlandı; göbekte akış yerel olarak süpersonik. 3B akış yeniden dağılımı ilk testte
-  itki ve egzoz sıcaklığıyla doğrulanmalı.
-- Kompresör RANS'ı tam yakınsamadı (debi dengesi %2–7); verim üç çalışma noktasında 0,72–0,74 tutarlı.
-- O-halka yatak rijitliği tahmini (0,5–2×10⁶ N/m); montajda ölçülmeli.
-- Yanma CFD'si ve tam motor 3B CFD'si yapılmadı.
+- The NGV was designed from 2D sections; flow at the hub is locally supersonic. 3D redistribution has to be confirmed by
+  measured thrust and exhaust temperature in the first test.
+- The compressor RANS did not fully converge (mass-flow balance 2–7 %); efficiency is consistent at 0.72–0.74 over three
+  operating points.
+- O-ring bearing-mount stiffness is estimated (0.5–2×10⁶ N/m) and should be measured at assembly.
+- No combustion CFD or full-engine 3D CFD.
 
-## Nasıl yapıldı
+## How it was made
 
-Tasarım, Claude (Anthropic) yapay zekâ asistanıyla birlikte yürütüldü. Hesaplar açık kaynak araçlarla
-(SU2, gmsh, NumPy/SciPy) ve kendi yazılan çözücülerle yapıldı; CAD SolidWorks API'si üzerinden betiklerle üretildi.
+The design was carried out together with Claude (Anthropic), an AI assistant. Calculations use open-source tools
+(SU2, gmsh, NumPy/SciPy) and solvers written for this project; the CAD was generated by scripts through the SolidWorks API.
 
-## Lisans
+## License
 
-[CC BY-NC-SA 4.0](LICENSE): atıf vererek paylaşılabilir ve uyarlanabilir, ticari kullanım yasak.
+[CC BY-NC-SA 4.0](LICENSE): share and adapt with attribution; no commercial use.

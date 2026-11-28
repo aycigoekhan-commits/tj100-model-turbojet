@@ -112,6 +112,25 @@ P = {
 }
 
 
+DIL = os.environ.get("RESIM_DIL", "tr")             # tr | en
+UI = []
+if DIL == "en":
+    from imalat_metin_en import P_EN, ADIM_EN, UI_EN, GENEL_EN
+    P, GENEL, UI = P_EN, GENEL_EN, UI_EN
+
+
+def cevir(fig):
+    """İngilizce modda sayfadaki sabit Türkçe ifadeleri çevirir."""
+    if not UI:
+        return
+    import matplotlib.text as mtext
+    for t in fig.findobj(mtext.Text):
+        s = t.get_text()
+        for a, b in UI:
+            s = s.replace(a, b)
+        t.set_text(s)
+
+
 # ------------------------------------------------------------------ CAD betiğinden geometri
 def parcalar_oku():
     s = open(SRC, encoding="ascii", errors="ignore").read()
@@ -162,7 +181,7 @@ def antet(fig, ad, info, sayfa, toplam):
     for y in (24, 38):
         ax.plot([230, 410], [y, y], "k-", lw=0.6)
     ax.plot([320, 320], [10, 52], "k-", lw=0.6)
-    ax.text(233, 45, f"TJ-100 MODEL TURBOJET · {ad.replace('_', ' ')}", fontsize=10, weight="bold", va="center")
+    ax.text(233, 45, f"TJ-100 MODEL TURBOJET · {info.get('baslik', ad.replace('_', ' '))}", fontsize=10, weight="bold", va="center")
     ax.text(233, 31, f"Malzeme: {info['mal'][:58]}", fontsize=6.3, va="center")
     ax.text(233, 17, f"Yöntem: {info['yon'][:58]}", fontsize=6.3, va="center")
     ax.text(323, 31, f"Resim no: TJ-100-{info['no']}   Rev. A", fontsize=7, va="center")
@@ -280,8 +299,10 @@ def parca_sayfasi(pdf, ad, prof, delik, info, sayfa, toplam):
     yy = 0.8
     for n in info["notlar"]:
         nx.text(0, yy, f"• {n}", fontsize=7.4, va="top"); yy -= 0.2
+    cevir(fig)
     if ad in os.environ.get("RESIM_PNG", "").split(","):
         fig.savefig(os.path.join(OUT, f"onizleme_{ad}.png"), dpi=70)
+    cevir(fig)
     pdf.savefig(fig); plt.close(fig)
 
 
@@ -294,7 +315,7 @@ def kapak_ve_liste(pdf, toplam, kutle):
     ax.text(0, y, f"{'No':<4}{'Parça':<22}{'Adet':<6}{'Malzeme / tedarik':<70}{'Kütle (CAD)':>12}", family="monospace", fontsize=7.6, weight="bold")
     y -= 0.03
     for ad, info in P.items():
-        ax.text(0, y, f"{info['no']:<4}{ad:<22}{1:<6}{info['mal'][:68]:<70}{kutle.get(ad, ''):>12}", family="monospace", fontsize=7.4)
+        ax.text(0, y, f"{info['no']:<4}{info.get('baslik', ad)[:21]:<22}{1:<6}{info['mal'][:68]:<70}{kutle.get(ad, ''):>12}", family="monospace", fontsize=7.4)
         y -= 0.027
     y -= 0.02
     ax.text(0, y, "MONTAJ SIRASI", fontsize=11, weight="bold", va="top"); y -= 0.04
@@ -312,8 +333,11 @@ def kapak_ve_liste(pdf, toplam, kutle):
         "Kızdırma bujisi, yakıt ve yağ rakorları, EGT termokuplu. Rotoru elle çevir: sürtme yok, eksenel boşluk ~0.",
         "Montajlı rotor iki düzlemde dinamik balans (G2.5); parçaları işaretle.",
     ]
+    if DIL == "en":
+        adim = ADIM_EN
     for i, a in enumerate(adim, 1):
         ax.text(0, y, f"{i:>2}. {a}", fontsize=8, va="top"); y -= 0.032
+    cevir(fig)
     pdf.savefig(fig); plt.close(fig)
 
 
@@ -329,7 +353,7 @@ def main():
                     kutle[m.group(1)] = m.group(2).replace(",", ".") + " kg"
     adlar = list(P)
     toplam = len(adlar) + 1
-    yol = os.path.join(OUT, "TJ-100_imalat_resimleri.pdf")
+    yol = os.path.join(OUT, "TJ-100_manufacturing_drawings.pdf" if DIL == "en" else "TJ-100_imalat_resimleri.pdf")
     with PdfPages(yol) as pdf:
         kapak_ve_liste(pdf, toplam, kutle)
         for i, ad in enumerate(adlar, 2):

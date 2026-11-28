@@ -1,0 +1,326 @@
+<title>TJ-100 Design Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Düzen: teknik resim antetli tek sütun rapor; bulgular önem şeridiyle, tablolar kendi kaydırma kutusunda */
+:root {
+  --paper: #f6f7f5;
+  --sheet: #ffffff;
+  --ink: #18212b;
+  --muted: #55606b;
+  --rule: #d4d9dc;
+  --accent: #1f4e79;
+  --block: #b42318;
+  --block-bg: #fdecea;
+  --warn: #9a5b00;
+  --warn-bg: #fff4e0;
+  --ok: #2b6a3f;
+  --ok-bg: #e8f3ea;
+  --note-bg: #eaf0f6;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12171c; --sheet: #192028; --ink: #e5eaee; --muted: #9aa6b0; --rule: #2e3943;
+    --accent: #7fb0dc; --block: #ff8a7a; --block-bg: #3a1d1a; --warn: #f0b45a; --warn-bg: #3a2c14;
+    --ok: #7fcf96; --ok-bg: #18301f; --note-bg: #1c2a38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12171c; --sheet: #192028; --ink: #e5eaee; --muted: #9aa6b0; --rule: #2e3943;
+  --accent: #7fb0dc; --block: #ff8a7a; --block-bg: #3a1d1a; --warn: #f0b45a; --warn-bg: #3a2c14;
+  --ok: #7fcf96; --ok-bg: #18301f; --note-bg: #1c2a38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* antet */
+.titleblock { display: grid; grid-template-columns: 1fr auto; border: 2px solid var(--ink); background: var(--sheet); }
+.titleblock .main { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.titleblock .meta { border-left: 2px solid var(--ink); display: grid; grid-template-rows: repeat(4, auto); font-size: 0.82rem; min-width: 190px; }
+.titleblock .meta div { padding: 7px 12px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
+.titleblock .meta div:last-child { border-bottom: 0; }
+.titleblock .meta b { font: 500 0.68rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.titleblock .meta span { font-family: var(--f-mono); }
+@media (max-width: 640px) {
+  .titleblock { grid-template-columns: 1fr; }
+  .titleblock .meta { border-left: 0; border-top: 2px solid var(--ink); grid-template-columns: 1fr 1fr; grid-template-rows: none; min-width: 0; }
+}
+
+/* karar */
+.verdict { border-left: 6px solid var(--block); background: var(--block-bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.verdict .label { font: 700 0.8rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--block); }
+.verdict p.big { font: 700 1.25rem/1.35 var(--f-display); }
+
+/* hazırlık şeridi */
+.readiness { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.ready { background: var(--sheet); border: 1px solid var(--rule); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.ready .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ready h3 { font-size: 0.95rem; }
+.ready p { font-size: 0.86rem; color: var(--muted); }
+
+.chip { font: 600 0.7rem/1 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; white-space: nowrap; }
+.chip.block { color: var(--block); background: var(--block-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+
+/* bulgular */
+.findings { display: flex; flex-direction: column; gap: 12px; }
+.finding { background: var(--sheet); border: 1px solid var(--rule); border-left: 5px solid var(--block); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.finding.warn { border-left-color: var(--warn); }
+.finding.ok { border-left-color: var(--ok); }
+.verdict.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+.verdict.ok .label { color: var(--ok); }
+.finding .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.finding .id { font: 600 0.85rem/1 var(--f-mono); color: var(--muted); }
+.finding dl { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 12px; font-size: 0.94rem; }
+.finding dt { font: 500 0.72rem/1.9 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.finding dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { .finding dl { grid-template-columns: 1fr; } .finding dt { line-height: 1.2; } }
+
+/* tablolar */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 0.72rem/1.3 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--note-bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl.wide table { min-width: 860px; }
+
+ol.steps { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+ol.steps li::marker { font-family: var(--f-mono); color: var(--accent); }
+.note { background: var(--note-bg); padding: 14px 18px; font-size: 0.93rem; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); }
+code { font-family: var(--f-mono); font-size: 0.88em; }
+footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+</style>
+
+<div class="wrap">
+
+<header class="titleblock">
+  <div class="main">
+    <span class="eyebrow">Design review · manufacturing readiness</span>
+    <h1>TJ-100 model turbojet: prototype design review</h1>
+    <p>100 N class model turbojet with radial compressor (103 470 rpm, 0.2525 kg/s, PR 2.47, TIT 1000 K). The 8 blocking and 6 major findings of Rev A were addressed in the v5 manufacturing model; this revision shows how each was closed and lists the remaining verification steps.</p>
+  </div>
+  <div class="meta">
+    <div><b>Document</b><span>TJ-100-DR-01</span></div>
+    <div><b>Revision</b><span>C</span></div>
+    <div><b>Date</b><span>28.11.2026</span></div>
+    <div><b>CAD status</b><span>v5b · 19 parts · 1.80 kg</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="verdict ok">
+    <span class="label">Verdict (Rev C)</span>
+    <p class="big">The manufacturing package can go to the workshop. Parts can be assembled, load paths are defined, drawings are dimensioned and toleranced.</p>
+    <p>Before cutting metal, a qualified mechanical engineer should sign the drawings, and a foundry should be consulted for the turbine. The pre-run verification steps (spin test, O-ring stiffness measurement, balancing) are listed below; they can only be done once the parts exist.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Deliverables</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>File</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr><td><code>cad_v5/imalat/TJ-100_manufacturing_drawings.pdf</code></td><td>20 A3 sheets: parts list + assembly sequence; for 19 parts a half section, coordinate table (x, Ø), hole table, critical tolerances and manufacturing notes. Geometry is read directly from the CAD script.</td></tr>
+        <tr><td><code>cad_v5/step/*.step</code></td><td>19 parts + assembly (master data for blade surfaces)</td></tr>
+        <tr><td><code>cad_v5/*.SLDPRT, Turbojet_Montaj_v5.SLDASM</code></td><td>SolidWorks model; interference check 0</td></tr>
+        <tr><td><code>imalat_hesaplari.txt</code></td><td>Clamp load, thermal preload, O-ring, tolerance chain, balancing and cooling-air calculations</td></tr>
+        <tr><td><code>fea/fea_carki_v5.txt</code>, <code>fea/campbell_*_v5.txt</code></td><td>Stress and vibration analysis of the impeller with hub boss and of the turbine</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Blocking findings: how they were closed</h2>
+  <div class="findings">
+    <article class="finding ok">
+      <div class="head"><span class="id">B1</span><h3>One-piece casing → three parts</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd><b>Compressor cover</b> (6061-T6, machined: intake + 4×M3 mounting flange, shroud contour, diffuser front wall, spigot sleeve), <b>outer casing</b> (0.8 mm AISI 321 sheet, Ø110) and <b>nozzle</b> (0.8 mm 321, spun). Shroud contour and sleeve are machined in one setup (concentricity ≤ 0.01). Cover + casing + nozzle 0.57 kg (old one-piece casing 1.22 kg); engine 2.50 → 1.80 kg.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B2</span><h3>Load path and assembly sequence</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>Tunnel front flange to diffuser with 4×M3 (screws from behind, clear of the impeller); the 4 diffuser arms pilot into the cover sleeve and casing + cover + arm are tied by 4 radial M3 screws; NGV to tunnel rear flange 4×M2.5 (from behind); casing to NGV 6×M2.5; nozzle to NGV shroud ring 6×M2.5; combustor slides into NGV sockets at the rear and is located by 3 radial pins at the front; tail-cone struts welded to the nozzle.</dd>
+        <dt>Check</dt><dd>A 12-step assembly sequence was checked geometrically. Two more clashes were found and fixed on the way: the inner liner did not pass the tunnel flange (r 16 → 18 mm), and the fuel/oil lines blocked fitting of the outer casing (they now end inside the casing and connect through external fittings).</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B3</span><h3>Torque transmission and rotor clamping</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>M8×0.75 threads at both shaft ends; front stack: spinner nut → impeller → shim → front bearing → shaft shoulder; rear stack: rear nut (Inconel 718) → turbine → spacer → rear bearing → shaft shoulder.</dd>
+        <dt>Calculation</dt><dd>Turbine torque 2.81 N·m; friction drive needs 3 500 N, 4 000 N selected (nut torque 6.4 N·m, thread stress 98 MPa). When hot, the turbine hub grows more than the shaft and preload rises by 550 N; with the hot modulus 3 950 N remains → sufficient.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B4</span><h3>Impeller bore stress</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>5 mm hub boss added behind the impeller, front bearing moved 5 mm aft (x 50.5–57.5). FEA repeated (158 k elements).</dd>
+        <dt>Result</dt><dd>Peak bore stress 397 → <b>261 MPa</b>, 99.5 % value 284 → 200 MPa. Safety factor to yield 1.3 → <b>1.93</b>; 1.59 at 110 % speed; 1.34 in a 120 % spin test (no yield). Rotordynamics repeated with the new bearing position: bending critical 126 %.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B5</span><h3>O-ring bearing mounts</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>Tunnel changed to stainless steel (AISI 321). Seats Ø22.1 (50 µm radial clearance to the bearing), two O-ring grooves Ø23.7×1.4 per seat (22×1 FKM, 15 % squeeze), DIN 472 circlip grooves, 20 N wave-spring preload on the rear bearing.</dd>
+        <dt>Calculation</dt><dd>For stiffness 0.5–3×10⁶ N/m: rigid-body criticals 14–35 % (passed during start), bending critical 125–128 %. The shaft must stay a welded tube: a solid shaft drops the bending critical to 106 %.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B6</span><h3>Auxiliary systems</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>Fuel manifold (Ø3) + 6 needles into the vaporiser sticks; Ø1.2 oil lines (front bearing, and along the tunnel to the rear bearing, at 210°); glow plug (x 86); 3 locating pins; EGT thermocouple port (nozzle, x 225); test-stand flange (4×M3 on the cover). All interference-free.</dd>
+        <dt>Purchase</dt><dd>ECU + fuel pump/valve, glow plug, propane start kit, thermocouple and speed sensor are standard model-jet equipment.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B7</span><h3>Dimensioned manufacturing drawings</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>20-sheet A3 set. Rotating parts dimensioned by coordinate tables per ISO 129 (x and Ø of every vertex), enlarged detail views for long parts; hole tables; datum-referenced geometric tolerances; material, heat treatment, inspection, balancing and spin-test notes. STEP is the master for blade surfaces.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">B8</span><h3>Tip-clearance chain and centring</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Done</dt><dd>Axial datum: the diffuser vane tips bear on the cover front wall. Radial: tunnel front pilot → diffuser bore (H7/g6) → arm ends R51.6 → cover sleeve (H7/g6), total ≤ 0.05 mm.</dd>
+        <dt>Calculation</dt><dd>Worst-case chain ±0.18 mm (0.22–0.58 mm without a shim). A 0.30–0.70 mm shim set adjusts it to 0.40 ± 0.03 mm at assembly; the measuring method is on the drawing.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Major findings</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>No</th><th>Topic</th><th>Status</th><th>Resolution</th></tr></thead>
+      <tbody>
+        <tr><td class="num">M1</td><td>NGV material</td><td><span class="chip ok">Closed</span></td><td>Inconel 718 rings + 625 sheet vanes, vacuum brazed (or 713C casting). Turbine shroud ring integrated into the NGV (0.6 mm tip clearance).</td></tr>
+        <tr><td class="num">M2</td><td>Hot rear end of the tunnel</td><td><span class="chip ok">Closed</span></td><td>Tunnel in AISI 321; diffuser is a separate aluminium part.</td></tr>
+        <tr><td class="num">M3</td><td>Turbine manufacture</td><td><span class="chip warn">Procurement</span></td><td>713C investment casting + HIP or 5-axis from Inconel 718; trailing edge R0.2; X-ray + dye penetrant. Foundry selection is up to the owner.</td></tr>
+        <tr><td class="num">M4</td><td>Bearing speed limit</td><td><span class="chip warn">Procurement</span></td><td>608 hybrid ceramic P4, high-speed cage; start with a 25 h service interval.</td></tr>
+        <tr><td class="num">M5</td><td>Combustor</td><td><span class="chip ok">Closed</span></td><td>Hastelloy X 0.8 mm; cooling holes 3×24×Ø1.9 outer + 2×22×Ø1.4 inner (15 % of the air, as designed); spigoted rear ends.</td></tr>
+        <tr><td class="num">M6</td><td>TIT decision</td><td><span class="chip ok">Decided</span></td><td>Prototype runs at 1000 K (≈ 100 N); the limit is raised only after measurements.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Findings raised during the revisions</h2>
+  <div class="findings">
+    <article class="finding ok">
+      <div class="head"><span class="id">N1</span><h3>Diffuser arm count: EO6 resonance</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Finding</dt><dd>The first layout had 6 arms. Campbell analysis showed EO6 crossing impeller blade mode 2 (10.4 kHz) exactly at 100 % speed.</dd>
+        <dt>Fix</dt><dd>4 arms: the EO4 line crosses the first mode at 129 % speed, outside the operating range.</dd>
+      </dl>
+    </article>
+    <article class="finding warn">
+      <div class="head"><span class="id">N2</span><h3>Idle speed 60 % → 67 %</h3><span class="chip warn">Operation</span></div>
+      <dl>
+        <dt>Finding</dt><dd>The hub boss shifted the impeller modes: diffuser-vane excitation EO17 crosses mode 3 at 62 %, close to the former 60 % idle. Other crossings at 77 % and 81 %.</dd>
+        <dt>Decision</dt><dd>Idle <b>67 % (69 300 rpm)</b>, surge margin ≈ 18 %. No continuous running at 59–65 % and 74–84 % (dwell-free bands in the ECU); pass through only.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">N3</span><h3>NGV under-turned the flow</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Finding</dt><dd>The NGV had never been analysed with CFD. Throat geometry gave o/s = 0.58 (target cos 64.3° ≈ 0.43). 2D RANS confirmed: 23 vanes of 5.2 mm chord turned the flow to <b>52.5°</b> instead of 64.3° and passed 36 % too much mass flow. The turbine would have produced too little work for the engine to reach its design point.</dd>
+        <dt>Fix</dt><dd>Vane count kept at 23 (Campbell constraint). Axial chord 5.2 → <b>8.0 mm</b>, twisted vanes with metal exit angles 70° / 71° / 73° (hub / mid / tip). RANS: flow 65.1° / 64.6° / 64.4°, total capacity 1.4 % below target, loss Y 0.05–0.08. NGV moved 3 mm forward; combustor and sockets shortened.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">N4</span><h3>EO12 resonance in the turbine</h3><span class="chip ok">Closed</span></div>
+      <dl>
+        <dt>Finding</dt><dd>Turbine Campbell repeated with the final stator layout. The 12 inner-liner cooling holes (EO12) crossed blade mode 2 at 66 % (idle) and came within 9 % of mode 4 at design speed.</dd>
+        <dt>Fix</dt><dd>Inner rows 22 × Ø1.4 (same total area). All stationary excitations ≥ 12 % away at design speed, no crossing in the 62–72 % band.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">N5</span><h3>Rotor capacity and performance model</h3><span class="chip ok">Checked</span></div>
+      <dl>
+        <dt>Result</dt><dd>Integrated over the span, the rotor section CFDs are ≈ 2 % below the required capacity (tip deficit balanced by the hub). Off-design model updated with η_c 0.73: <b>99.8 N</b> at 1000 K, TSFC 166 g/(N·h); 34 N at the 67 % idle with ≈ 18 % surge margin.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Critical tolerances on the drawings (summary)</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Feature</th><th>Value</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Shaft journals and seats</td><td class="num">Ø8 k5, Ra 0.2; runout ≤ 0.003</td><td>Bearing fit, balance</td></tr>
+        <tr><td>Impeller and turbine bore</td><td class="num">Ø8 H5; hub faces perpendicularity 0.005</td><td>Centring, clamp faces</td></tr>
+        <tr><td>Bearing seats</td><td class="num">Ø22.1 +0.013/0; coaxiality ≤ 0.010</td><td>O-ring mounts</td></tr>
+        <tr><td>Pilots</td><td class="num">Ø27.4 H7/g6, Ø103.2 H7/g6</td><td>Centring the shroud to the rotor</td></tr>
+        <tr><td>Shroud contour / blade tip</td><td class="num">profile 0.05 / 0.03</td><td>0.40 mm tip clearance</td></tr>
+        <tr><td>Tip clearance (assembly)</td><td class="num">0.40 ± 0.03 (shim)</td><td>η_c ≈ 0.73</td></tr>
+        <tr><td>Turbine tip / shroud ring</td><td class="num">Ø63.8 −0.02 / Ø65.0 +0.03</td><td>0.6 mm tip clearance</td></tr>
+        <tr><td>Balance</td><td class="num">G2.5: impeller ≤ 0.026, turbine ≤ 0.030 g·mm</td><td>103 470 rpm</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Verification after manufacture</h2>
+  <p>These cannot be done on a computer; apply them in order once the parts exist.</p>
+  <ol class="steps">
+    <li><b>Part inspection:</b> dimensional check (CMM preferred), dye penetrant on impeller and turbine, X-ray of a cast turbine.</li>
+    <li><b>Spin test:</b> impeller and turbine separately at 120 % (124 000 rpm) in a containment pit; measure diameters before and after.</li>
+    <li><b>O-ring stiffness:</b> 20 N radial load on the bearing, deflection by dial gauge; expected 10–40 µm (k 0.5–2×10⁶ N/m), limit 3×10⁶.</li>
+    <li><b>Tip-clearance setting</b> (shim selection) and <b>assembled-rotor balancing</b> (two planes, G2.5).</li>
+    <li><b>Cold motoring</b> to 30 % (starter), vibration and bearing temperature; the rigid-body critical near 20 % should be passed with damping.</li>
+    <li><b>Ignition and run-up:</b> propane → kerosene, idle 67 %; steps 70 % → 90 % → 100 %; no dwelling in the dwell-free bands. Record thrust, fuel flow and EGT.</li>
+    <li><b>First teardown</b> (~1 h): rub marks on the shroud, bearings, hot streaks on the liner.</li>
+  </ol>
+  <div class="note">
+    <b>Safety</b>
+    <p>Rotor burst energy is in the kilojoule range. Surround the test stand with steel guard plates in the rotor planes, run the engine remotely and keep everyone out of the rotor planes; have a CO₂ extinguisher, hearing protection and a fuel shut-off valve ready. For flight use, check the local civil aviation regulations.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Verified design summary</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Topic</th><th>Result</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>Compressor</td><td class="num">PR 2.47 · η 0.73</td><td>Meanline, 3D Euler, hex RANS</td></tr>
+        <tr><td>Performance</td><td class="num">≈ 100 N @ 1000 K · TSFC 166 g/(N·h)</td><td>Off-design matching (η_c 0.73)</td></tr>
+        <tr><td>NGV</td><td class="num">Flow 64.4–65.1° · capacity −1.4 %</td><td>2D RANS, 3 sections</td></tr>
+        <tr><td>Turbine vibration</td><td class="num">Stationary excitations ≥ 12 % away</td><td>Campbell, final stator layout</td></tr>
+        <tr><td>Impeller strength</td><td class="num">SF 1.93 (yield)</td><td>FEA, with hub boss</td></tr>
+        <tr><td>Turbine strength</td><td class="num">SF 1.48 (incl. thermal)</td><td>FEA, Inconel 713C</td></tr>
+        <tr><td>Rotordynamics</td><td class="num">Bending critical 126 %</td><td>Timoshenko beam, O-ring mounts</td></tr>
+        <tr><td>Assembly</td><td class="num">19 parts · 0 interferences · 1.80 kg</td><td>SolidWorks</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>TJ-100-DR-01 Rev C · Of the 14 findings in Rev A, 12 were closed by CAD/analysis and 2 are procurement decisions; 5 further findings raised during the revisions (EO6, idle, NGV turning, EO12, performance) were closed. The review is based on computer design and analysis; the drawings should be approved by a qualified mechanical engineer before manufacture.</footer>
+</div>

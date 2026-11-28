@@ -15,7 +15,8 @@ DST = os.path.join(HERE, "github_paketi", "tj100-model-turbojet")
 MAX_MB = 20.0
 
 KOK_UZANTI = {".py", ".ps1", ".txt", ".png", ".svg", ".json", ".html"}
-KOK_HARIC = {"offdesign_sonuclar_eta075.txt"}
+KOK_HARIC = {"offdesign_sonuclar_eta075.txt", "prototip_degerlendirme.html"}   # depo İngilizce: Türkçe rapor yerine design_review.html
+HARIC_DOSYA = {"TJ-100_imalat_resimleri.pdf"}
 KLASOR_KURAL = {
     "cad_v5": {".sldprt", ".sldasm", ".step", ".png", ".pdf", ".txt"},
     "cad_v2": {".step", ".png", ".pdf"},
@@ -44,9 +45,12 @@ def temiz_ozet():
 
 
 def main():
-    if os.path.exists(DST):
-        shutil.rmtree(DST)
-    os.makedirs(DST)
+    os.makedirs(DST, exist_ok=True)
+    for f in os.listdir(DST):                     # .git korunur (depo geçmişi), geri kalan her şey yeniden üretilir
+        if f == ".git":
+            continue
+        p = os.path.join(DST, f)
+        shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     n, toplam, atlanan = 0, 0, []
     for f in sorted(os.listdir(HERE)):
         p = os.path.join(HERE, f)
@@ -57,15 +61,15 @@ def main():
             for f in dosyalar:
                 p = os.path.join(kok, f)
                 rel = os.path.relpath(p, HERE)
-                if f.startswith("~$") or os.path.splitext(f)[1].lower() not in uz:
+                if f.startswith("~$") or f in HARIC_DOSYA or f.startswith("onizleme_") or os.path.splitext(f)[1].lower() not in uz:
                     continue
                 mb = os.path.getsize(p) / 2 ** 20
                 if mb > MAX_MB:
                     atlanan.append(f"{rel} ({mb:.0f} MB)"); continue
                 kopyala(p, rel); n += 1; toplam += os.path.getsize(p)
-    with open(os.path.join(DST, "CALISMA_OZETI.md"), "w", encoding="utf-8") as fh:
-        fh.write(temiz_ozet())
     sab = os.path.join(HERE, "github_sablon")
+    for f in ("WORK_SUMMARY.md", "design_review.html"):
+        shutil.copy2(os.path.join(sab, f), os.path.join(DST, f))
     shutil.copy2(os.path.join(sab, "README.md"), os.path.join(DST, "README.md"))
     shutil.copy2(os.path.join(sab, "gitignore.txt"), os.path.join(DST, ".gitignore"))
     for f in os.listdir(sab):
