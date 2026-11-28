@@ -1,0 +1,30 @@
+﻿==============================================================
+ BASİT TURBOJET - ÖN TASARIM SONUÇLARI
+==============================================================
+ Çevrim
+  Kompresör çıkış sıcaklığı T2                 403.1  K
+  Kompresör çıkış basıncı P2                   2.533  bar
+  Kompresör işi                                115.6  kJ/kg
+  Yakıt/hava oranı f                          0.0183  
+  Türbin çıkış sıcaklığı T4                    899.3  K
+  Türbin çıkış basıncı P4                      1.399  bar
+  Nozul basınç oranı (boğulma?)         1.381 (hayır)  
+  Egzoz hızı V5                                388.9  m/s
+  Egzoz sıcaklığı T5                           833.5  K
+ Performans
+  Özgül itki                                   396.0  N/(kg/s)
+  Hava debisi                                 0.2525  kg/s
+  Yakıt debisi                                 276.9  g/dk
+  TSFC                                         166.2  g/(N·h)
+  Isıl verim                                     9.8  %
+ Ana ölçüler
+  Kompresör uç hızı U2                         351.4  m/s
+  Kompresör çark çapı D2                        66.0  mm
+  Devir                                      101,674  rpm
+  Inducer uç çapı D1t                           46.8  mm
+  Inducer göbek çapı D1h                        16.0  mm
+  Türbin ortalama çapı                          50.5  mm
+  Türbin kanat yüksekliği                       13.1  mm
+  Türbin uç çapı                                63.6  mm
+  Nozul çıkış çapı (koni ile)                   48.9  mm
+==============================================================

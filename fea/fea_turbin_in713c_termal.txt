@@ -1,0 +1,9 @@
+turbin_in713c (Inconel 713C (650 °C E)) @ 103470 rpm — sektör 9.0°, 124723 eleman
+  von Mises maks          :    754.3 MPa  (x = 194.9 mm, r = 20.5 mm)
+  von Mises %99.5 değeri  :    459.6 MPa  (tekil nokta etkisinden arındırılmış)
+  maks. yer değiştirme    :   0.0842 mm
+  disk göbeği             :    501.0 MPa (%99.5), ortalama 218.9 MPa
+  disk jantı              :    204.5 MPa (%99.5), ortalama 122.0 MPa
+  kanat kökü              :    541.3 MPa (%99.5), ortalama 217.4 MPa
+  kanat                   :    345.7 MPa (%99.5), ortalama 147.9 MPa
+  kök radyüsü (kenar köşeleri hariç): maks 411.8 MPa, %99 360.0 MPa

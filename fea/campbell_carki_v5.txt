@@ -1,0 +1,24 @@
+CAMPBELL ANALİZİ (ND0 modları, merkezkaç sertleşmesi + spin yumuşaması dahil)
+
+Kompresör çarkı v5, arka göbekli (7075-T6)
+  mod          0k       41k       72k      103k      109k  tip (tasarım devrinde)
+    1        8.8k      8.8k      8.9k      8.9k      8.9k  kanat
+    2       10.3k     10.3k     10.3k     10.4k     10.4k  kanat
+    3       18.3k     18.3k     18.3k     18.3k     18.3k  kanat
+    4       22.5k     22.5k     22.6k     22.6k     22.6k  kanat
+    5       23.7k     23.7k     23.7k     23.8k     23.8k  kanat
+    6       36.0k     36.0k     36.0k     36.1k     36.1k  kanat
+    7       40.9k     40.9k     41.0k     41.1k     41.1k  kanat
+    8       41.3k     41.3k     41.4k     41.5k     41.6k  kanat
+  ! EO17 × mod 2: 36,344 rpm (%35) — aralık kenarında
+  ! EO17 × mod 3: 64,607 rpm (%62) — ÇALIŞMA ARALIĞINDA
+  ! EO17 × mod 4: 79,679 rpm (%77) — ÇALIŞMA ARALIĞINDA
+  ! EO17 × mod 5: 83,791 rpm (%81) — ÇALIŞMA ARALIĞINDA
+  ! EO6 × mod 1: 88,694 rpm (%86) — ÇALIŞMA ARALIĞINDA
+  ! EO6 × mod 2: 103,766 rpm (%100) — ÇALIŞMA ARALIĞINDA
+  EO1   tasarım devrinde    1.7 kHz; en yakın mod 1    8.9 kHz (fark %+415)
+  EO2   tasarım devrinde    3.4 kHz; en yakın mod 1    8.9 kHz (fark %+157)
+  EO3   tasarım devrinde    5.2 kHz; en yakın mod 1    8.9 kHz (fark %+72)
+  EO4   tasarım devrinde    6.9 kHz; en yakın mod 1    8.9 kHz (fark %+29)
+  EO17  tasarım devrinde   29.3 kHz; en yakın mod 5   23.8 kHz (fark %-19)
+  EO6   tasarım devrinde   10.3 kHz; en yakın mod 2   10.4 kHz (fark %+0)

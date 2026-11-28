@@ -1,0 +1,139 @@
+{
+  "whittle_wu": {
+    "motor": "Whittle WU",
+    "gaz": {
+      "hava_cp": 1005.0,
+      "hava_gamma": 1.4,
+      "sicak_cp": 1150.0,
+      "sicak_gamma": 1.33,
+      "R": 287.0
+    },
+    "kompresor": {
+      "alan": "tek kanat aralığı, 12.00° periyodik, çift taraflı: tek yüz modellenir",
+      "giris_toplam_basinc_Pa": 101325.0,
+      "giris_toplam_sicaklik_K": 288.15,
+      "giris_akis_yonu": "eksenel",
+      "devir_rpm": 17750,
+      "cikis_kutle_debisi_kg_s": 5.85,
+      "cikis_statik_basinc_tahmini_Pa": 251925,
+      "ilk_hucre_yuksekligi_um": 1.41,
+      "turbulans_modeli": "k-omega SST",
+      "kontrol_degerleri": {
+        "basinc_orani": 4.531,
+        "M2": 1.117,
+        "alfa2_radyalden_deg": 72.2
+      }
+    },
+    "turbin": {
+      "alan": "tek kanat aralığı, 5.45° periyodik",
+      "giris_toplam_basinc_Pa": 436121,
+      "giris_toplam_sicaklik_K": 1052.0,
+      "giris_akis_acisi_eksenden_deg (NGV yoksa rotor önü)": 70.5,
+      "devir_rpm": 17750,
+      "cikis_statik_basinc_tahmini_Pa": 175213,
+      "kutle_debisi_kg_s": 11.9044,
+      "ilk_hucre_yuksekligi_um": 2.83,
+      "turbulans_modeli": "k-omega SST",
+      "kontrol_degerleri": {
+        "psi": 2.01,
+        "phi": 0.712,
+        "M_rel2": 0.674
+      }
+    }
+  },
+  "model_jet": {
+    "motor": "Model jet (düzeltilmiş)",
+    "gaz": {
+      "hava_cp": 1005.0,
+      "hava_gamma": 1.4,
+      "sicak_cp": 1150.0,
+      "sicak_gamma": 1.33,
+      "R": 287.0
+    },
+    "kompresor": {
+      "alan": "tek kanat aralığı, 15.00° periyodik",
+      "giris_toplam_basinc_Pa": 101325.0,
+      "giris_toplam_sicaklik_K": 288.15,
+      "giris_akis_yonu": "eksenel",
+      "devir_rpm": 101674,
+      "cikis_kutle_debisi_kg_s": 0.2525,
+      "cikis_statik_basinc_tahmini_Pa": 162435,
+      "ilk_hucre_yuksekligi_um": 1.22,
+      "turbulans_modeli": "k-omega SST",
+      "kontrol_degerleri": {
+        "basinc_orani": 2.54,
+        "M2": 0.957,
+        "alfa2_radyalden_deg": 65.2
+      }
+    },
+    "turbin": {
+      "alan": "tek kanat aralığı, 9.00° periyodik",
+      "giris_toplam_basinc_Pa": 244449,
+      "giris_toplam_sicaklik_K": 1000.0,
+      "giris_akis_acisi_eksenden_deg (NGV yoksa rotor önü)": 64.1,
+      "devir_rpm": 101674,
+      "cikis_statik_basinc_tahmini_Pa": 140541,
+      "kutle_debisi_kg_s": 0.2571,
+      "ilk_hucre_yuksekligi_um": 4.48,
+      "turbulans_modeli": "k-omega SST",
+      "kontrol_degerleri": {
+        "psi": 1.589,
+        "phi": 0.772,
+        "M_rel2": 0.452
+      }
+    }
+  },
+  "model_jet_v3": {
+    "motor": "Model jet v3",
+    "gaz": {
+      "hava_cp": 1005.0,
+      "hava_gamma": 1.4,
+      "sicak_cp": 1150.0,
+      "sicak_gamma": 1.33,
+      "R": 287.0
+    },
+    "kompresor": {
+      "alan": "tek kanat aralığı, 15.00° periyodik",
+      "giris_toplam_basinc_Pa": 101325.0,
+      "giris_toplam_sicaklik_K": 288.15,
+      "giris_akis_yonu": "eksenel",
+      "devir_rpm": 103470.0,
+      "cikis_kutle_debisi_kg_s": 0.2525,
+      "cikis_statik_basinc_tahmini_Pa": 165970,
+      "ilk_hucre_yuksekligi_um": 1.2,
+      "turbulans_modeli": "k-omega SST",
+      "kontrol_degerleri": {
+        "basinc_orani": 2.54,
+        "M2": 0.938,
+        "alfa2_radyalden_deg": 65.2
+      }
+    },
+    "turbin": {
+      "alan": "tek kanat aralığı, 9.00° periyodik",
+      "giris_toplam_basinc_Pa": 244459,
+      "giris_toplam_sicaklik_K": 1000.0,
+      "giris_akis_acisi_eksenden_deg (NGV yoksa rotor önü)": 64.0,
+      "devir_rpm": 103470.0,
+      "cikis_statik_basinc_tahmini_Pa": 140542,
+      "kutle_debisi_kg_s": 0.2571,
+      "ilk_hucre_yuksekligi_um": 4.59,
+      "turbulans_modeli": "k-omega SST",
+      "kontrol_degerleri": {
+        "psi": 1.534,
+        "phi": 0.75,
+        "M_rel2": 0.435
+      }
+    },
+    "difuzor": {
+      "kanat_sayisi": 17,
+      "r3_m": 0.0355,
+      "r4_m": 0.045,
+      "genislik_m": 0.0067,
+      "giris_toplam_basinc_Pa": 292618,
+      "giris_toplam_sicaklik_K": 405.37,
+      "giris_akis_acisi_radyalden_deg": 72.72,
+      "cikis_statik_basinc_tahmini_Pa": 268515,
+      "kutle_debisi_kg_s": 0.2525
+    }
+  }
+}

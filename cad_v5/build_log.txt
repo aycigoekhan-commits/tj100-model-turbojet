@@ -1,0 +1,409 @@
+[14:14:49] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:14:49] -- Mil
+[14:14:57]   malzeme: AISI 4340 Çelik, normalize
+[14:14:57]   Mil -> govde sayisi: 1 | X 4,0..206,0 | Y -10,0..10,0 | Z -10,0..10,0 mm | kutle: 0,184 kg
+[14:14:57]   kaydedildi: Mil.SLDPRT
+[14:14:57] -- Burun_Somunu
+[14:15:01]   HATA: Revolve basarisiz (Çizim1)
+[14:15:01]   satir: 340
+[14:15:01] -- Arka_Somun
+[14:15:05]   malzeme: AISI 4340 Çelik, normalize
+[14:15:05]   Arka_Somun -> govde sayisi: 1 | X 197,5..203,5 | Y -6,5..6,5 | Z -6,5..6,5 mm | kutle: 0,004 kg
+[14:15:05]   kaydedildi: Arka_Somun.SLDPRT
+[14:15:05] -- Ayar_Pulu_On
+[14:15:09]   malzeme: AISI 4340 Çelik, normalize
+[14:15:09]   Ayar_Pulu_On -> govde sayisi: 1 | X 50,0..50,5 | Y -6,5..6,5 | Z -6,5..6,5 mm | kutle: 0,000 kg
+[14:15:09]   kaydedildi: Ayar_Pulu_On.SLDPRT
+[14:15:09] -- Ara_Burc_Arka
+[14:15:13]   malzeme: AISI 4340 Çelik, normalize
+[14:15:14]   Ara_Burc_Arka -> govde sayisi: 1 | X 183,0..183,5 | Y -6,5..6,5 | Z -6,5..6,5 mm | kutle: 0,000 kg
+[14:15:14]   kaydedildi: Ara_Burc_Arka.SLDPRT
+[14:15:14] -- Rulmanlar
+[14:15:21]   malzeme: AISI 4340 Çelik, normalize
+[14:15:21]   Rulmanlar -> govde sayisi: 2 | X 50,5..183,0 | Y -11,0..11,0 | Z -11,0..11,0 mm | kutle: 0,036 kg
+[14:15:22]   kaydedildi: Rulmanlar.SLDPRT
+[14:15:22] -- Segman_Yay
+[14:15:33]   malzeme: AISI 4340 Çelik, normalize
+[14:15:33]   Segman_Yay -> govde sayisi: 2 | X 49,5..176,0 | Y -11,5..11,5 | Z -11,5..11,5 mm | kutle: 0,003 kg
+[14:15:34]   kaydedildi: Segman_Yay.SLDPRT
+[14:15:34] -- Kompresor_Carki
+[14:16:10]   malzeme: 7075-T6 (SN)
+[14:16:11]   Kompresor_Carki -> govde sayisi: 1 | X 18,0..50,0 | Y -33,0..33,0 | Z -33,0..33,0 mm | kutle: 0,104 kg
+[14:16:11]   kaydedildi: Kompresor_Carki.SLDPRT
+[14:16:11] -- Turbin
+[14:17:28]   kok fillet (govde): R0.5 mm, 160 kenar
+[14:17:28]   malzeme: AISI 304
+[14:17:42]   Turbin -> govde sayisi: 1 | X 183,5..197,5 | Y -32,0..32,0 | Z -32,0..32,0 mm | kutle: 0,128 kg
+[14:17:42]   kaydedildi: Turbin.SLDPRT
+[14:17:42] -- Kompresor_Kapagi
+[14:18:01]   malzeme: 6061-T6 (SS)
+[14:18:02]   Kompresor_Kapagi -> govde sayisi: 1 | X -0,4..50,0 | Y -54,6..54,6 | Z -54,6..54,6 mm | kutle: 0,184 kg
+[14:18:02]   kaydedildi: Kompresor_Kapagi.SLDPRT
+[14:18:02] -- Difuzor
+[14:18:34]   malzeme: 6061-T6 (SS)
+[14:18:34]   Difuzor -> govde sayisi: 1 | X 35,2..50,0 | Y -51,6..51,6 | Z -46,2..46,2 mm | kutle: 0,058 kg
+[14:18:35]   kaydedildi: Difuzor.SLDPRT
+[14:18:35] -- Mil_Tuneli
+[14:19:01]   HATA: Aci duzlemi bulunamadi (240 derece)
+[14:19:01]   satir: 416
+[14:19:01] -- Yanma_Odasi
+[14:20:23]   malzeme: AISI 304
+[14:20:24]   Yanma_Odasi -> govde sayisi: 1 | X 57,0..180,2 | Y -46,4..46,4 | Z -46,4..46,4 mm | kutle: 0,332 kg
+[14:20:25]   kaydedildi: Yanma_Odasi.SLDPRT
+[14:20:25] -- NGV_Stator
+[14:21:31]   malzeme: AISI 304
+[14:21:33]   NGV_Stator -> govde sayisi: 1 | X 176,0..198,0 | Y -35,0..35,0 | Z -35,0..35,0 mm | kutle: 0,116 kg
+[14:21:33]   kaydedildi: NGV_Stator.SLDPRT
+[14:21:33] -- Dis_Govde
+[14:22:01]   HATA: Aci duzlemi bulunamadi (240 derece)
+[14:22:01]   satir: 416
+[14:22:01] -- Nozul
+[14:22:12]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:22:13]   Nozul -> govde sayisi: 1 | X 192,0..235,1 | Y -35,8..35,8 | Z -35,8..35,8 mm | kutle: 0,055 kg
+[14:22:13]   kaydedildi: Nozul.SLDPRT
+[14:22:13] -- Kuyruk_Konisi
+[14:22:17]   HATA: Revolve basarisiz (Çizim1)
+[14:22:17]   satir: 340
+[14:22:17] -- Yakit_Yag_Hatlari
+[14:22:27]   HATA: CreateLine basarisiz (nokta 24)
+[14:22:27]   satir: 76
+[14:22:27] -- Kizdirma_Bujisi
+[14:22:31]   malzeme: AISI 304
+[14:22:31]   Kizdirma_Bujisi -> govde sayisi: 1 | X 83,5..88,5 | Y 43,5..62,0 | Z -2,5..2,5 mm | kutle: 0,003 kg
+[14:22:31]   kaydedildi: Kizdirma_Bujisi.SLDPRT
+[14:22:31] -- Montaj
+[14:22:33]   eklendi + sabitlendi: Mil-1
+[14:22:33]   eklendi + sabitlendi: Arka_Somun-1
+[14:22:33]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:22:34]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:22:34]   eklendi + sabitlendi: Rulmanlar-1
+[14:22:34]   eklendi + sabitlendi: Segman_Yay-1
+[14:22:35]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:22:35]   eklendi + sabitlendi: Turbin-1
+[14:22:35]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:22:35]   eklendi + sabitlendi: Difuzor-1
+[14:22:36]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:22:36]   eklendi + sabitlendi: NGV_Stator-1
+[14:22:36]   eklendi + sabitlendi: Nozul-1
+[14:22:37]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:22:55]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:22:56]   toplam kutle: 1,209 kg
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:57]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:58]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:58]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:58]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:58]   girisim: Kompresor_Kapagi-1 <-> Difuzor-1  hacim: 0,30 mm3
+[14:22:58]   girisim: NGV_Stator-1 <-> Nozul-1  hacim: 0,19 mm3
+[14:22:58]   girisim sayisi: 13
+[14:23:00]   gorsel: v5_1_dis.png OK
+[14:23:02]   gorsel: v5_2_kesitsiz.png OK
+[14:23:04]   gorsel: v5_3_rotor.png OK
+[14:23:10] ==== Bitti ====
+[14:24:33] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:24:33] -- Difuzor
+[14:25:02]   malzeme: 6061-T6 (SS)
+[14:25:03]   Difuzor -> govde sayisi: 1 | X 35,2..50,0 | Y -51,5..51,5 | Z -46,1..46,1 mm | kutle: 0,058 kg
+[14:25:04]   kaydedildi: Difuzor.SLDPRT
+[14:25:04] -- Mil_Tuneli
+[14:25:33]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:25:33]   Mil_Tuneli -> govde sayisi: 1 | X 49,0..183,0 | Y -20,0..20,0 | Z -20,0..20,0 mm | kutle: 0,187 kg
+[14:25:34]   kaydedildi: Mil_Tuneli.SLDPRT
+[14:25:34] -- Dis_Govde
+[14:26:03]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:26:03]   Dis_Govde -> govde sayisi: 1 | X 45,5..186,0 | Y -55,4..55,4 | Z -55,4..55,4 mm | kutle: 0,327 kg
+[14:26:04]   kaydedildi: Dis_Govde.SLDPRT
+[14:26:04] -- Nozul
+[14:26:14]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:26:14]   Nozul -> govde sayisi: 1 | X 192,0..235,1 | Y -35,8..35,8 | Z -35,8..35,8 mm | kutle: 0,055 kg
+[14:26:14]   kaydedildi: Nozul.SLDPRT
+[14:26:14] -- Kuyruk_Konisi
+[14:26:22]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:26:22]   Kuyruk_Konisi -> govde sayisi: 1 | X 199,4..239,9 | Y -19,4..33,4 | Z -29,3..29,3 mm | kutle: 0,027 kg
+[14:26:22]   kaydedildi: Kuyruk_Konisi.SLDPRT
+[14:26:22] -- Yakit_Yag_Hatlari
+[14:26:58]   malzeme: AISI 304
+[14:26:59]   Yakit_Yag_Hatlari -> govde sayisi: 3 | X 50,3..173,1 | Y -52,3..62,0 | Z -32,5..32,5 mm | kutle: 0,014 kg
+[14:26:59]   kaydedildi: Yakit_Yag_Hatlari.SLDPRT
+[14:26:59] -- Montaj
+[14:27:12]   eklendi + sabitlendi: Mil-1
+[14:27:12]   eklendi + sabitlendi: Arka_Somun-1
+[14:27:12]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:27:13]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:27:13]   eklendi + sabitlendi: Rulmanlar-1
+[14:27:13]   eklendi + sabitlendi: Segman_Yay-1
+[14:27:13]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:27:14]   eklendi + sabitlendi: Turbin-1
+[14:27:14]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:27:14]   eklendi + sabitlendi: Difuzor-1
+[14:27:14]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:27:15]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:27:15]   eklendi + sabitlendi: NGV_Stator-1
+[14:27:15]   eklendi + sabitlendi: Dis_Govde-1
+[14:27:15]   eklendi + sabitlendi: Nozul-1
+[14:27:16]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:27:16]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:27:16]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:27:36]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:27:36]   toplam kutle: 1,763 kg
+[14:27:38]   girisim: Nozul-1 <-> Kuyruk_Konisi-1  hacim: 0,03 mm3
+[14:27:38]   girisim: Nozul-1 <-> Kuyruk_Konisi-1  hacim: 0,03 mm3
+[14:27:38]   girisim: Nozul-1 <-> Kuyruk_Konisi-1  hacim: 0,03 mm3
+[14:27:38]   girisim sayisi: 3
+[14:27:40]   gorsel: v5_1_dis.png OK
+[14:27:42]   gorsel: v5_2_kesitsiz.png OK
+[14:27:45]   gorsel: v5_3_rotor.png OK
+[14:27:53] ==== Bitti ====
+[14:28:03] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:28:03] -- Kuyruk_Konisi
+[14:28:11]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:28:12]   Kuyruk_Konisi -> govde sayisi: 1 | X 199,4..239,9 | Y -19,4..33,3 | Z -29,2..29,2 mm | kutle: 0,027 kg
+[14:28:12]   kaydedildi: Kuyruk_Konisi.SLDPRT
+[14:28:12] -- Montaj
+[14:28:28]   eklendi + sabitlendi: Mil-1
+[14:28:28]   eklendi + sabitlendi: Arka_Somun-1
+[14:28:28]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:28:29]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:28:29]   eklendi + sabitlendi: Rulmanlar-1
+[14:28:29]   eklendi + sabitlendi: Segman_Yay-1
+[14:28:29]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:28:30]   eklendi + sabitlendi: Turbin-1
+[14:28:30]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:28:31]   eklendi + sabitlendi: Difuzor-1
+[14:28:31]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:28:31]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:28:31]   eklendi + sabitlendi: NGV_Stator-1
+[14:28:32]   eklendi + sabitlendi: Dis_Govde-1
+[14:28:32]   eklendi + sabitlendi: Nozul-1
+[14:28:32]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:28:32]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:28:33]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:28:52]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:28:52]   toplam kutle: 1,763 kg
+[14:28:54]   girisim sayisi: 0
+[14:28:56]   gorsel: v5_1_dis.png OK
+[14:28:58]   gorsel: v5_2_kesitsiz.png OK
+[14:29:01]   gorsel: v5_3_rotor.png OK
+[14:29:08] ==== Bitti ====
+[14:30:26] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:30:26] -- Difuzor
+[14:30:56]   malzeme: 6061-T6 (SS)
+[14:30:57]   Difuzor -> govde sayisi: 1 | X 35,2..50,0 | Y -51,5..51,5 | Z -46,1..46,1 mm | kutle: 0,073 kg
+[14:30:57]   kaydedildi: Difuzor.SLDPRT
+[14:30:57] -- Mil_Tuneli
+[14:31:26]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:31:27]   Mil_Tuneli -> govde sayisi: 1 | X 49,0..183,0 | Y -20,0..20,0 | Z -20,0..20,0 mm | kutle: 0,186 kg
+[14:31:27]   kaydedildi: Mil_Tuneli.SLDPRT
+[14:31:27] -- Yanma_Odasi
+[14:32:38]   malzeme: AISI 304
+[14:32:39]   Yanma_Odasi -> govde sayisi: 1 | X 57,0..180,2 | Y -46,4..46,4 | Z -46,4..46,4 mm | kutle: 0,339 kg
+[14:32:40]   kaydedildi: Yanma_Odasi.SLDPRT
+[14:32:40] -- NGV_Stator
+[14:33:42]   malzeme: AISI 304
+[14:33:45]   NGV_Stator -> govde sayisi: 1 | X 176,0..198,0 | Y -35,0..35,0 | Z -35,0..35,0 mm | kutle: 0,116 kg
+[14:33:45]   kaydedildi: NGV_Stator.SLDPRT
+[14:33:45] -- Yakit_Yag_Hatlari
+[14:34:20]   malzeme: AISI 304
+[14:34:20]   Yakit_Yag_Hatlari -> govde sayisi: 3 | X 50,3..173,1 | Y -47,2..54,2 | Z -32,5..32,5 mm | kutle: 0,013 kg
+[14:34:21]   kaydedildi: Yakit_Yag_Hatlari.SLDPRT
+[14:34:21] -- Montaj
+[14:34:34]   eklendi + sabitlendi: Mil-1
+[14:34:34]   eklendi + sabitlendi: Arka_Somun-1
+[14:34:34]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:34:35]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:34:35]   eklendi + sabitlendi: Rulmanlar-1
+[14:34:35]   eklendi + sabitlendi: Segman_Yay-1
+[14:34:36]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:34:36]   eklendi + sabitlendi: Turbin-1
+[14:34:36]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:34:36]   eklendi + sabitlendi: Difuzor-1
+[14:34:37]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:34:37]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:34:37]   eklendi + sabitlendi: NGV_Stator-1
+[14:34:38]   eklendi + sabitlendi: Dis_Govde-1
+[14:34:38]   eklendi + sabitlendi: Nozul-1
+[14:34:38]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:34:38]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:34:39]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:34:58]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:34:58]   toplam kutle: 1,784 kg
+[14:35:00]   girisim sayisi: 0
+[14:35:02]   gorsel: v5_1_dis.png OK
+[14:35:04]   gorsel: v5_2_kesitsiz.png OK
+[14:35:07]   gorsel: v5_3_rotor.png OK
+[14:35:15] ==== Bitti ====
+[14:43:24] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:43:25] -- Kompresor_Kapagi
+[14:43:41]   malzeme: 6061-T6 (SS)
+[14:43:42]   Kompresor_Kapagi -> govde sayisi: 1 | X -0,4..50,0 | Y -54,6..54,6 | Z -54,6..54,6 mm | kutle: 0,184 kg
+[14:43:42]   kaydedildi: Kompresor_Kapagi.SLDPRT
+[14:43:42] -- Difuzor
+[14:44:12]   malzeme: 6061-T6 (SS)
+[14:44:13]   Difuzor -> govde sayisi: 1 | X 35,2..50,0 | Y -51,5..51,5 | Z -51,5..51,5 mm | kutle: 0,072 kg
+[14:44:13]   kaydedildi: Difuzor.SLDPRT
+[14:44:13] -- Dis_Govde
+[14:44:44]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:44:44]   Dis_Govde -> govde sayisi: 1 | X 45,5..186,0 | Y -55,4..55,4 | Z -55,4..55,4 mm | kutle: 0,327 kg
+[14:44:45]   kaydedildi: Dis_Govde.SLDPRT
+[14:44:45] -- Montaj
+[14:44:59]   eklendi + sabitlendi: Mil-1
+[14:44:59]   eklendi + sabitlendi: Arka_Somun-1
+[14:45:00]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:45:00]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:45:00]   eklendi + sabitlendi: Rulmanlar-1
+[14:45:00]   eklendi + sabitlendi: Segman_Yay-1
+[14:45:01]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:45:01]   eklendi + sabitlendi: Turbin-1
+[14:45:01]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:45:01]   eklendi + sabitlendi: Difuzor-1
+[14:45:02]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:45:02]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:45:02]   eklendi + sabitlendi: NGV_Stator-1
+[14:45:02]   eklendi + sabitlendi: Dis_Govde-1
+[14:45:03]   eklendi + sabitlendi: Nozul-1
+[14:45:03]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:45:03]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:45:04]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:45:23]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:45:23]   toplam kutle: 1,783 kg
+[14:45:25]   girisim sayisi: 0
+[14:45:27]   gorsel: v5_1_dis.png OK
+[14:45:29]   gorsel: v5_2_kesitsiz.png OK
+[14:45:32]   gorsel: v5_3_rotor.png OK
+[14:45:40] ==== Bitti ====
+[14:47:13] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:47:14] -- Difuzor
+[14:47:32]   HATA: CreateLine basarisiz (nokta 0)
+[14:47:32]   satir: 76
+[14:47:32] -- Mil_Tuneli
+[14:48:03]   malzeme: AISI 321 Tavli Paslanmaz Çelik (SS)
+[14:48:03]   Mil_Tuneli -> govde sayisi: 1 | X 47,0..183,0 | Y -20,0..20,0 | Z -20,0..20,0 mm | kutle: 0,187 kg
+[14:48:04]   kaydedildi: Mil_Tuneli.SLDPRT
+[14:48:04] -- Montaj
+[14:48:19]   eklendi + sabitlendi: Mil-1
+[14:48:20]   eklendi + sabitlendi: Arka_Somun-1
+[14:48:20]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:48:20]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:48:20]   eklendi + sabitlendi: Rulmanlar-1
+[14:48:20]   eklendi + sabitlendi: Segman_Yay-1
+[14:48:21]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:48:21]   eklendi + sabitlendi: Turbin-1
+[14:48:21]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:48:22]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:48:22]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:48:22]   eklendi + sabitlendi: NGV_Stator-1
+[14:48:22]   eklendi + sabitlendi: Dis_Govde-1
+[14:48:23]   eklendi + sabitlendi: Nozul-1
+[14:48:23]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:48:23]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:48:24]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:48:42]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:48:43]   toplam kutle: 1,712 kg
+[14:48:44]   girisim sayisi: 0
+[14:48:46]   gorsel: v5_1_dis.png OK
+[14:48:48]   gorsel: v5_2_kesitsiz.png OK
+[14:48:51]   gorsel: v5_3_rotor.png OK
+[14:48:58] ==== Bitti ====
+[14:49:07] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:49:07] -- Difuzor
+[14:49:40]   malzeme: 6061-T6 (SS)
+[14:49:41]   Difuzor -> govde sayisi: 1 | X 35,1..50,0 | Y -51,6..51,6 | Z -51,6..51,6 mm | kutle: 0,072 kg
+[14:49:42]   kaydedildi: Difuzor.SLDPRT
+[14:49:42] -- Montaj
+[14:49:58]   eklendi + sabitlendi: Mil-1
+[14:49:58]   eklendi + sabitlendi: Arka_Somun-1
+[14:49:58]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:49:59]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:49:59]   eklendi + sabitlendi: Rulmanlar-1
+[14:49:59]   eklendi + sabitlendi: Segman_Yay-1
+[14:49:59]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:50:00]   eklendi + sabitlendi: Turbin-1
+[14:50:00]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:50:00]   eklendi + sabitlendi: Difuzor-1
+[14:50:00]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:50:01]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:50:01]   eklendi + sabitlendi: NGV_Stator-1
+[14:50:01]   eklendi + sabitlendi: Dis_Govde-1
+[14:50:02]   eklendi + sabitlendi: Nozul-1
+[14:50:02]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:50:02]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:50:02]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:50:22]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:50:22]   toplam kutle: 1,784 kg
+[14:50:24]   girisim sayisi: 0
+[14:50:26]   gorsel: v5_1_dis.png OK
+[14:50:28]   gorsel: v5_2_kesitsiz.png OK
+[14:50:31]   gorsel: v5_3_rotor.png OK
+[14:50:38] ==== Bitti ====
+[14:52:26] ==== Turbojet v5 (imalat modeli) basladi ====
+[14:52:26] -- Yanma_Odasi
+[14:53:40]   malzeme: AISI 304
+[14:53:41]   Yanma_Odasi -> govde sayisi: 1 | X 57,0..180,2 | Y -46,4..46,4 | Z -46,4..46,4 mm | kutle: 0,338 kg
+[14:53:42]   kaydedildi: Yanma_Odasi.SLDPRT
+[14:53:42] -- Montaj
+[14:53:58]   eklendi + sabitlendi: Mil-1
+[14:53:58]   eklendi + sabitlendi: Arka_Somun-1
+[14:53:58]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[14:53:59]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[14:53:59]   eklendi + sabitlendi: Rulmanlar-1
+[14:53:59]   eklendi + sabitlendi: Segman_Yay-1
+[14:53:59]   eklendi + sabitlendi: Kompresor_Carki-1
+[14:54:00]   eklendi + sabitlendi: Turbin-1
+[14:54:00]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[14:54:00]   eklendi + sabitlendi: Difuzor-1
+[14:54:01]   eklendi + sabitlendi: Mil_Tuneli-1
+[14:54:01]   eklendi + sabitlendi: Yanma_Odasi-1
+[14:54:01]   eklendi + sabitlendi: NGV_Stator-1
+[14:54:02]   eklendi + sabitlendi: Dis_Govde-1
+[14:54:02]   eklendi + sabitlendi: Nozul-1
+[14:54:02]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[14:54:02]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[14:54:03]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[14:54:22]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[14:54:22]   toplam kutle: 1,784 kg
+[14:54:24]   girisim sayisi: 0
+[14:54:26]   gorsel: v5_1_dis.png OK
+[14:54:28]   gorsel: v5_2_kesitsiz.png OK
+[14:54:31]   gorsel: v5_3_rotor.png OK
+[14:54:39] ==== Bitti ====
+[15:47:38] ==== Turbojet v5 (imalat modeli) basladi ====
+[15:47:38] -- Yanma_Odasi
+[15:48:52]   malzeme: AISI 304
+[15:48:53]   Yanma_Odasi -> govde sayisi: 1 | X 57,0..177,2 | Y -46,4..46,4 | Z -46,4..46,4 mm | kutle: 0,331 kg
+[15:48:53]   kaydedildi: Yanma_Odasi.SLDPRT
+[15:48:53] -- NGV_Stator
+[15:49:57]   malzeme: AISI 304
+[15:50:00]   NGV_Stator -> govde sayisi: 1 | X 173,0..198,0 | Y -35,0..35,0 | Z -35,0..35,0 mm | kutle: 0,139 kg
+[15:50:01]   kaydedildi: NGV_Stator.SLDPRT
+[15:50:01] -- Montaj
+[15:50:16]   eklendi + sabitlendi: Mil-1
+[15:50:16]   eklendi + sabitlendi: Arka_Somun-1
+[15:50:17]   eklendi + sabitlendi: Ayar_Pulu_On-1
+[15:50:17]   eklendi + sabitlendi: Ara_Burc_Arka-1
+[15:50:17]   eklendi + sabitlendi: Rulmanlar-1
+[15:50:17]   eklendi + sabitlendi: Segman_Yay-1
+[15:50:18]   eklendi + sabitlendi: Kompresor_Carki-1
+[15:50:18]   eklendi + sabitlendi: Turbin-1
+[15:50:18]   eklendi + sabitlendi: Kompresor_Kapagi-1
+[15:50:19]   eklendi + sabitlendi: Difuzor-1
+[15:50:19]   eklendi + sabitlendi: Mil_Tuneli-1
+[15:50:19]   eklendi + sabitlendi: Yanma_Odasi-1
+[15:50:19]   eklendi + sabitlendi: NGV_Stator-1
+[15:50:20]   eklendi + sabitlendi: Dis_Govde-1
+[15:50:20]   eklendi + sabitlendi: Nozul-1
+[15:50:20]   eklendi + sabitlendi: Kuyruk_Konisi-1
+[15:50:21]   eklendi + sabitlendi: Yakit_Yag_Hatlari-1
+[15:50:21]   eklendi + sabitlendi: Kizdirma_Bujisi-1
+[15:50:41]   montaj kaydedildi: Turbojet_Montaj_v5.SLDASM
+[15:50:42]   toplam kutle: 1,799 kg
+[15:50:44]   girisim sayisi: 0
+[15:50:45]   gorsel: v5_1_dis.png OK
+[15:50:47]   gorsel: v5_2_kesitsiz.png OK
+[15:50:51]   gorsel: v5_3_rotor.png OK
+[15:50:58] ==== Bitti ====

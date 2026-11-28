@@ -1,0 +1,332 @@
+<title>TJ-100 Prototip Değerlendirmesi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Düzen: teknik resim antetli tek sütun rapor; bulgular önem şeridiyle, tablolar kendi kaydırma kutusunda */
+:root {
+  --paper: #f6f7f5;
+  --sheet: #ffffff;
+  --ink: #18212b;
+  --muted: #55606b;
+  --rule: #d4d9dc;
+  --accent: #1f4e79;
+  --block: #b42318;
+  --block-bg: #fdecea;
+  --warn: #9a5b00;
+  --warn-bg: #fff4e0;
+  --ok: #2b6a3f;
+  --ok-bg: #e8f3ea;
+  --note-bg: #eaf0f6;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12171c; --sheet: #192028; --ink: #e5eaee; --muted: #9aa6b0; --rule: #2e3943;
+    --accent: #7fb0dc; --block: #ff8a7a; --block-bg: #3a1d1a; --warn: #f0b45a; --warn-bg: #3a2c14;
+    --ok: #7fcf96; --ok-bg: #18301f; --note-bg: #1c2a38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12171c; --sheet: #192028; --ink: #e5eaee; --muted: #9aa6b0; --rule: #2e3943;
+  --accent: #7fb0dc; --block: #ff8a7a; --block-bg: #3a1d1a; --warn: #f0b45a; --warn-bg: #3a2c14;
+  --ok: #7fcf96; --ok-bg: #18301f; --note-bg: #1c2a38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* antet */
+.titleblock { display: grid; grid-template-columns: 1fr auto; border: 2px solid var(--ink); background: var(--sheet); }
+.titleblock .main { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.titleblock .meta { border-left: 2px solid var(--ink); display: grid; grid-template-rows: repeat(4, auto); font-size: 0.82rem; min-width: 190px; }
+.titleblock .meta div { padding: 7px 12px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
+.titleblock .meta div:last-child { border-bottom: 0; }
+.titleblock .meta b { font: 500 0.68rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.titleblock .meta span { font-family: var(--f-mono); }
+@media (max-width: 640px) {
+  .titleblock { grid-template-columns: 1fr; }
+  .titleblock .meta { border-left: 0; border-top: 2px solid var(--ink); grid-template-columns: 1fr 1fr; grid-template-rows: none; min-width: 0; }
+}
+
+/* karar */
+.verdict { border-left: 6px solid var(--block); background: var(--block-bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.verdict .label { font: 700 0.8rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--block); }
+.verdict p.big { font: 700 1.25rem/1.35 var(--f-display); }
+
+/* hazırlık şeridi */
+.readiness { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.ready { background: var(--sheet); border: 1px solid var(--rule); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.ready .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ready h3 { font-size: 0.95rem; }
+.ready p { font-size: 0.86rem; color: var(--muted); }
+
+.chip { font: 600 0.7rem/1 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; white-space: nowrap; }
+.chip.block { color: var(--block); background: var(--block-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+
+/* bulgular */
+.findings { display: flex; flex-direction: column; gap: 12px; }
+.finding { background: var(--sheet); border: 1px solid var(--rule); border-left: 5px solid var(--block); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.finding.warn { border-left-color: var(--warn); }
+.finding.ok { border-left-color: var(--ok); }
+.verdict.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+.verdict.ok .label { color: var(--ok); }
+.finding .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.finding .id { font: 600 0.85rem/1 var(--f-mono); color: var(--muted); }
+.finding dl { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 12px; font-size: 0.94rem; }
+.finding dt { font: 500 0.72rem/1.9 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.finding dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { .finding dl { grid-template-columns: 1fr; } .finding dt { line-height: 1.2; } }
+
+/* tablolar */
+.tbl { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 0.72rem/1.3 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--note-bg); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl.wide table { min-width: 860px; }
+
+ol.steps { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 8px; max-width: 74ch; }
+ol.steps li::marker { font-family: var(--f-mono); color: var(--accent); }
+.note { background: var(--note-bg); padding: 14px 18px; font-size: 0.93rem; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); }
+code { font-family: var(--f-mono); font-size: 0.88em; }
+footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+</style>
+
+<div class="wrap">
+
+<header class="titleblock">
+  <div class="main">
+    <span class="eyebrow">Tasarım gözden geçirme · imalata hazırlık</span>
+    <h1>TJ-100 model turbojet: prototip değerlendirmesi</h1>
+    <p>100 N sınıfı radyal kompresörlü model jet (103 470 d/dk, 0,2525 kg/s, PR 2,47, TIT 1000 K). Rev A'daki 8 engelleyici ve 6 önemli bulgu CAD v5 imalat modelinde ele alındı; bu revizyon her birinin nasıl kapatıldığını ve kalan doğrulama adımlarını verir.</p>
+  </div>
+  <div class="meta">
+    <div><b>Belge</b><span>TJ-100-DR-01</span></div>
+    <div><b>Revizyon</b><span>C</span></div>
+    <div><b>Tarih</b><span>28.11.2026</span></div>
+    <div><b>CAD durumu</b><span>v5b · 19 parça · 1,80 kg</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="verdict ok">
+    <span class="label">Karar (Rev B)</span>
+    <p class="big">İmalat paketi atölyeye verilebilir durumda. Parçalar monte edilebilir, yük yolları tanımlı, resimler ölçülü ve toleranslı.</p>
+    <p>Kesmeye başlamadan önce yetkin bir makine mühendisinin resimleri imzalaması ve türbin için döküm firmasıyla görüşülmesi önerilir. Uçuş/çalıştırma öncesi doğrulama adımları (spin testi, O-halka rijitlik ölçümü, balans) aşağıda listelendi; bunlar ancak parçalar üretildikten sonra yapılabilir.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Teslim edilenler</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Dosya</th><th>İçerik</th></tr></thead>
+      <tbody>
+        <tr><td><code>cad_v5/imalat/TJ-100_imalat_resimleri.pdf</code></td><td>20 sayfa A3: parça listesi + montaj sırası, 19 parça için yarım kesit, koordinat tablosu (x, Ø), delik tablosu, kritik toleranslar, imalat notları. Geometri doğrudan CAD betiğinden okunur.</td></tr>
+        <tr><td><code>cad_v5/step/*.step</code></td><td>19 parça + montaj STEP (kanat yüzeyleri için esas veri)</td></tr>
+        <tr><td><code>cad_v5/*.SLDPRT, Turbojet_Montaj_v5.SLDASM</code></td><td>SolidWorks modeli; girişim kontrolü 0</td></tr>
+        <tr><td><code>imalat_hesaplari.txt</code></td><td>Sıkma kuvveti, ısıl ön yük, O-halka, tolerans zinciri, balans, soğutma havası hesapları</td></tr>
+        <tr><td><code>fea/fea_carki_v5.txt</code>, <code>fea/campbell_carki_v5.txt</code></td><td>Arka göbekli çarkın gerilme ve titreşim analizi</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Engelleyici bulgular: nasıl kapatıldı</h2>
+  <div class="findings">
+    <article class="finding ok">
+      <div class="head"><span class="id">E1</span><h3>Tek parça gövde → üç parça</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd><b>Kompresör kapağı</b> (6061-T6, talaşlı; giriş + montaj flanşı 4×M3, örtü konturu, difüzör ön duvarı, manşon), <b>dış gövde</b> (0,8 mm AISI 321 sac, Ø110) ve <b>nozul</b> (0,8 mm 321, sıvama). Örtü konturu ile manşon tek bağlamada işlenir (eş eksenlilik ≤ 0,01). Kapak + gövde + nozul 0,57 kg (eski tek parça gövde 1,22 kg); motor 2,50 → 1,78 kg.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E2</span><h3>Yük yolu ve montaj sırası</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>Tünel ön flanşı difüzöre 4×M3 (vidalar arkadan, çarkla çakışmaz); difüzörün 4 kolu kapak manşonuna merkezlenir ve dış gövde + kapak + kol radyal 4×M3 ile tek seferde bağlanır; NGV tünel arka flanşına 4×M2,5 (arkadan); dış gövde NGV'ye 6×M2,5; nozul NGV örtü halkasına 6×M2,5; yanma odası arkada NGV soketlerine kayar geçme, önde 3 radyal pim; kuyruk konisi kolları nozula kaynaklı.</dd>
+        <dt>Kontrol</dt><dd>12 adımlı montaj sırası tek tek geometrik olarak doğrulandı. Bu sırada iki çakışma daha bulunup giderildi: yanma odası iç gömleği tünel flanşından geçmiyordu (r 16 → 18 mm), yakıt/yağ boruları dış gövdenin takılmasını engelliyordu (gövde içinde bitip dışarıdan rakorla bağlanıyor).</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E3</span><h3>Tork aktarımı ve rotor sıkma</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>Mil uçlarına M8×0,75; ön yığın: burun somunu (spinner) → çark → ayar pulu → ön rulman → mil omzu; arka yığın: arka somun (Inconel 718) → türbin → ara burç → arka rulman → mil omzu.</dd>
+        <dt>Hesap</dt><dd>Türbin torku 2,81 N·m; sürtünmeyle aktarım için 3 500 N gerekli, 4 000 N seçildi (somun torku 6,4 N·m, diş gerilmesi 98 MPa). Isınınca türbin göbeği milden fazla uzadığı için ön yük +550 N artar; sıcakta E düşüşüyle birlikte 3 950 N kalır → yeterli.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E4</span><h3>Çark mil deliği gerilmesi</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>Çark arkasına 5 mm'lik kalınlaştırılmış göbek eklendi, ön rulman 5 mm geri alındı (x 50,5–57,5). FEA tekrarlandı (158 bin eleman).</dd>
+        <dt>Sonuç</dt><dd>Delik tepe gerilmesi 397 → <b>261 MPa</b>, %99,5 değeri 284 → 200 MPa. Akmaya güvenlik katsayısı 1,3 → <b>1,93</b>; %10 aşırı devirde 1,59; %120 spin testinde 1,34 (akma yok). Rotordinamik yeni rulman konumuyla tekrarlandı: bükülme kritiği %126.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E5</span><h3>O-halkalı yataklama</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>Tünel paslanmaz çeliğe geçti (AISI 321). Yuvalar Ø22,1 (rulmanla 50 µm radyal boşluk), her yuvada iki O-halka kanalı Ø23,7×1,4 (22×1 FKM, %15 sıkıştırma), DIN 472 segman kanalları, arka rulmanda 20 N dalga yay ön yükü.</dd>
+        <dt>Hesap</dt><dd>Rijitlik 0,5–3×10⁶ N/m aralığında rijit gövde kritikleri %14–35 (marşta geçilir), bükülme kritiği %125–128. Mil kaynaklı boru olarak kalmalı: dolu milde bükülme kritiği %106'ya iniyor.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E6</span><h3>Yardımcı sistemler</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>Yakıt halkası (Ø3) + 6 iğne çubuk ağızlarına; yağ hatları Ø1,2 (ön rulman ve tünel boyunca arka rulmana, 210°); kızdırma bujisi (x 86); 3 konum pimi; EGT termokupl deliği (nozulda x 225); test sehpası montaj flanşı (kapakta 4×M3). Hepsi girişimsiz.</dd>
+        <dt>Satın alma</dt><dd>ECU + yakıt pompası/valfi, kızdırma bujisi, propan marş seti, termokupl, devir sensörü hazır model jet ekipmanıdır.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E7</span><h3>Ölçülü imalat resimleri</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>20 sayfalık A3 paket. Döner parçalar ISO 129 tablolu ölçülendirme ile (her köşe noktası x ve Ø), uzun parçalarda büyütülmüş detay görünüşleri; delik tablosu; referanslı geometrik toleranslar; malzeme, ısıl işlem, muayene, balans ve spin testi notları. Kanat yüzeyleri için STEP esas.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">E8</span><h3>Uç boşluğu zinciri ve merkezleme</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Yapılan</dt><dd>Eksenel referans: difüzör kanat uçları kapağın ön duvarına dayanır. Radyal: tünel ön pilotu → difüzör deliği (H7/g6) → kol uçları R51,6 → kapak manşonu (H7/g6), toplam ≤ 0,05 mm.</dd>
+        <dt>Hesap</dt><dd>Zincir en kötü durumda ±0,18 mm (pul olmadan 0,22–0,58 mm). 0,30–0,70 mm ayar pulu takımı ile montajda 0,40 ± 0,03 mm'ye ayarlanır; ölçüm yöntemi resimde.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Önemli bulgular</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>No</th><th>Konu</th><th>Durum</th><th>Çözüm</th></tr></thead>
+      <tbody>
+        <tr><td class="num">Ö1</td><td>NGV malzemesi</td><td><span class="chip ok">Çözüldü</span></td><td>Inconel 718 halkalar + 625 sac kanatlar, vakum lehim (ya da 713C döküm). NGV'ye türbin örtü halkası entegre (uç boşluğu 0,6 mm).</td></tr>
+        <tr><td class="num">Ö2</td><td>Tünel arka ucu sıcak</td><td><span class="chip ok">Çözüldü</span></td><td>Tünel AISI 321; difüzör ayrı Al parça.</td></tr>
+        <tr><td class="num">Ö3</td><td>Türbin imalatı</td><td><span class="chip warn">Tedarik</span></td><td>713C hassas döküm + HIP ya da 718'den 5 eksen; firar kenarı R0,2; röntgen + penetrant. Döküm firması seçimi kullanıcıda.</td></tr>
+        <tr><td class="num">Ö4</td><td>Rulman hız sınırı</td><td><span class="chip warn">Tedarik</span></td><td>608 hibrit seramik P4, yüksek hız kafesi; bakım 25 saatle başlar.</td></tr>
+        <tr><td class="num">Ö5</td><td>Yanma odası</td><td><span class="chip ok">Çözüldü</span></td><td>Hastelloy X 0,8 mm; 96 × Ø1,9 soğutma deliği (havanın %15'i, hedefle aynı); dudaklı arka uçlar.</td></tr>
+        <tr><td class="num">Ö6</td><td>TIT kararı</td><td><span class="chip ok">Karar</span></td><td>Prototip 1000 K, 97 N; ölçümden sonra sınır yükseltilir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Revizyon sırasında bulunan yeni maddeler</h2>
+  <div class="findings">
+    <article class="finding ok">
+      <div class="head"><span class="id">Y1</span><h3>Difüzör kol sayısı: EO6 rezonansı</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Bulgu</dt><dd>İlk tasarımda 6 bağlantı kolu vardı. Campbell analizi EO6 uyarımının çarkın 2. kanat modunu (10,4 kHz) tam %100 devirde kestiğini gösterdi.</dd>
+        <dt>Çözüm</dt><dd>4 kol: EO4 çizgisi ilk modu %129 devirde keser, çalışma aralığının dışında.</dd>
+      </dl>
+    </article>
+    <article class="finding warn">
+      <div class="head"><span class="id">Y2</span><h3>Rölanti devri %60 → %67</h3><span class="chip warn">İşletme</span></div>
+      <dl>
+        <dt>Bulgu</dt><dd>Arka göbek çark modlarını kaydırdı: difüzör kanatlarının EO17 uyarımı 3. modu %62 devirde kesiyor, eski rölanti noktasına (%60) çok yakın. Diğer geçişler %77 ve %81.</dd>
+        <dt>Karar</dt><dd>Rölanti <b>%67 (69 300 d/dk)</b>, surge payı ~%18. %59–65 ve %74–84 bantlarında sürekli çalışılmaz (ECU'da yasak bant); bu devirlerden geçilir.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Rev C: son kontrol turunda bulunanlar</h2>
+  <div class="findings">
+    <article class="finding ok">
+      <div class="head"><span class="id">Y3</span><h3>NGV akışı yeterince çevirmiyordu</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Bulgu</dt><dd>NGV daha önce hiç CFD ile çözülmemişti. Boğaz hesabı o/s = 0,58 verdi (hedef cos 64,3° ≈ 0,43). 2B RANS doğruladı: 5,2 mm kordlu 23 kanat akışı 64,3° yerine <b>52,5°</b> çeviriyor ve debiyi %36 fazla geçiriyordu. Bu haliyle türbin işi düşer, motor tasarım noktasına ulaşmazdı.</dd>
+        <dt>Çözüm</dt><dd>Kanat sayısı Campbell kısıtıyla 23'te kaldı. Eksenel kord 5,2 → <b>8,0 mm</b>, kanatlar burulmalı: çıkış metal açısı göbek/orta/uç 70°/71°/73°. RANS sonucu: akış 65,1°/64,6°/64,4°, toplam kapasite hedefin %1,4 altında, kayıp Y 0,05–0,08. NGV 3 mm öne alındı; yanma odası ve soketler buna göre kısaltıldı.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">Y4</span><h3>Türbinde EO12 rezonansı</h3><span class="chip ok">Çözüldü</span></div>
+      <dl>
+        <dt>Bulgu</dt><dd>Türbin Campbell'i son stator düzeniyle tekrarlandı. İç gömleğin 12'li soğutma delikleri EO12 ile 2. kanat modunu %66 devirde (rölanti) kesiyor, 4. moda tasarım devrinde %9 yaklaşıyordu.</dd>
+        <dt>Çözüm</dt><dd>İç sıralar 22 × Ø1,4 (aynı toplam alan). Tüm sabit uyarımlar tasarım devrinde ≥ %12 uzakta, %62–72 bandında kesişim yok.</dd>
+      </dl>
+    </article>
+    <article class="finding ok">
+      <div class="head"><span class="id">Y5</span><h3>Rotor kapasitesi ve performans modeli</h3><span class="chip ok">Kontrol edildi</span></div>
+      <dl>
+        <dt>Sonuç</dt><dd>Rotor kesit CFD'lerinin açıklık boyunca toplamı gerekenin ~%2 altında (uçtaki eksik göbekteki fazlayla dengeleniyor). Tasarım dışı model η_c 0,73 ile güncellendi: 1000 K'de <b>99,8 N</b>, TSFC 166 g/(N·h); rölanti %67'de 34 N, surge payı ~%18.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Resimlerdeki kritik toleranslar (özet)</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Özellik</th><th>Değer</th><th>Neden</th></tr></thead>
+      <tbody>
+        <tr><td>Mil muyluları ve oturma yerleri</td><td class="num">Ø8 k5, Ra 0,2; salgı ≤ 0,003</td><td>Rulman geçmesi, balans</td></tr>
+        <tr><td>Çark ve türbin deliği</td><td class="num">Ø8 H5; göbek yüzleri dikeylik 0,005</td><td>Merkezleme, sıkma yüzeyleri</td></tr>
+        <tr><td>Rulman yuvaları</td><td class="num">Ø22,1 +0,013/0; eş eksenlilik ≤ 0,010</td><td>O-halkalı yataklama</td></tr>
+        <tr><td>Pilotlar</td><td class="num">Ø27,4 H7/g6, Ø103,2 H7/g6</td><td>Örtünün rotora merkezlenmesi</td></tr>
+        <tr><td>Örtü konturu / kanat ucu</td><td class="num">profil 0,05 / 0,03</td><td>0,40 mm uç boşluğu</td></tr>
+        <tr><td>Uç boşluğu (montaj)</td><td class="num">0,40 ± 0,03 (ayar pulu)</td><td>η_c ≈ 0,73</td></tr>
+        <tr><td>Türbin uç çapı / örtü halkası</td><td class="num">Ø63,8 −0,02 / Ø65,0 +0,03</td><td>0,6 mm uç boşluğu</td></tr>
+        <tr><td>Balans</td><td class="num">G2,5: çark ≤ 0,026, türbin ≤ 0,030 g·mm</td><td>103 470 d/dk</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Üretimden sonra yapılacak doğrulamalar</h2>
+  <p>Bunlar bilgisayarda yapılamaz; parçalar elde olunca sırayla uygulanır.</p>
+  <ol class="steps">
+    <li><b>Parça muayenesi:</b> ölçü kontrolü (tercihen CMM), çark ve türbinde penetrant, döküm türbinde röntgen.</li>
+    <li><b>Spin testi:</b> çark ve türbin ayrı ayrı %120 (124 000 d/dk), korumalı çukurda; öncesi/sonrası çap ölçümü.</li>
+    <li><b>O-halka rijitliği:</b> rulmana 20 N radyal yük, komparatörle sehim; beklenen 10–40 µm (k 0,5–2×10⁶ N/m), sınır 3×10⁶.</li>
+    <li><b>Uç boşluğu ayarı</b> (pul seçimi) ve <b>montajlı rotor balansı</b> (iki düzlem, G2,5).</li>
+    <li><b>Soğuk dönme</b> %30'a kadar (marş), titreşim ve rulman sıcaklığı; rijit gövde kritiği ~%20 sönümle geçilmeli.</li>
+    <li><b>Ateşleme ve devir artışı:</b> propan → kerosen, rölanti %67; %70 → %90 → %100 kademeleri; yasak bantlarda beklenmez. İtki, yakıt debisi, EGT kaydedilir.</li>
+    <li><b>İlk söküm</b> (~1 saat): örtüde sürtme izi, rulmanlar, gömlekte sıcak çizgi izi.</li>
+  </ol>
+  <div class="note">
+    <b>Güvenlik</b>
+    <p>Rotor patlama enerjisi kilojoule mertebesinde. Test sehpası rotor düzlemlerinde çelik koruma levhasıyla çevrilmeli, motor uzaktan çalıştırılmalı, rotor düzleminde kimse durmamalı; CO₂ söndürücü, kulak koruma ve yakıt kesme valfi hazır olmalı. Uçuşta kullanım için yerel sivil havacılık mevzuatı ayrıca kontrol edilmeli.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Doğrulanmış tasarım özeti</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Konu</th><th>Sonuç</th><th>Yöntem</th></tr></thead>
+      <tbody>
+        <tr><td>Kompresör</td><td class="num">PR 2,47 · η 0,73</td><td>Meanline, 3B Euler, hex RANS</td></tr>
+        <tr><td>Performans</td><td class="num">≈ 100 N @ 1000 K · TSFC 166 g/(N·h)</td><td>Tasarım dışı eşleştirme (η_c 0,73)</td></tr>
+        <tr><td>NGV</td><td class="num">Akış 64,4–65,1° · kapasite −%1,4</td><td>2B RANS, 3 kesit</td></tr>
+        <tr><td>Türbin titreşimi</td><td class="num">Sabit uyarımlar ≥ %12 uzakta</td><td>Campbell, son stator düzeni</td></tr>
+        <tr><td>Çark mukavemeti</td><td class="num">GK 1,93 (akma)</td><td>FEA, arka göbekli</td></tr>
+        <tr><td>Türbin mukavemeti</td><td class="num">GK 1,48 (termal dahil)</td><td>FEA, Inconel 713C</td></tr>
+        <tr><td>Rotordinamik</td><td class="num">Bükülme kritiği %126</td><td>Timoshenko kiriş, O-halkalı yatak</td></tr>
+        <tr><td>Montaj</td><td class="num">19 parça · girişim 0 · 1,80 kg</td><td>SolidWorks</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>TJ-100-DR-01 Rev C · Rev A'daki 14 bulgunun 12'si CAD/analizle kapatıldı, 2'si tedarik kararı; revizyonlarda bulunan 5 ek madde (EO6, rölanti, NGV dönüşü, EO12, performans) kapatıldı. Değerlendirme bilgisayar ortamındaki tasarım ve analizlere dayanır; imalattan önce yetkin bir makine mühendisinin resimleri onaylaması önerilir.</footer>
+</div>

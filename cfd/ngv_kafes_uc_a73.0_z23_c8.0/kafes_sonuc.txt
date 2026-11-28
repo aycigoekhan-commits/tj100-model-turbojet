@@ -1,0 +1,10 @@
+                                                    CFD (SU2 RANS)  meanline / tasarım
+  Giriş bağıl akış açısı β2                                  -0.0°  0.0° (sınır koşulu)
+  Hücum açısı (metal 0.0°'ye göre)                           +0.0°  
+  Meanline reaksiyonu (bu yarıçapta)                           nan  
+  Çıkış bağıl akış açısı β3 (0.5 cx sonra)                   64.4°  64.3°
+  Sapma (metal 73.0° ile fark)                               -8.6°  
+  Pasaj debisi (birim yükseklik)                     0.99 kg/(s·m)  0.89
+  Toplam basınç kayıp katsayısı Y                            0.050  tipik 0.05–0.15
+  Çıkış statik basıncı                                   1.717 bar  1.717 (sınır koşulu)
+  Maks. Mach                                                  0.86  

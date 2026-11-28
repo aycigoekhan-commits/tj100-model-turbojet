@@ -1,0 +1,25 @@
+TÜRBİN MUKAVEMET DEĞERLENDİRMESİ — Inconel 713C, 103 470 rpm (fem_rotor.py turbin_in713c)
+
+FEA (tek sektör, döngüsel simetri, 107 bin P1 eleman, keskin köşeli kök):
+  kanat ortası ortalama        140 MPa
+  kanat kökü ortalama          236 MPa   (nominal; analitik AN² ~200 MPa)
+  disk deliği (%99.5)          429 MPa
+  keskin kök köşesi            777 MPa   (tekil: ağ inceldikçe artar, gerçek değer değil)
+
+Kök radyüsü R0.5 (kanat kalınlığı ~1 mm, r/t = 0.5) için gerilme yığılması Kt ≈ 1.5 (Peterson, çekmede omuz radyüsü):
+  kök tepe gerilmesi ≈ 1.5 × 236 ≈ 355 MPa
+
+Malzeme sınırları (Inconel 713C döküm, yaklaşık literatür değerleri):
+  %0.2 akma          ~740 MPa (oda – 650 °C arası neredeyse sabit)
+  1000 saat kopma    ~600 MPa @ 650 °C,  ~370 MPa @ 760 °C
+
+Sıcaklıklar (tahmin): kanat ~650 °C (bağıl toplam sıcaklık 930 K), kök ~600 °C, disk deliği ~450 °C
+
+Güvenlik katsayıları (tasarım devri):
+  kanat kökü: akmaya 740/355 = 2.1 ; 1000 h kopmaya (650 °C) 600/355 = 1.7
+  disk deliği: akmaya 740/429 = 1.7 ; %10 aşırı devirde (gerilme ×1.21) 740/519 = 1.4
+  kanat ortası: 740/140 = 5.3
+
+Sonuç: Inconel 713C döküm blisk + R0.5 kök radyüsü ile türbin model jet için kabul edilebilir paylarda.
+AISI 304 (CAD'deki) bu sıcaklıkta kullanılamaz (650 °C akma ~100 MPa).
+Eksikler: termal gerilmeler (disk merkez-jant sıcaklık farkı), sünme birikimi, titreşim (Campbell) analizi.

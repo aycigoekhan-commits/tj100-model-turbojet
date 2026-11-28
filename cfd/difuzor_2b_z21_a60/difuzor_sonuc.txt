@@ -1,0 +1,8 @@
+                                                   CFD (2B RANS)  meanline
+  Debi (17 aralık × 6.7 mm)                          0.2408 kg/s  0.2525
+  Kanat girişi akış açısı α3 (radyalden)                   72.2°  72.7° (kanat)
+  Kanat çıkışı akış açısı α4                               68.0°  60.0° (kanat)
+  Statik basınç r3 → r4                        2.049 → 2.368 bar  
+  Basınç kazanım katsayısı Cp                               0.37  0.77 (ζ=0.12 varsayımıyla)
+  Toplam basınç kayıp katsayısı ζ                          0.165  0.12 varsayım
+  Maks. Mach                                                1.35  

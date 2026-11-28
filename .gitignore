@@ -1,0 +1,28 @@
+# SU2 programı (ayrıca indirilir)
+tools/
+
+# CFD ham verisi (ağlar, çözümler)
+*.su2
+restart*.dat
+restart*.csv
+*.vtu
+*.vtk
+*.szplt
+flow*.dat
+surface*.csv
+history*.csv
+log*.txt
+su2_log*.txt
+
+# SolidWorks geçici dosyaları
+~$*
+*.SLDBAK
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Yerel paketleme çıktısı
+github_paketi/

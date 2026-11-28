@@ -1,0 +1,8 @@
+                                                   CFD (Euler)  meanline
+  Debi (12 sektör)                             0.0696 / 0.0681  0.2525 kg/s (giriş / çıkış)
+  Giriş girdabı r·Cθ (≈0 olmalı)                         0.000  m²/s
+  Kayma faktörü σ = ΔrCθ/(r2·U2)                         0.872  0.918 (Stanitz, 24 kanat)
+  Özgül iş cp·ΔT0                                         51.6  59.8 kJ/kg (μ=1.04 dahil)
+  Toplam basınç oranı (r=40 mm)                          1.722  1.655 (η_c=0.75 ile)
+  İzentropik verim (Euler: yalnız sayısal kayıp)             0.944  
+  Çıkış statik basıncı                               1.419 bar  sınır koşulu

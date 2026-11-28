@@ -1,0 +1,7 @@
+carki (7075-T6) @ 103470 rpm — sektör 30.0°, 149885 eleman
+  von Mises maks          :    397.4 MPa  (x = 44.9 mm, r = 4.1 mm)
+  von Mises %99.5 değeri  :    201.3 MPa  (tekil nokta etkisinden arındırılmış)
+  maks. yer değiştirme    :   0.0453 mm
+  göbek / mil deliği      :    283.5 MPa (%99.5), ortalama 76.5 MPa
+  disk gövdesi            :    136.9 MPa (%99.5), ortalama 79.6 MPa
+  disk ucu + kanat kökü   :     83.3 MPa (%99.5), ortalama 60.7 MPa

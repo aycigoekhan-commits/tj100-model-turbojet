@@ -1,0 +1,16 @@
+YANMA ODASI ÖN TASARIMI — model jet v3
+  Hava debisi 0.2525 kg/s, yakıt 4.60 g/s (f = 0.0182, genel φ = 0.268)
+  Giriş T3 = 405.4 K, P3 = 2.573 bar, ρ3 = 2.212 kg/m³
+  Gömlek basınç düşümü %4 → delik jet hızı 96.5 m/s (Cd = 0.6)
+
+  bölge                                          pay   x mm  kümülatif φ       dış delik        iç delik
+  buharlaştırıcı çubuklar (6 adet, kubbe)        10%     60         2.68                                
+  birincil delikler                              15%     74         1.07       6 × Ø6.72       6 × Ø4.20
+  ikincil delikler                               15%    100         0.67       6 × Ø6.72       6 × Ø4.20
+  seyreltme delikleri                            45%    135         0.32      6 × Ø11.63       6 × Ø7.28
+  duvar soğutma (küçük delikler, CAD'de yok)     15%      -         0.27                                
+
+  Notlar:
+  - Birincil bölge φ ≈ 1 (kararlı alev); seyreltme sonunda φ = genel değer, çıkış 1000 K.
+  - Buharlaştırıcı çubuklar: 6 adet, iç çap ~3 mm (6-katlı düzen: EO6 kanat modlarından %20+ uzak; 12/15 delik EO12/EO15 kanat modlarına çok yakındı, campbell.py), yakıt çubuğa püskürtülür ve hava ile ısınarak buharlaşır.
+  - Duvar soğutma havası (%15) için gömleğe Ø0.8–1.0 mm sıra delikler gerekir (üretimde lazer/EDM).

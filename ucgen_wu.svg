@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" font-family="Segoe UI, Arial" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+<marker id="okC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+<marker id="okW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+<marker id="okU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+</defs>
+<text x="12" y="20" font-size="15" font-weight="bold">WHITTLE WU (1937) — temsili model — hız üçgenleri (m/s)</text>
+<text x="14" y="46" font-size="13" font-weight="bold">Inducer ucu</text>
+<text x="14" y="63" fill="#666">Ø260 mm, β1=58°</text>
+<line x1="315.0" y1="248.8" x2="315.0" y2="80.0" stroke="#1f6fd1" stroke-width="2.2" marker-end="url(#okC)"/>
+<text x="329.0" y="168.4" fill="#1f6fd1" text-anchor="middle">C1 151</text>
+<line x1="315.0" y1="248.8" x2="45.0" y2="80.0" stroke="#d9822b" stroke-width="2.2" marker-end="url(#okW)"/>
+<text x="187.4" y="156.5" fill="#d9822b" text-anchor="middle">W1 285</text>
+<line x1="45.0" y1="80.0" x2="315.0" y2="80.0" stroke="#555555" stroke-width="2.2" marker-end="url(#okU)"/>
+<text x="180.0" y="98.0" fill="#555555" text-anchor="middle">U1 242</text>
+<text x="14" y="386" fill="#888" font-size="11">yatay: çevresel (dönüş →), dikey: ana akış ↑</text>
+<text x="374" y="46" font-size="13" font-weight="bold">Çark çıkışı</text>
+<text x="374" y="63" fill="#666">M2=1.12, α2=72° (radyalden)</text>
+<line x1="360" y1="34" x2="360" y2="390" stroke="#ddd"/>
+<line x1="422.8" y1="161.1" x2="675.0" y2="80.0" stroke="#1f6fd1" stroke-width="2.2" marker-end="url(#okC)"/>
+<text x="553.2" y="137.9" fill="#1f6fd1" text-anchor="middle">C2 440</text>
+<line x1="422.8" y1="161.1" x2="405.0" y2="80.0" stroke="#d9822b" stroke-width="2.2" marker-end="url(#okW)"/>
+<text x="427.6" y="121.6" fill="#d9822b" text-anchor="middle">W2 138</text>
+<line x1="405.0" y1="80.0" x2="675.0" y2="80.0" stroke="#555555" stroke-width="2.2" marker-end="url(#okU)"/>
+<text x="540.0" y="98.0" fill="#555555" text-anchor="middle">U2 449</text>
+<text x="374" y="386" fill="#888" font-size="11">yatay: çevresel (dönüş →), dikey: ana akış ↑</text>
+<text x="734" y="46" font-size="13" font-weight="bold">Türbin (ortalama çap)</text>
+<text x="734" y="63" fill="#666">düz: giriş (2), kesik: çıkış (3)</text>
+<line x1="720" y1="34" x2="720" y2="390" stroke="#ddd"/>
+<line x1="854.7" y1="143.9" x2="1035.0" y2="80.0" stroke="#1f6fd1" stroke-width="2.2" marker-end="url(#okC)"/>
+<text x="949.5" y="129.1" fill="#1f6fd1" text-anchor="middle">C2 666</text>
+<line x1="854.7" y1="143.9" x2="945.3" y2="80.0" stroke="#d9822b" stroke-width="2.2" marker-end="url(#okW)"/>
+<text x="908.1" y="127.4" fill="#d9822b" text-anchor="middle">W2 386</text>
+<line x1="945.3" y1="80.0" x2="1035.0" y2="80.0" stroke="#555555" stroke-width="2.2" marker-end="url(#okU)"/>
+<text x="990.1" y="98.0" fill="#555555" text-anchor="middle">U 312</text>
+<line x1="854.7" y1="143.9" x2="854.7" y2="80.0" stroke="#1f6fd1" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#okC)"/>
+<text x="868.7" y="115.9" fill="#1f6fd1" text-anchor="middle">C3 222</text>
+<line x1="854.7" y1="143.9" x2="765.0" y2="80.0" stroke="#d9822b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#okW)"/>
+<text x="818.0" y="104.5" fill="#d9822b" text-anchor="middle">W3</text>
+<text x="734" y="386" fill="#888" font-size="11">yatay: çevresel (dönüş →), dikey: ana akış ↑</text>
+</svg>

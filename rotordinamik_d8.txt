@@ -1,0 +1,11 @@
+ROTOR DİNAMİĞİ — mil Ø8.0 mm muylular, arası Ø20/Ø14 boru, rulmanlar x = 49 / 179.5 mm
+    rulman rijitliği  ileri girdap kritik devirleri (rpm, % tasarım)
+           2e+05 N/m  mod1: 9,330 (%9), mod2: 9,595 (%9)
+           5e+05 N/m  mod1: 14,733 (%14), mod2: 15,126 (%15)
+           1e+06 N/m  mod1: 20,785 (%20), mod2: 21,292 (%21)
+           2e+06 N/m  mod1: 29,247 (%28), mod2: 29,842 (%29)
+           5e+06 N/m  mod1: 45,605 (%44), mod2: 46,002 (%44)
+           1e+07 N/m  mod1: 62,614 (%61), mod2: 63,189 (%61)
+           3e+07 N/m  mod1: 95,854 (%93), mod2: 102,367 (%99)
+           1e+08 N/m  mod1: 128,982 (%125)
+  serbest-serbest ilk bükülme (ileri, tasarım devrinde): 83 Hz = 4,952 rpm (%5)

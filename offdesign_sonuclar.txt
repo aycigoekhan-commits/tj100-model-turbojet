@@ -1,0 +1,24 @@
+TASARIM DIŞI ÇALIŞMA — model jet v3 (yarı ampirik kompresör haritası, CFD ayarlı)
+  Kapasite alanları (tasarımdan): türbin A_t = 8.59 cm², nozul A5 = 15.57 cm² (çevrim A5 16.08)
+
+    N %      rpm   m kg/s  m/m_d   PR_c   η_c   TIT K   EGT K yakıt g/s  itki N    TSFC  surge %
+    105   108644   0.2673  1.008  2.684 0.727    1044     931      5.14   114.9   160.9     26.0
+    100   103470   0.2525  1.000  2.485 0.730    1000     897      4.60    99.8   165.9     25.9
+     95    98296   0.2365  0.986  2.299 0.730     968     875      4.15    86.1   173.6     25.4
+     90    93123   0.2206  0.971  2.130 0.729     942     858      3.76    74.0   183.0     24.8
+     85    87950   0.2047  0.954  1.978 0.727     921     846      3.42    63.3   194.7     23.9
+     80    82776   0.1888  0.935  1.841 0.724     906     839      3.12    53.8   209.0     22.9
+     75    77602   0.1730  0.914  1.718 0.721     897     838      2.86    45.4   226.8     21.6
+     70    72429   0.1572  0.889  1.607 0.717     894     842      2.62    37.9   249.2     19.8
+     65    67256   0.1413  0.861  1.509 0.711     898     853      2.41    31.2   278.0     17.5
+     60    62082   0.1253  0.827  1.421 0.703     912     873      2.22    25.2   316.2     14.5
+     55    56908   0.1090  0.785  1.344 0.693     940     907      2.05    20.0   368.7     10.3
+     50    51735   0.0923  0.731  1.275 0.680     990     962      1.89    15.3   445.5      4.3
+     45    46562   0.0748  0.658  1.214 0.659    1082    1059      1.76    11.2   568.5     -4.5
+     40    41388   0.0557  0.552  1.160 0.624    1271    1253      1.66     7.4   800.6    -18.4
+     35  TIT > 1700 K — motor bu devirde kendini sürdüremez, tarama durdu
+
+  En düşük TIT: %70 devirde 894 K
+  TIT ≤ 1100 K kalan en düşük devir: %45  (kendi kendini sürdürme tahmini; η_t sabit varsayıldığı için iyimser)
+  Surge payı ≥ %10 ve TIT ≤ 1000 K olan en düşük devir (rölanti önerisi): %55 (56908 rpm), itki 20.0 N, yakıt 2.05 g/s
+  Çalışma çizgisi surge sınırını ~%45 devrin altında geçiyor -> ilk çalıştırma bu bölgeden hızlı geçilmeli (yüksek marş motoru devri) ya da kompresör çıkışında tahliye valfi gerekir

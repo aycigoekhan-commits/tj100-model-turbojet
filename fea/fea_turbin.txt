@@ -1,0 +1,8 @@
+turbin (AISI 304 (CAD)) @ 103470 rpm — sektör 9.0°, 106577 eleman
+  von Mises maks          :    850.6 MPa  (x = 194.9 mm, r = 20.1 mm)
+  von Mises %99.5 değeri  :    401.5 MPa  (tekil nokta etkisinden arındırılmış)
+  maks. yer değiştirme    :   0.0372 mm
+  disk göbeği             :    432.2 MPa (%99.5), ortalama 216.7 MPa
+  disk jantı              :    190.3 MPa (%99.5), ortalama 151.7 MPa
+  kanat kökü              :    548.5 MPa (%99.5), ortalama 238.9 MPa
+  kanat                   :    309.4 MPa (%99.5), ortalama 139.5 MPa
