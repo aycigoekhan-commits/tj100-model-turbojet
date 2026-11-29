@@ -108,6 +108,8 @@ All code, comments, outputs, file names and documents are in English (only the S
 
 ## 3D-printed display model
 
+![TJ-100 print and assembly simulation (2x speed)](print_v5/TJ-100_print_simulation_preview.gif)
+
 A 1:1 PETG display and teaching model of CAD v5. **It is not a running engine**: turbine inlet 1000 K and 103,470 rpm
 are far beyond any printed plastic (PETG softens near 80 °C).
 
@@ -117,7 +119,7 @@ are far beyond any printed plastic (PETG softens near 80 °C).
   and estimates filament and time: **≈ 311 g PETG, ≈ 9 h, 3 plates** on a 250 × 210 mm bed
   ([`print_v5/print_plan.txt`](print_v5/print_plan.txt)). A real slicer will differ by about ±15 %; slice the STLs in
   PrusaSlicer / Bambu Studio / Cura before printing.
-- **Video**: [`print_v5/TJ-100_print_simulation.mp4`](print_v5/TJ-100_print_simulation.mp4) (46 s): printing, assembly, section view with the spinning rotor.
+- **Video**: [`print_v5/TJ-100_print_simulation.mp4`](print_v5/TJ-100_print_simulation.mp4) (46 s): printing, assembly, section view with the spinning rotor. GitHub does not preview a file this size: use the download button on the file page.
 - **Simulation** (`print_v5/viewer/index.html`, three.js): the plates print layer by layer (hot layer, nozzle, time and
   filament counters), then the parts leave the bed and assemble into the engine, with a section view and a spinning
   rotor. It loads `parts.json` and the STLs, so serve the folder instead of opening the file directly:
