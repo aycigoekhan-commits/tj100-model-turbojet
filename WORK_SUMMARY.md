@@ -178,8 +178,20 @@ Chronological record of the design work, from the first cycle estimate to the ma
   CAD v5 NGV rebuilt (assembly 1.812 kg, 0 interferences), STEP, drawing sheet 12 updated.
 - Swirl at the rotor inlet is ~4–8 % below the design value → mid-span rotor incidence ≈ −6° (metal 37.3°); turbine
   blades tolerate negative incidence well, so the rotor is kept.
-- First engine test: compare measured thrust/EGT/speed with the off-design model; if the capacity is still short,
-  the NGV vanes can be opened another 1° (+3 % area).
+- First engine test: compare measured thrust/EGT/speed with the off-design model.
+
+## 22. NGV with radial-equilibrium outlet — final NGV Rev d
+- `ngv3d.py` with `NGV3D_BANDS=6`: the outlet face is split into 6 radial bands, each with the radial-equilibrium design
+  static pressure (constant nozzle angle profile, 1.245 → 1.691 bar hub → tip) instead of one uniform value.
+- Rev c (66/67/69°) at this boundary: capacity **−3.0 %** (inlet marker) / **−4.2 %** (exit-plane integral), exit angle
+  61.6°, hub shock (local Mach 1.58, P0 loss 8.6 % at the hub). The deficit was therefore real, not a boundary artefact;
+  with viscous blockage (≈ 1–2 %) it would cost ≈ 7 N at design speed (`ngv_capacity_effect.py`).
+- **Final Rev d: metal exit angles 64 / 66 / 68°** (hub opened 2°, mid/tip 1°). Geometric throat 9.48 cm² (+5.1 % vs the
+  requirement). 3D Euler: capacity **+0.2 % (inlet) / −1.0 % (exit plane)**, exit angle 63.8 / 60.2 / 59.1° hub/mid/tip,
+  mass average **60.7°** (target ≈ 61°). The hub P0 loss stays ≈ 8 % (local supersonic pocket); the 2D RANS losses
+  remain the loss reference.
+- CAD v5 NGV rebuilt (assembly 1.812 kg, 0 interferences), STEP, drawings (sheet 12) and dashboard updated.
+- Rotor incidence at mid-span ≈ −6 to −7°, still tolerable for the turbine blades.
 
 ---
 

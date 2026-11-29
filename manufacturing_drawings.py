@@ -87,7 +87,7 @@ P = {
     "NGV_Stator": dict(no="12", title="NGV (nozzle guide vanes)", mat="Inconel 718 rings + Inconel 625 sheet vanes (vacuum brazed) / 713C casting",
         proc="Turning + vane forming + vacuum brazing", datum="A: outer pilot Ø68.0, B: inner web rear face",
         crit=[("Turbine shroud ring bore", "Ø65.0 +0.03/0 (A); tip clearance 0.6 mm"), ("Outer pilots Ø68.0 / Ø70.0", "h7"),
-              ("Vanes", "23, axial chord 8.0, thickness 0.8; metal exit angle hub/mid/tip 66/67/69° ±0.3° (twisted, Rev c)"),
+              ("Vanes", "23, axial chord 8.0, thickness 0.8; metal exit angle hub/mid/tip 64/66/68° ±0.3° (twisted, Rev d)"),
               ("Throat area", "±2 % to STEP; flow exit angle 64.3° (verified by 2D RANS)"),
               ("Front sockets (x 173–177)", "outer Ø64.0 H8, inner Ø39.0 h8 (combustor spigots)")],
         notes=["Tunnel joint 4×M2.5 (Ø2.7 clearance, Ø30.8 pitch circle); outer casing 6×M2.5, nozzle 6×M2.5 blind tapped."]),

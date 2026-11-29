@@ -113,6 +113,12 @@ def main():
     out("NGV v5c (retwisted, metal exit angle 66 / 67 / 69°, otherwise unchanged)")
     out(f"  throat o: hub {o4[0]:.3f}, mid {np.interp(25.25, rr, o4):.3f}, tip {o4[-1]:.3f} mm")
     out(f"  geometric throat area {A_c*1e4:.3f} cm² -> capacity {m_c:.4f} kg/s -> ratio {m_c/mg:.3f}")
+    out("  (3D Euler with radial-equilibrium outlet: capacity -3.0 % (inlet) / -4.2 % (exit plane), hub shock P0 loss 8.6 %)")
+    A_d, o5 = ngv_area(8.0, [(19.0, 64.0), (25.25, 66.0), (31.5, 68.0)], rr)
+    m_d = Cd * A_d * P03 / math.sqrt(1000.0) * Phi(P03 / p2)
+    out("NGV v5d (final, metal exit angle 64 / 66 / 68°: hub opened 2°, mid/tip 1°)")
+    out(f"  throat o: hub {o5[0]:.3f}, mid {np.interp(25.25, rr, o5):.3f}, tip {o5[-1]:.3f} mm")
+    out(f"  geometric throat area {A_d*1e4:.3f} cm² -> capacity {m_d:.4f} kg/s -> ratio {m_d/mg:.3f}")
 
     # ---------------- rotor: 40 blades, hub/mid/tip sections, cx 7.6, t 1.0, passage r 20.0–31.9
     sec = [(19.0, 46.1, -51.7), (25.6, 37.3, -57.7), (31.9, 21.0, -64.9)]

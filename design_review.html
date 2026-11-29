@@ -115,7 +115,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
   <div class="main">
     <span class="eyebrow">Design review · manufacturing readiness</span>
     <h1>TJ-100 model turbojet: prototype design review</h1>
-    <p>100 N class model turbojet with radial compressor (103 470 rpm, 0.2525 kg/s, PR 2.47, TIT 1000 K). The 8 blocking and 6 major findings of Rev A were addressed in the v5 manufacturing model; this revision shows how each was closed and lists the remaining verification steps. Rev D adds the 3D NGV check (capacity deficit found and fixed: NGV Rev c), the combustor chemistry check and the SAF assessment.</p>
+    <p>100 N class model turbojet with radial compressor (103 470 rpm, 0.2525 kg/s, PR 2.47, TIT 1000 K). The 8 blocking and 6 major findings of Rev A were addressed in the v5 manufacturing model; this revision shows how each was closed and lists the remaining verification steps. Rev D adds the 3D NGV check (capacity deficit found and fixed: NGV Rev d), the combustor chemistry check and the SAF assessment.</p>
   </div>
   <div class="meta">
     <div><b>Document</b><span>TJ-100-DR-01</span></div>
@@ -267,7 +267,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
       <div class="head"><span class="id">N6</span><h3>NGV capacity deficit (3D)</h3><span class="chip ok">Closed</span></div>
       <dl>
         <dt>Finding</dt><dd>3D Euler of one NGV passage: the 70/71/73° NGV passed only 0.206 kg/s (−20 %). The 2D sections had hidden it (hub choked at 79 %, balanced by the tip in the span integration). Root cause: the NGV annulus (r 19.5–31.0) is 10 % smaller than the meanline turbine annulus, so the design swirl needs an exit flow angle of ≈ 61°, not 64.3°. Unfixed, −15 % capacity would leave only ≈ 6 % surge margin at idle.</dd>
-        <dt>Fix</dt><dd>Vanes retwisted to <b>66 / 67 / 69°</b> (NGV Rev c): geometric throat 8.03 → 9.17 cm² (+1.6 % vs requirement), 3D Euler at the same boundary −4.1 % instead of −20 % (the uniform outlet pressure biases it low), exit angle 59.9° (target ≈ 61°), rotor incidence ≈ −6° (tolerable). CAD, STEP and drawing sheet 12 updated. Confirm with measured thrust/EGT in the first run; another 1° opening gives +3 % if needed.</dd>
+        <dt>Fix</dt><dd>Vanes retwisted to <b>64 / 66 / 68°</b> (NGV Rev d, after an intermediate Rev c 66/67/69° that was still −3…−4 % short): geometric throat 8.03 → 9.48 cm² (+5.1 % vs requirement); 3D Euler with radial-equilibrium outlet −1.0 … +0.2 % instead of −20 %, exit angle 60.7° (target ≈ 61°), rotor incidence ≈ −6…−7° (tolerable). CAD, STEP, drawing sheet 12 and dashboard updated. Confirm with measured thrust/EGT in the first run (boundary-layer blockage not modelled).</dd>
       </dl>
     </article>
     <article class="finding ok">
@@ -323,7 +323,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
       <tbody>
         <tr><td>Compressor</td><td class="num">PR 2.47 · η 0.73</td><td>Meanline, 3D Euler, hex RANS</td></tr>
         <tr><td>Performance</td><td class="num">≈ 100 N @ 1000 K · TSFC 166 g/(N·h)</td><td>Off-design matching (η_c 0.73)</td></tr>
-        <tr><td>NGV (Rev c)</td><td class="num">66/67/69° · throat 9.17 cm² (+1.6 %)</td><td>Throat geometry, 3D Euler passage</td></tr>
+        <tr><td>NGV (Rev d)</td><td class="num">64/66/68° · throat 9.48 cm² (+5.1 %)</td><td>Throat geometry, 3D Euler passage</td></tr>
         <tr><td>Combustor</td><td class="num">Kinetic η 97–98 % · PZ blow-out margin ≥ 30 % fuel</td><td>Cantera reactor network</td></tr>
         <tr><td>SAF</td><td class="num">No geometry change · fuel volume +3.5 %</td><td>Cycle + off-design + kinetics</td></tr>
         <tr><td>Turbine vibration</td><td class="num">Stationary excitations ≥ 12 % away</td><td>Campbell, final stator layout</td></tr>

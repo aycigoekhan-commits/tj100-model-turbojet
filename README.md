@@ -31,7 +31,7 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | Path | Content |
 |---|---|
 | [`WORK_SUMMARY.md`](WORK_SUMMARY.md) | Step-by-step log of the whole project (most complete document) |
-| [`design_review.html`](design_review.html) | Manufacturing-readiness design review (Rev C) — download and open in a browser |
+| [`design_review.html`](design_review.html) | Manufacturing-readiness design review (Rev D) — download and open in a browser |
 | [`cad_v5/`](cad_v5) | **Current manufacturing model**: SolidWorks parts and assembly, `step/` (STEP AP214), `drawings/TJ-100_manufacturing_drawings.pdf` (20 A3 sheets) |
 | `cad_v2/` | STEP files and images of the v4 layout model (before the manufacturing redesign) |
 | `cad_wu/` | Whittle WU reconstruction (STEP, images) |
@@ -106,9 +106,9 @@ All code, comments, outputs, file names and documents are in English (only the S
 ## Known limitations
 
 - NGV capacity: the 3D Euler check (`ngv3d.py`) found a 20 % capacity deficit of the 70/71/73° NGV (annulus 10 % smaller
-  than the meanline turbine annulus); the vanes were retwisted to 66/67/69° (Rev c, geometric throat +14 %). The 3D
-  outlet boundary (uniform static pressure) is biased, so the capacity has to be confirmed by measured thrust, speed
-  and EGT in the first test (see `ngv_capacity_effect.py` for the sensitivity).
+  than the meanline turbine annulus); the vanes were retwisted to 64/66/68° (Rev d, geometric throat +18 %). With a
+  radial-equilibrium outlet the 3D capacity is −1.0 … +0.2 % (inviscid); boundary-layer blockage is not included, so
+  the capacity has to be confirmed by measured thrust, speed and EGT in the first test (`ngv_capacity_effect.py`).
 - The compressor RANS did not fully converge (mass-flow balance 2–7 %); efficiency is consistent at 0.72–0.74 over three
   operating points.
 - O-ring bearing-mount stiffness is estimated (0.5–2×10⁶ N/m) and should be measured at assembly.

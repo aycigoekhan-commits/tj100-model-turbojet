@@ -40,7 +40,7 @@ Combustor: annular, r 18–46 mm, Hastelloy X
   6 vaporisers · 6+6 holes × 3 rows · 116 cooling holes
 
 Turbine: single-stage axial, constant nozzle angle
-  NGV 23 vanes, chord 8 mm, 66/67/69° (Rev c) · 40 blades
+  NGV 23 vanes, chord 8 mm, 64/66/68° (Rev d) · 40 blades
   section losses Y: hub 0.15 · mid 0.09 · tip 0.07 (CFD)
 
 Strength (own FEA): impeller bore 261 MPa (SF 1.93)

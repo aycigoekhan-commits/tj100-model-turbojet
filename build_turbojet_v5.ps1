@@ -229,7 +229,8 @@ $Parts['NGV_Stator'] = {
     # Chord 8.0, twisted metal angles hub/mid/tip 70/71/73 -> flow 65.1/64.6/64.4 degrees (2D), but the 3D CFD (ngv3d.py)
     # showed a capacity deficit: the NGV annulus (r 19.5-31.0) is 10 % smaller than the meanline turbine annulus, so the
     # exit flow angle for the design swirl is ~61 deg. v5c: metal angles 66/67/69 -> throat 9.17 cm2 (+14 %)
-    $vane = Loft-Blade $d @(@(19.0, 0, 66.0), @(25.25, 0, 67.0), @(31.5, 0, 69.0)) 177.6 8.0 0.8
+    # v5d (final): 64/66/68 -> throat 9.48 cm2; 3D Euler with radial-equilibrium outlet: capacity -1.0 / +0.2 %
+    $vane = Loft-Blade $d @(@(19.0, 0, 64.0), @(25.25, 0, 66.0), @(31.5, 0, 68.0)) 177.6 8.0 0.8
     $ax = Add-XAxis $d
     [void](Pattern-Circ $d $ax $vane 23)
     [void](Axial-Holes $d $ax 181.75 15.4 2.7 4 1.6)        # tunnel screws M2.5 clearance (head behind)
