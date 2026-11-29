@@ -22,7 +22,7 @@ FOLDER_RULES = {
     "cad_wu": {".step", ".png"},
     "fea": {".txt", ".png"},
     "cfd": {".txt", ".png", ".cfg"},
-    "print_v5": {".stl", ".txt", ".json", ".html"},
+    "print_v5": {".stl", ".txt", ".json", ".html", ".mp4"},
 }
 
 

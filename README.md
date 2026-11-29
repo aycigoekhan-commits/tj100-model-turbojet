@@ -117,13 +117,14 @@ are far beyond any printed plastic (PETG softens near 80 °C).
   and estimates filament and time: **≈ 311 g PETG, ≈ 9 h, 3 plates** on a 250 × 210 mm bed
   ([`print_v5/print_plan.txt`](print_v5/print_plan.txt)). A real slicer will differ by about ±15 %; slice the STLs in
   PrusaSlicer / Bambu Studio / Cura before printing.
+- **Video**: [`print_v5/TJ-100_print_simulation.mp4`](print_v5/TJ-100_print_simulation.mp4) (46 s): printing, assembly, section view with the spinning rotor.
 - **Simulation** (`print_v5/viewer/index.html`, three.js): the plates print layer by layer (hot layer, nozzle, time and
   filament counters), then the parts leave the bed and assemble into the engine, with a section view and a spinning
   rotor. It loads `parts.json` and the STLs, so serve the folder instead of opening the file directly:
   ```
   python -m http.server 8765 --directory print_v5
   ```
-  and open http://localhost:8765/viewer/ (the same layout works on GitHub Pages).
+  and open http://localhost:8765/viewer/ (the same layout works on GitHub Pages). `viewer/index.html?capture=1&w=1920&h=1080` is the deterministic frame mode used to render the video.
 
 ## Known limitations
 

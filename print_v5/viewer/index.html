@@ -140,7 +140,8 @@ function fmtMin(m) { const h = Math.floor(m / 60), mm = Math.round(m % 60); retu
 // timeline: each plate prints all its parts layer by layer; real minutes mapped to seconds at 1× (1 h = 20 s)
 const plateInfo = plates.map((pl) => ({ parts: pl, minutes: pl.reduce((s, p) => s + p.minutes, 0), height: Math.max(...pl.map((p) => p.size[2])), grams: pl.reduce((s, p) => s + p.grams, 0) }));
 const totalMin = plateInfo.reduce((s, q) => s + q.minutes, 0), totalG = plateInfo.reduce((s, q) => s + q.grams, 0);
-let speed = 4, playing = true, simMin = 0, mode = 'print', asmT = 0, cut = false;
+let speed = 4, playing = true, simMin = 0, mode = 'print', asmT = 0, cut = false, rotor = 0, capT = null;
+const nowS = () => capT ?? performance.now() / 1000;
 const SEC_PER_MIN = 20 / 60;
 
 function heightAt(info, min) {           // the bed fills by extruded volume: map elapsed minutes to height with the area profile
@@ -163,7 +164,7 @@ function update(dt) {
     clip.constant = h; hotHi.constant = h; hotLo.constant = -(h - 0.8);
     // the hot end traces the parts that still have a section at this height
     const active = info.parts.filter((p) => p.size[2] > h);
-    const t = performance.now() / 1000 * speed;
+    const t = nowS() * speed;
     if (active.length) {
       const p = active[Math.floor(t * 0.7) % active.length], ang = t * 6, r = Math.max(4, p.size[0] / 2 * (0.55 + 0.4 * Math.abs(Math.sin(t * 1.3))));
       head.position.set(p.posPrint.x + Math.cos(ang) * r, p.posPrint.y + Math.sin(ang) * r, h + 0.3);
@@ -179,13 +180,13 @@ function update(dt) {
     $('prog').style.width = (simMin / totalMin * 100).toFixed(1) + '%';
     for (const p of data.parts) { if (SKIP.has(p.name)) continue; p.row.className = 'p' + (p.plate < k || (p.plate === k && p.size[2] <= h) ? ' done' : p.plate === k ? ' now' : ''); }
   } else {
-    asmT = Math.min(1, asmT + dt * 0.25 * Math.max(1, speed / 4));
+    if (capT == null) { asmT = Math.min(1, asmT + dt * 0.25 * Math.max(1, speed / 4)); if (asmT >= 1) rotor += dt * 2.5; }
     for (const [i, p] of data.parts.entries()) {
       const s = THREE.MathUtils.smoothstep(asmT * 1.6 - i * 0.04, 0, 1);
       const explode = (1 - THREE.MathUtils.smoothstep(asmT, 0.55, 1)) * (p.xmid - 120) * 0.9;
       p.mesh.position.lerpVectors(p.posPrint, p.posAsm.clone().add(new THREE.Vector3(explode, 0, 0)), s);
       p.mesh.quaternion.slerpQuaternions(p.qPrint, p.qAsm, s);
-      if (['Compressor_Impeller', 'Turbine', 'Spinner_Nut', 'Rear_Nut'].includes(p.name) && asmT >= 1) p.mesh.rotateX(dt * 2.5);
+      if (['Compressor_Impeller', 'Turbine', 'Spinner_Nut', 'Rear_Nut'].includes(p.name)) p.mesh.rotateX(rotor);
     }
     $('stage').textContent = asmT < 1 ? 'Assembly' : 'Assembled · rotor spinning';
     $('time').textContent = `${fmtMin(totalMin)} printing · ${plateInfo.length} plates`;
@@ -215,8 +216,48 @@ $('asm').onclick = () => { simMin = totalMin; startAssembly(); };
 $('cut').onclick = (e) => { cut = !cut; e.target.classList.toggle('on', cut); if (mode === 'asm') for (const p of data.parts) p.mat.clippingPlanes = cut ? [cutPlane] : []; };
 $('restart').onclick = restart;
 
+const CAPTURE = new URLSearchParams(location.search).get('capture') === '1';
+if (CAPTURE) {
+  const q = new URLSearchParams(location.search), W = +q.get('w') || 1920, H = +q.get('h') || 1080, FPS = 30, DUR = 46;
+  document.querySelectorAll('.hud, .list, .note').forEach((e) => e.style.display = 'none');
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+  const out = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = out.getContext('2d');
+  const ease = (x) => x * x * (3 - 2 * x);
+  window.captureFrame = (i, mime = 'image/jpeg', quality = 0.92) => {
+    const t = i / FPS; capT = t;
+    if (t < 30) {
+      if (mode !== 'print') restart();
+      playing = false; simMin = totalMin * Math.min(1, t / 29.5); update(0);
+      const a = -0.96 + t * 0.018; controls.target.set(0, 0, 45); camera.position.set(Math.sin(-a) * -575, -Math.cos(a) * 575, 330 - t * 2);
+    } else {
+      if (mode !== 'asm') startAssembly();
+      asmT = ease(Math.min(1, (t - 30) / 7)); rotor = Math.max(0, t - 37) * 4;
+      const wantCut = t >= 38; if (wantCut !== cut) { cut = wantCut; for (const p of data.parts) p.mat.clippingPlanes = cut ? [cutPlane] : []; }
+      update(0);
+      const a = -0.45 + (t - 30) * 0.06; controls.target.set(0, 0, 150); camera.position.set(Math.sin(a) * 520, -Math.cos(a) * 520, 300);
+    }
+    camera.lookAt(controls.target); renderer.render(scene, camera);
+    o.drawImage(renderer.domElement, 0, 0);
+    // the HUD, drawn into the frame
+    const s = H / 1080, rows = [['Stage', $('stage').textContent], ['Plate', $('plate').textContent], ['Layer', $('layer').textContent], ['Print time', $('time').textContent], ['Filament', $('fil').textContent]];
+    o.save(); o.scale(s, s);
+    o.fillStyle = 'rgba(20,21,26,0.86)'; o.beginPath(); o.roundRect(36, 36, 640, 300, 14); o.fill();
+    o.fillStyle = '#ecebe6'; o.font = '600 34px system-ui, Segoe UI, sans-serif'; o.fillText('TJ-100 · 3D print simulation', 60, 90);
+    o.fillStyle = '#9a9890'; o.font = '22px system-ui, Segoe UI, sans-serif'; o.fillText('PETG · 0.4 mm nozzle · 0.2 mm layers · 250×210 mm bed', 60, 124);
+    rows.forEach(([k, v], j) => { const y = 168 + j * 34; o.fillStyle = '#9a9890'; o.font = '24px system-ui, Segoe UI, sans-serif'; o.fillText(k, 60, y);
+      o.fillStyle = '#ecebe6'; o.textAlign = 'right'; o.fillText(v.length > 44 ? v.slice(0, 43) + '…' : v, 652, y); o.textAlign = 'left'; });
+    const pr = mode === 'print' ? simMin / totalMin : 1; o.fillStyle = '#2a2b31'; o.fillRect(60, 316, 592, 8); o.fillStyle = '#ff8a3d'; o.fillRect(60, 316, 592 * pr, 8);
+    o.fillStyle = 'rgba(20,21,26,0.8)'; o.fillRect(36, 1000, 1180, 46); o.fillStyle = '#9a9890'; o.font = '21px system-ui, Segoe UI, sans-serif';
+    o.fillText('Display model: a printed TJ-100 does not run. Times and grams are slicing-model estimates (±15 %).', 54, 1030);
+    if (cut && mode === 'asm') { o.fillStyle = 'rgba(255,138,61,0.95)'; o.font = '600 28px system-ui, Segoe UI, sans-serif'; o.fillText('Section view', W / s - 260, 80); }
+    o.restore();
+    return out.toDataURL(mime, quality);
+  };
+  window.READY = Promise.resolve({ frames: FPS * DUR, fps: FPS, width: W, height: H, renderer: 'webgl', title: 'TJ-100 print simulation' });
+} else {
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => { const dt = Math.min(0.05, clock.getDelta()); update(dt); controls.update(); renderer.render(scene, camera); });
+}
 window.SIM = { data, plates: plateInfo, totalMin, totalG };
 </script>
 </body>
