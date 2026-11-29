@@ -1,4 +1,4 @@
-ROTOR OPTIONS — synchronous forward criticals (% design speed); forbidden band 55–115 %
+ROTOR OPTIONS: synchronous forward criticals (% design speed); forbidden band 55-115 %
 
 A: bearings 50/168, plain Ø8 (v3)
   O-ring very soft 3e5      : 10%, 13%, 55%   OK

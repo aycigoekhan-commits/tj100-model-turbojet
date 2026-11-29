@@ -1,5 +1,5 @@
 """Rotor design options: bearing position × shaft profile × bearing stiffness
--> is there a synchronous forward critical inside the operating range (55–115 %)?
+-> is there a synchronous forward critical inside the operating range (55-115 %)?
 Usage: py -X utf8 rotor_options.py -> rotor_options.txt
 """
 import os
@@ -22,7 +22,7 @@ MOUNTS = [("O-ring very soft 3e5", 3e5), ("O-ring soft 1e6", 1e6), ("O-ring medi
 
 
 def main():
-    lines = ["ROTOR OPTIONS — synchronous forward criticals (% design speed); forbidden band 55–115 %"]
+    lines = ["ROTOR OPTIONS: synchronous forward criticals (% design speed); forbidden band 55-115 %"]
     for name, (xb, prof) in OPTIONS.items():
         lines.append(f"\n{name}")
         for mn, k in MOUNTS:

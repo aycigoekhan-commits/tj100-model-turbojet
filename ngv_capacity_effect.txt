@@ -1,4 +1,4 @@
-NGV CAPACITY SENSITIVITY — engine re-matched with reduced turbine capacity (offdesign.py, η_c peak 0.73)
+NGV CAPACITY SENSITIVITY: engine re-matched with reduced turbine capacity (offdesign.py, η_c peak 0.73)
   A_t factor   speed   m kg/s   PR_c  TIT K  EGT K  thrust N  surge %
         1.00    100%   0.2525  2.485   1000    897      99.8     25.9
         1.00     67%   0.1477  1.547    895    847      33.8     18.5

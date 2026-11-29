@@ -1,4 +1,4 @@
-impeller_v4 (7075-T6) @ 103470 rpm — sector 30.0°, 149885 elements
+impeller_v4 (7075-T6) @ 103470 rpm, sector 30.0°, 149885 elements
   von Mises max            :    397.4 MPa  (x = 44.9 mm, r = 4.1 mm)
   von Mises 99.5 % value   :    201.3 MPa  (free of singular points)
   max. displacement        :   0.0453 mm

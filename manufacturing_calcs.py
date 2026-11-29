@@ -66,9 +66,9 @@ k_shaft = E_s * math.pi * 0.004 ** 2 / 0.0215
 k_stack = 3 * k_shaft
 k_eff = 1 / (1 / k_shaft + 1 / k_stack)
 dF = dL / 1e3 * k_eff
-out(f"   Net stack growth − shaft growth = {dL*1e3:+.1f} µm -> preload change {dF:+,.0f} N "
+out(f"   Net stack growth - shaft growth = {dL*1e3:+.1f} µm -> preload change {dF:+,.0f} N "
     f"(k_eff {k_eff/1e6:.0f} N/µm)")
-out(f"   With the hot modulus (−15 %) the preload is ~{F_sel*0.85:,.0f} N + {dF:,.0f} N = {F_sel*0.85+dF:,.0f} N "
+out(f"   With the hot modulus (-15 %) the preload is ~{F_sel*0.85:,.0f} N + {dF:,.0f} N = {F_sel*0.85+dF:,.0f} N "
     f"(required {F_req:,.0f} N) -> {'SUFFICIENT' if F_sel*0.85+dF >= F_req else 'INSUFFICIENT'}")
 
 # ------------------------------------------------------------------ 3) O-ring
@@ -77,21 +77,21 @@ D_b, D_seat, D_groove, cord = 22.0, 22.1, 23.7, 1.0
 depth = (D_groove - D_b) / 2
 squeeze = (cord - depth) / cord
 out(f"   Seat Ø{D_seat} ({(D_seat-D_b)/2*1e3:.0f} µm radial clearance to the Ø{D_b} bearing), groove bottom Ø{D_groove}, width 1.4 mm")
-out(f"   O-ring 22 × 1 FKM (Viton) 75 ShA: gland depth {depth:.2f} mm -> squeeze {squeeze*100:.0f} % (target 10–20 %)")
+out(f"   O-ring 22 × 1 FKM (Viton) 75 ShA: gland depth {depth:.2f} mm -> squeeze {squeeze*100:.0f} % (target 10-20 %)")
 for k in (5e5, 1e6, 2e6, 3e6, 6e6):
     cr = [r / N * 100 for r in rd.scan_critical_speeds(rd.V5_PROFILE, k, x_bearings=rd.V5_BEARINGS)]
     out(f"   k = {k:.0e} N/m: critical speeds " + ", ".join(f"{v:.0f} %" for v in cr))
-out("   Estimated stiffness (2 O-rings): 0.5–2×10⁶ N/m. Rigid-body criticals ≤ 35 % (passed during start), bending ≥ 125 %.")
+out("   Estimated stiffness (2 O-rings): 0.5-2×10⁶ N/m. Rigid-body criticals ≤ 35 % (passed during start), bending ≥ 125 %.")
 out("   Limit: k ≤ 3×10⁶ N/m (above it the rigid-body modes approach the idle region). Static check at first assembly:")
-out("   20 N radial load on the bearing, deflection by dial gauge; k = 20 N / deflection (expected 10–40 µm).")
+out("   20 N radial load on the bearing, deflection by dial gauge; k = 20 N / deflection (expected 10-40 µm).")
 
 # ------------------------------------------------------------------ 4) tip-clearance chain
-out("\n4) IMPELLER TIP CLEARANCE (exit, axial) TOLERANCE CHAIN — nominal 0.40 mm")
+out("\n4) IMPELLER TIP CLEARANCE (exit, axial) TOLERANCE CHAIN, nominal 0.40 mm")
 chain = [  # (link, tolerance ± mm)
     ("Diffuser plate rear face -> vane tip (41.5 + 6.45 + 1.0 thickness)", 0.02),
     ("Tunnel flange face -> circlip groove front face", 0.02),
     ("Circlip thickness (DIN 472, 1.0 mm)", 0.03),
-    ("608 bearing width (0/−0.12 -> ±0.06)", 0.06),
+    ("608 bearing width (0/-0.12 -> ±0.06)", 0.06),
     ("Bearing axial play (under preload)", 0.01),
     ("Impeller hub face -> blade exit edge (14.5 mm)", 0.02),
     ("Flatness of the cover front-wall inner face", 0.02),
@@ -101,9 +101,9 @@ rss = math.sqrt(sum(t * t for _, t in chain))
 for name, t in chain:
     out(f"   ±{t:.2f}  {name}")
 out(f"   Worst case ±{wc:.2f} mm, statistical (RSS) ±{rss:.2f} mm -> without a shim the clearance is "
-    f"{0.40-wc:.2f}–{0.40+wc:.2f} mm (not acceptable)")
-out("   Shim (front, nominal 0.50 mm, set 0.30–0.70 mm in 0.02 mm steps): fit the impeller without torquing the nut,")
-out("   measure the clearance at the impeller exit at 4 points with feeler / depth micrometer, shim = 0.50 + (measured − 0.40).")
+    f"{0.40-wc:.2f}-{0.40+wc:.2f} mm (not acceptable)")
+out("   Shim (front, nominal 0.50 mm, set 0.30-0.70 mm in 0.02 mm steps): fit the impeller without torquing the nut,")
+out("   measure the clearance at the impeller exit at 4 points with feeler / depth micrometer, shim = 0.50 + (measured - 0.40).")
 out("   Remaining uncertainty ±0.03 mm (measurement + shim step).")
 out("   Radial centring chain: bearing seats ↔ tunnel front pilot (one setup, ≤ 0.01) ↔ diffuser bore (H7/g6)")
 out("   ↔ diffuser arm ends R51.6 ↔ cover sleeve (H7/g6) ↔ shroud contour (one setup, ≤ 0.01) -> total ≤ 0.05 mm.")

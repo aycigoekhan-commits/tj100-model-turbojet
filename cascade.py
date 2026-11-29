@@ -1,4 +1,4 @@
-"""2D turbine blade cascade CFD (SU2, RANS k-ω SST) — turbine rotor sections and NGV sections of the model jet.
+"""2D turbine blade cascade CFD (SU2, RANS k-ω SST): turbine rotor sections and NGV sections of the model jet.
 
 Steps:  py -X utf8 cascade.py mesh   -> geometry + periodic mesh (gmsh) + SU2 config file
         py -X utf8 cascade.py run    -> SU2_CFD solution
@@ -73,7 +73,7 @@ def design_ngv():
     p2 = t["P2"] + rho2 * ct_m ** 2 / (2 * n) * ((R_M / rm) ** (2 * n) - 1)
     Ca = ct(R_M) / math.tan(a)
     s = 2 * math.pi * R_M / Z_ROTOR
-    # inlet: annulus 19.5–31.0 mm, axial
+    # inlet: annulus 19.5-31.0 mm, axial
     A_in = math.pi * (0.031 ** 2 - 0.0195 ** 2)
     rho_in = P03 / (R * 1000.0)
     V_in = mg / (rho_in * A_in)
@@ -386,7 +386,7 @@ def post():
     row("Exit (relative) flow angle β3 (0.5 cx down)", f"{out['beta']:.1f}°", f"{-d['beta3']:.1f}°")
     row(f"Deviation (from metal {A_OUT:.1f}°)", f"{out['beta'] - A_OUT:+.1f}°", "")
     row("Passage mass flow (per unit height)", f"{out['m']:.2f} kg/(s·m)", f"{d['m_passage']:.2f}")
-    row("Total-pressure loss coefficient Y", f"{Y:.3f}", "typical 0.05–0.15")
+    row("Total-pressure loss coefficient Y", f"{Y:.3f}", "typical 0.05-0.15")
     row("Outlet static pressure", f"{out['p']/1e5:.3f} bar", f"{d['P3']/1e5:.3f} (boundary condition)")
     row("Max. Mach", f"{M.max():.2f}", "")
     with open(os.path.join(CASE, "cascade_results.txt"), "w", encoding="utf-8") as fh:
@@ -403,7 +403,7 @@ def post():
         ax.axvline(xm * 1e3, color="w", lw=0.8, ls="--")
     ax.set_aspect("equal")
     ax.set_xlabel("axial x (mm)"); ax.set_ylabel("circumferential y (mm)")
-    ax.set_title(f"Model jet turbine, {SECTION or 'mid'} section (r = {R_M*1e3:.1f} mm), relative Mach  —  "
+    ax.set_title(f"Model jet turbine, {SECTION or 'mid'} section (r = {R_M*1e3:.1f} mm), relative Mach, "
                  f"β3 = {out['beta']:.1f}°, Y = {Y:.3f}")
     fig.colorbar(cs, ax=ax, label="relative Mach", shrink=0.8)
     fig.tight_layout()

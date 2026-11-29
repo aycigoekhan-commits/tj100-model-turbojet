@@ -1,4 +1,4 @@
-"""Rotating-part stress analysis — in-house finite-element solver (SolidWorks Simulation not available).
+"""Rotating-part stress analysis: in-house finite-element solver (SolidWorks Simulation not available).
 
 Method: one periodic sector from STEP (gmsh OCC), linear tetrahedral (P1) elements, linear elastic,
 centrifugal body force ρω²r. Cyclic symmetry on the sector side faces (u_B = R·u_A); shaft bore held
@@ -212,7 +212,7 @@ def solve(name, modal=False, rpms=None):
     imax = int(np.argmax(vm))
     p995 = np.percentile(vm, 99.5)
     ures = np.linalg.norm(u.reshape(-1, 3), axis=1).max()
-    lines = [f"{name} ({mat}) @ {RPM} rpm — sector {dth}°, {ne} elements",
+    lines = [f"{name} ({mat}) @ {RPM} rpm: sector {dth}°, {ne} elements",
              f"  von Mises max            : {vm.max()/1e6:8.1f} MPa  (x = {cen[imax,0]*1e3:.1f} mm, r = {rc[imax]*1e3:.1f} mm)",
              f"  von Mises 99.5 % value   : {p995/1e6:8.1f} MPa  (free of singular points)",
              f"  max. displacement        : {ures*1e3:8.4f} mm"]

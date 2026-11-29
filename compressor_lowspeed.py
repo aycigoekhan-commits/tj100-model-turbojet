@@ -1,4 +1,4 @@
-"""Compressor impeller 70 % speed (idle region) speed line — 3D Euler, SU2.
+"""Compressor impeller 70 % speed (idle region) speed line: 3D Euler, SU2.
 
 Starts from the converged solution at 103 470 rpm; the speed is ramped down to 70 % with RAMP_MOTION_FRAME, then
 the outlet static pressure is raised step by step. Mass flow and pressure ratio (compressor_cfd.post) are recorded

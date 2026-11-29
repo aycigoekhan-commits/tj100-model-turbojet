@@ -1,4 +1,4 @@
-"""Compressor impeller — single passage (30°, main + splitter blade) STRUCTURED HEX mesh + SU2 RANS (k-ω SST,
+"""Compressor impeller: single passage (30°, main + splitter blade) STRUCTURED HEX mesh + SU2 RANS (k-ω SST,
 wall resolved).
 
 RANS on the tetrahedral meshes diverged (WORK_SUMMARY.md §16). Here the mesh is generated directly in Python:
@@ -7,7 +7,7 @@ RANS on the tetrahedral meshes diverged (WORK_SUMMARY.md §16). Here the mesh is
   * H-mesh in the tangential direction, sheared with the inducer camber (θc(x)); the blade surfaces
     θ = θc ± asin(h/r) are mesh lines
   * cells inside the blades are removed (blanking); blade faces become the 'hub' (rotating) wall
-  * first cell D1 at the walls (y+ ~1–3), two-sided geometric growth
+  * first cell D1 at the walls (y+ ~1-3), two-sided geometric growth
 Geometry: same as the CAD impeller (main blade 1.2 mm, splitter 1.0 mm at 15°).
 Usage: python hex_compressor.py mesh | run [stage] | post | sweep <p1,p2,...> [iterations]
 Environment: CASING_VERSION=v4 for the original shroud (cfd/compressor_rans_hex), otherwise v5 (cfd/compressor_rans_hex_v5);

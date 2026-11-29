@@ -1,4 +1,4 @@
-"""Rotordynamics — model jet shaft + impeller + turbine on two bearings (critical speeds, Campbell, stiffness map).
+"""Rotordynamics: model jet shaft + impeller + turbine on two bearings (critical speeds, Campbell, stiffness map).
 
 Model: Timoshenko beam finite elements (4 dof per node: y, z, θy, θz), rigid discs (m, Id, Ip, gyroscopic),
 isotropic bearing springs. Equation of motion  M q'' + (C + Ω·G) q' + K q = 0  -> state-space eigenvalues.
@@ -22,7 +22,7 @@ V5_BEARINGS = (54.0, 179.5)
 
 
 def scan_critical_speeds(profile, k_bearing, x_bearings=(50.0, 168.0), nmod=8):
-    """Returns the synchronous forward-whirl critical speeds (0–140 %)."""
+    """Returns the synchronous forward-whirl critical speeds (0-140 %)."""
     global PROFILE
     PROFILE = profile
     M, K, Gm, xs = assemble(8.0, k_bearing, x_bearings=x_bearings)
@@ -133,7 +133,7 @@ def main():
     import matplotlib.pyplot as plt
     d = float(sys.argv[1]) if len(sys.argv) > 1 else 8.0
     bore = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
-    lines = [f"ROTORDYNAMICS — Ø{d:.1f} mm journals" + (f" (bore Ø{bore:.1f})" if bore else "")
+    lines = [f"ROTORDYNAMICS: Ø{d:.1f} mm journals" + (f" (bore Ø{bore:.1f})" if bore else "")
              + f", Ø20/Ø14 tube between, bearings x = {V5_BEARINGS[0]} / {V5_BEARINGS[1]} mm"]
     lines.append(f"  {'bearing stiffness':>18}  forward-whirl critical speeds (rpm, % design)")
     cmap = {}
@@ -165,7 +165,7 @@ def main():
         ax.axvspan(60, 105, color="0.9", zorder=0)
         ax.set_ylim(0, 2.5 * N0 / 1e3); ax.set_xlim(0, 130)
         ax.set_xlabel("speed (%)"); ax.set_ylabel("whirl frequency (krpm)")
-        ax.set_title(f"Rotor Campbell — bearing k = {k:.0e} N/m (O-ring mounts)")
+        ax.set_title(f"Rotor Campbell: bearing k = {k:.0e} N/m (O-ring mounts)")
         ax.legend(fontsize=7); ax.grid(alpha=0.3)
     ax = axs[1]
     ks = sorted(cmap)

@@ -1,4 +1,4 @@
-COMBUSTOR PRELIMINARY DESIGN — model jet v3
+COMBUSTOR PRELIMINARY DESIGN: model jet v3
   Air flow 0.2525 kg/s, fuel 4.60 g/s (f = 0.0182, overall φ = 0.268)
   Inlet T3 = 405.4 K, P3 = 2.573 bar, ρ3 = 2.212 kg/m³
   Liner pressure drop 4 % → hole jet velocity 96.5 m/s (Cd = 0.6)

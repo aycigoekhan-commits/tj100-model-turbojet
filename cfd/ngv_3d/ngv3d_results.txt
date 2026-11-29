@@ -1,4 +1,4 @@
-3D NGV CFD — 23 vanes, SU2 Euler, one periodic passage; exit metal angles 70° / 71° / 73° at r 19.0 / 25.25 / 31.5 mm
+3D NGV CFD: 23 vanes, SU2 Euler, one periodic passage; exit metal angles 70° / 71° / 73° at r 19.0 / 25.25 / 31.5 mm
   evaluation plane x = 12.0 mm (0.5 chord behind the trailing edge), 40×80 points
   mass flow (whole annulus): 0.2056 kg/s, required 0.2571 kg/s -> capacity -20.0 %
   max. Mach in the hub region (r < 20.5 mm): 1.19; overall max. Mach 1.19
@@ -10,7 +10,7 @@
     25.11     65.0         64.6   0.73   1.680         1.523    0.981   (mid)
     30.86     63.4         64.4   0.63   1.848         1.717    0.993   (tip)
 
-  Euler: no viscous deviation and no loss; the 2D RANS deviation was ~+0.5–1° relative to Euler-type turning,
+  Euler: no viscous deviation and no loss; the 2D RANS deviation was ~+0.5-1° relative to Euler-type turning,
   so the viscous exit angle is expected slightly lower than the 3D Euler value.
   Outlet boundary: SU2 imposes a uniform static pressure (design mid-span value), while the swirling flow needs p
   rising from hub to tip; the absolute capacity is therefore biased low. Variants are compared at the same boundary

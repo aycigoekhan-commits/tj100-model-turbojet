@@ -25,11 +25,11 @@ GENERAL = ("General tolerances ISO 2768-mK · Dimensions in mm · Break sharp ed
 
 # ------------------------------------------------------------------ part data (production material, process, critical features)
 P = {
-    "Shaft": dict(no="01", title="Shaft", mat="AISI 4340 Q&T 40–44 HRC (welded: Ø20/Ø14 tube + 2 end stubs)",
-        proc="Turning, EB welding, Q&T, cylindrical grinding", datum="A–B: bearing journals (x 50.5–57.5 and 176–183)",
+    "Shaft": dict(no="01", title="Shaft", mat="AISI 4340 Q&T 40-44 HRC (welded: Ø20/Ø14 tube + 2 end stubs)",
+        proc="Turning, EB welding, Q&T, cylindrical grinding", datum="A-B: bearing journals (x 50.5-57.5 and 176-183)",
         crit=[("Bearing journals Ø8", "k5 (+0.007/+0.001), Ra 0.2"), ("Impeller and turbine seats Ø8", "k5, Ra 0.4"),
-              ("Runout of journals and seats", "≤ 0.003 (A–B)"), ("Shoulder faces x 57.5 and x 176", "perpendicularity 0.005 (A–B)"),
-              ("Threads x 4–15 and x 199–206", "M8×0.75-6g; hand: starter and windage torque tighten the nut"),
+              ("Runout of journals and seats", "≤ 0.003 (A-B)"), ("Shoulder faces x 57.5 and x 176", "perpendicularity 0.005 (A-B)"),
+              ("Threads x 4-15 and x 199-206", "M8×0.75-6g; hand: starter and windage torque tighten the nut"),
               ("Tube bore Ø14, weld zones x≈61 and x≈171", "EB weld, magnetic-particle crack inspection")],
         notes=["Q&T after welding, then grinding; no straightening.", "Reference part for the complete-rotor dynamic balance."]),
     "Spinner_Nut": dict(no="02", title="Spinner nut", mat="AISI 4340 Q&T", proc="Turning", datum="A: thread axis",
@@ -40,10 +40,10 @@ P = {
         crit=[("Internal thread", "M8×0.75-6H"), ("Front face x 197.5", "perpendicularity 0.005 (A)"), ("Hexagon", "AF 11 (Ø13 corners)")],
         notes=["Tightening torque 6.4 N·m; runs at ~400 °C, locked by a staked washer."]),
     "Front_Shim": dict(no="04", title="Front shim", mat="AISI 4340 Q&T or hardened 1.4122",
-        proc="Grinding (set: 0.30–0.70 mm in 0.02 steps)", datum="—",
-        crit=[("Thickness", "nominal 0.50, set 0.30–0.70 ±0.003"), ("Parallelism", "0.002"), ("Ø8 / Ø13", "Ø8 +0.02/+0.01")],
+        proc="Grinding (set: 0.30-0.70 mm in 0.02 steps)", datum="-",
+        crit=[("Thickness", "nominal 0.50, set 0.30-0.70 ±0.003"), ("Parallelism", "0.002"), ("Ø8 / Ø13", "Ø8 +0.02/+0.01")],
         notes=["Selected at assembly for an impeller tip clearance of 0.40 ±0.03 mm (see manufacturing_calcs.txt §4)."]),
-    "Rear_Spacer": dict(no="05", title="Rear spacer", mat="AISI 4340 Q&T", proc="Grinding", datum="—",
+    "Rear_Spacer": dict(no="05", title="Rear spacer", mat="AISI 4340 Q&T", proc="Grinding", datum="-",
         crit=[("Thickness", "0.50 ±0.005"), ("Parallelism", "0.002")], notes=[]),
     "Compressor_Impeller": dict(no="06", title="Compressor impeller", mat="7075-T7351 forged bar (alternative 7075-T6)",
         proc="5-axis milling, bore honing", datum="A: bore Ø8, B: rear hub face x 50",
@@ -55,10 +55,10 @@ P = {
     "Turbine": dict(no="07", title="Turbine wheel", mat="Inconel 713C investment cast + HIP (alternative: 5-axis from Inconel 718 bar)",
         proc="Casting, HIP, turning, bore honing", datum="A: bore Ø8, B: front hub face x 183.5",
         crit=[("Bore Ø8", "H5, Ra 0.4"), ("Hub faces x 183.5 / 197.5", "perpendicularity 0.005 (A), parallelism 0.005"),
-              ("Blade tip diameter", "Ø63.8 −0.02 (0.6 mm radial clearance to the shroud ring)"), ("Root fillet", "R0.5 ±0.1"),
+              ("Blade tip diameter", "Ø63.8 -0.02 (0.6 mm radial clearance to the shroud ring)"), ("Root fillet", "R0.5 ±0.1"),
               ("Trailing edge", "rounded R0.2"), ("Balance", "G2.5: ≤ 0.030 g·mm")],
         notes=["Blade surfaces per STEP (cad_v5/step/Turbine.step).", "X-ray (casting porosity) + dye penetrant; 120 % spin test.",
-               "Blade angles hub/mid/tip: inlet 46.1/37.3/21.0°, exit −51.7/−57.7/−64.9°."]),
+               "Blade angles hub/mid/tip: inlet 46.1/37.3/21.0°, exit -51.7/-57.7/-64.9°."]),
     "Compressor_Cover": dict(no="08", title="Compressor cover", mat="6061-T6", proc="CNC turning (one setup: shroud contour + sleeve)",
         datum="A: sleeve bore Ø103.2, B: front wall inner face x 35.1",
         crit=[("Sleeve bore Ø103.2 (diffuser arm pilot)", "H7 (+0.035/0)"), ("Shroud contour", "profile 0.05 (A, B), Ra 0.8"),
@@ -67,29 +67,29 @@ P = {
         notes=["Shroud contour and sleeve machined in one setup (concentricity ≤ 0.01).", "Clearance to blade tip 0.40 mm (set with the shim at assembly)."]),
     "Diffuser": dict(no="09", title="Diffuser", mat="6061-T6", proc="CNC milling (prismatic vanes, 3-axis) + turning",
         datum="A: centre bore Ø27.4, B: rear face x 49",
-        crit=[("Centre bore Ø27.4 (tunnel pilot)", "H7 (+0.021/0)"), ("Arm ends R51.6 (Ø103.2)", "g6 (−0.012/−0.034), concentricity 0.01 (A)"),
+        crit=[("Centre bore Ø27.4 (tunnel pilot)", "H7 (+0.021/0)"), ("Arm ends R51.6 (Ø103.2)", "g6 (-0.012/-0.034), concentricity 0.01 (A)"),
               ("Vane tip plane x 35.10", "flatness 0.01, parallelism 0.01 (B)"), ("Vane height", "6.45 ±0.02"),
               ("Vane angles", "inlet 72.7°, exit 55° (from radial), 17 vanes, thickness 1.0")],
         notes=["Vane profiles per STEP (logarithmic-spiral camber).", "M3 tapped hole in each arm end (4, radial)."]),
     "Shaft_Tunnel": dict(no="10", title="Shaft tunnel", mat="AISI 321 (alternative 17-4PH H1150)", proc="CNC turning (both seats in one setup / line boring)",
         datum="A: front seat Ø22.1, B: rear seat Ø22.1",
-        crit=[("Bearing seats Ø22.1", "+0.013/0 (0.05 mm radial clearance to the bearing)"), ("Coaxiality of seats", "≤ 0.010 (A–B)"),
-              ("Front pilot Ø27.4", "g6, coaxiality 0.01 (A–B)"), ("Front flange face x 49", "perpendicularity 0.01 (A–B)"),
+        crit=[("Bearing seats Ø22.1", "+0.013/0 (0.05 mm radial clearance to the bearing)"), ("Coaxiality of seats", "≤ 0.010 (A-B)"),
+              ("Front pilot Ø27.4", "g6, coaxiality 0.01 (A-B)"), ("Front flange face x 49", "perpendicularity 0.01 (A-B)"),
               ("O-ring grooves Ø23.7 × 1.4", "Ø +0.05/0, width +0.1/0, Ra 0.8 (22×1 FKM)"),
               ("Circlip grooves Ø23.0 × 1.1", "DIN 472 (22)")],
         notes=["Oil holes Ø0.8 (x 54 and x 172.5, 210°), burr-free.", "Rear flange 4×M2.5 tapped (NGV screws from behind)."]),
     "Combustor": dict(no="11", title="Combustor liner", mat="Hastelloy X sheet 0.8 mm (alternative Inconel 600)",
         proc="Sheet rolling, spinning, TIG welding, laser drilling", datum="A: outer rear spigot Ø64.0, B: inner rear spigot Ø39.0",
-        crit=[("Outer rear spigot (NGV socket)", "Ø64.0 −0.05/−0.15 slip fit"), ("Inner rear spigot (NGV inner ring)", "Ø39.0 +0.15/+0.05 slip fit"),
+        crit=[("Outer rear spigot (NGV socket)", "Ø64.0 -0.05/-0.15 slip fit"), ("Inner rear spigot (NGV inner ring)", "Ø39.0 +0.15/+0.05 slip fit"),
               ("Main holes", "±0.1, combustor_holes.json"), ("Cooling holes", "outer 3×24×Ø1.9 (x 115/150/160), inner 2×22×Ø1.4 (x 115/150)"),
-              ("Vaporiser sticks", "6 × Ø4×0.5 tube, x 57–95, r 31; welded to the dome")],
+              ("Vaporiser sticks", "6 × Ø4×0.5 tube, x 57-95, r 31; welded to the dome")],
         notes=["Glow-plug hole Ø5.2 (x 86, top), 3 locating-pin holes Ø3.2 (x 80, 0/120/240°)."]),
     "NGV_Stator": dict(no="12", title="NGV (nozzle guide vanes)", mat="Inconel 718 rings + Inconel 625 sheet vanes (vacuum brazed) / 713C casting",
         proc="Turning + vane forming + vacuum brazing", datum="A: outer pilot Ø68.0, B: inner web rear face",
         crit=[("Turbine shroud ring bore", "Ø65.0 +0.03/0 (A); tip clearance 0.6 mm"), ("Outer pilots Ø68.0 / Ø70.0", "h7"),
               ("Vanes", "23, axial chord 8.0, thickness 0.8; metal exit angle hub/mid/tip 64/66/68° ±0.3° (twisted, Rev d)"),
               ("Throat area", "±2 % to STEP; flow exit angle 64.3° (verified by 2D RANS)"),
-              ("Front sockets (x 173–177)", "outer Ø64.0 H8, inner Ø39.0 h8 (combustor spigots)")],
+              ("Front sockets (x 173-177)", "outer Ø64.0 H8, inner Ø39.0 h8 (combustor spigots)")],
         notes=["Tunnel joint 4×M2.5 (Ø2.7 clearance, Ø30.8 pitch circle); outer casing 6×M2.5, nozzle 6×M2.5 blind tapped."]),
     "Outer_Casing": dict(no="13", title="Outer casing", mat="AISI 321 sheet 0.8 mm", proc="Rolling + longitudinal TIG seam, cone spinning, drilling",
         datum="A: front bore Ø109.2",
@@ -99,18 +99,18 @@ P = {
     "Nozzle": dict(no="14", title="Exhaust nozzle", mat="AISI 321 sheet 0.8 mm", proc="Spinning", datum="A: front bore Ø70.0",
         crit=[("Front bore (over shroud ring)", "Ø70.0 +0.05/0"), ("Exit bore x 235", "Ø49.0 ±0.1 (nozzle area 14.98 cm² with the tail cone)")],
         notes=["6×Ø2.7 screw holes (x 194), EGT thermocouple hole Ø1.6 (x 225, top). Tail-cone struts welded to the inner surface."]),
-    "Tail_Cone": dict(no="15", title="Tail cone", mat="AISI 321 sheet 0.8 mm + 1.5 mm struts", proc="Spinning + TIG welding", datum="—",
-        crit=[("Cone", "x 199.5–239.5, open front (clearance for the rear nut)"), ("3 struts", "welded to the nozzle, 120°")], notes=[]),
-    "Bearings": dict(no="16", title="Bearings", mat="PURCHASED: 2 × 608 hybrid ceramic angular contact, P4/ABEC-7, polyamide/PEEK cage", proc="—",
-        datum="—", crit=[("Arrangement", "back-to-back; rear outer ring preloaded 20 N by a wave spring"), ("Speed", "n·dm 1.55×10⁶ (high-speed class)")],
+    "Tail_Cone": dict(no="15", title="Tail cone", mat="AISI 321 sheet 0.8 mm + 1.5 mm struts", proc="Spinning + TIG welding", datum="-",
+        crit=[("Cone", "x 199.5-239.5, open front (clearance for the rear nut)"), ("3 struts", "welded to the nozzle, 120°")], notes=[]),
+    "Bearings": dict(no="16", title="Bearings", mat="PURCHASED: 2 × 608 hybrid ceramic angular contact, P4/ABEC-7, polyamide/PEEK cage", proc="-",
+        datum="-", crit=[("Arrangement", "back-to-back; rear outer ring preloaded 20 N by a wave spring"), ("Speed", "n·dm 1.55×10⁶ (high-speed class)")],
         notes=["Lubrication: fuel + 5 % turbine-oil mist, separate Ø1.2 lines to front and rear."]),
-    "Circlips_Spring": dict(no="17", title="Circlips and wave spring", mat="PURCHASED: 2 × DIN 472 – 22×1 internal circlip; 1 × wave spring Ø22/Ø17, 20 N @ 1.0 mm",
-        proc="—", datum="—", crit=[("Front circlip", "ahead of the front bearing, carries the axial thrust (~40–80 N)")], notes=[]),
-    "Fuel_Oil_Lines": dict(no="18", title="Fuel and oil lines", mat="AISI 304 capillary tube", proc="Bending + brazing", datum="—",
+    "Circlips_Spring": dict(no="17", title="Circlips and wave spring", mat="PURCHASED: 2 × DIN 472: 22×1 internal circlip; 1 × wave spring Ø22/Ø17, 20 N @ 1.0 mm",
+        proc="-", datum="-", crit=[("Front circlip", "ahead of the front bearing, carries the axial thrust (~40-80 N)")], notes=[]),
+    "Fuel_Oil_Lines": dict(no="18", title="Fuel and oil lines", mat="AISI 304 capillary tube", proc="Bending + brazing", datum="-",
         crit=[("Fuel manifold", "Ø3×0.5 tube, mean Ø62, x 51.8"), ("Needles", "6 × Ø1.2×0.3, enter the stick mouths by 1 mm"),
               ("Oil lines", "Ø1.2×0.3; front: radial at x 54, rear: radial at x 57.6 + axial at r 14.75, 210°")],
         notes=["External connections through the casing holes with O-ring fittings (after the casing is fitted)."]),
-    "Glow_Plug": dict(no="19", title="Glow plug", mat="PURCHASED: model-jet glow plug (Ø5 body, M6 boss)", proc="—", datum="—",
+    "Glow_Plug": dict(no="19", title="Glow plug", mat="PURCHASED: model-jet glow plug (Ø5 body, M6 boss)", proc="-", datum="-",
         crit=[("Tip position", "r 43.5 (2 mm inside the liner inner surface), x 86")], notes=["Start: propane + glow plug, then kerosene."]),
 }
 
@@ -241,7 +241,7 @@ def part_sheet(pdf, name, prof, holes, info, sheet, total):
         ax.set_ylabel("r (mm)", fontsize=8)
         ax.tick_params(labelsize=7)
         ax.grid(alpha=0.25, lw=0.4)
-        ax.set_title("Half section (hatched: machined part; open: sheet, mid-line dimensioned) — red: table points, blue ×: holes",
+        ax.set_title("Half section (hatched: machined part; open: sheet, mid-line dimensioned), red: table points, blue ×: holes",
                      fontsize=8)
         for i, (g, dx) in enumerate(zip(details, dax)):
             gx0, gx1 = min(g) - 2.5, max(g) + 2.5
@@ -263,13 +263,13 @@ def part_sheet(pdf, name, prof, holes, info, sheet, total):
             span = max(gx1 - gx0, gy1 - gy0)
             dx.set_xlim(gx0, gx0 + span); dx.set_ylim(gy0, gy0 + span)
             dx.set_aspect("equal"); dx.grid(alpha=0.25, lw=0.4); dx.tick_params(labelsize=6.5)
-            dx.set_title(f"Detail {chr(65 + i)}  (x {gx0:.0f}–{gx1:.0f})", fontsize=8)
+            dx.set_title(f"Detail {chr(65 + i)}  (x {gx0:.0f}-{gx1:.0f})", fontsize=8)
             ax.add_patch(Rectangle((gx0, gy0), gx1 - gx0, gy1 - gy0, fill=False, ec="tab:green", lw=0.8))
             ax.text(gx0, gy1 + 0.5, chr(65 + i), color="tab:green", fontsize=8)
     else:
         table = []
         ax.axis("off")
-        ax.text(0.5, 0.5, "Purchased / standard part — envelope geometry in STEP", ha="center", fontsize=11)
+        ax.text(0.5, 0.5, "Purchased / standard part: envelope geometry in STEP", ha="center", fontsize=11)
     # coordinate table
     tx = fig.add_axes([0.58, 0.33, 0.4, 0.6]); tx.axis("off")
     y = 0.98
@@ -305,7 +305,7 @@ def part_sheet(pdf, name, prof, holes, info, sheet, total):
 
 def parts_list_sheet(pdf, total, mass):
     fig = plt.figure(figsize=(16.54, 11.69))
-    title_block(fig, "PARTS LIST AND ASSEMBLY SEQUENCE", dict(mat="—", proc="—", no="00", title="PARTS LIST AND ASSEMBLY SEQUENCE"), 1, total)
+    title_block(fig, "PARTS LIST AND ASSEMBLY SEQUENCE", dict(mat="-", proc="-", no="00", title="PARTS LIST AND ASSEMBLY SEQUENCE"), 1, total)
     ax = fig.add_axes([0.04, 0.2, 0.92, 0.72]); ax.axis("off")
     ax.text(0, 1.0, "PARTS LIST (BOM)", fontsize=11, weight="bold", va="top")
     y = 0.95

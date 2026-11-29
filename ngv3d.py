@@ -1,4 +1,4 @@
-"""3D NGV (turbine stator) CFD — one vane passage of the final v5 NGV, SU2 Euler, rotational periodicity.
+"""3D NGV (turbine stator) CFD: one vane passage of the final v5 NGV, SU2 Euler, rotational periodicity.
 
 Purpose: the NGV was designed from three 2D RANS sections (cascade.py, hub/mid/tip). The 2D sections showed locally
 supersonic flow at the hub. This 3D run checks the spanwise exit-angle distribution, the flow capacity and the hub
@@ -8,7 +8,7 @@ Geometry (same as build_turbojet_v5.ps1 NGV_Stator / sw_lib.ps1 Loft-Blade): 23 
 max thickness 0.8 mm, inlet metal angle 0°, exit metal angle 70 / 71 / 73° at r 19.0 / 25.25 / 31.5 mm (quadratic in r).
 Boundary conditions: inlet total 1000 K / P03 (cycle, η_c 0.73), axial; outlet static pressure = mid-span value of the
 radial-equilibrium design (2 axial chords behind the trailing edge). Inviscid (Euler): no profile loss is computed;
-the 2D RANS losses (Y 0.05–0.08) remain the loss reference.
+the 2D RANS losses (Y 0.05-0.08) remain the loss reference.
 Steps:  py -X utf8 ngv3d.py mesh | run | post      -> cfd/ngv_3d/ (ngv3d_results.txt, ngv3d_spanwise.png)
 """
 import math
@@ -370,7 +370,7 @@ def post():
 
     def pr(s=""):
         print(s); out.append(s)
-    pr("3D NGV CFD — 23 vanes, SU2 Euler, one periodic passage; exit metal angles "
+    pr("3D NGV CFD: 23 vanes, SU2 Euler, one periodic passage; exit metal angles "
        + " / ".join(f"{a:g}°" for _, a in ANG) + " at r 19.0 / 25.25 / 31.5 mm")
     pr(f"  evaluation plane x = {X_EVAL:.1f} mm (0.5 chord behind the trailing edge), {nr}×{nt} points")
     pr(f"  mass flow (whole annulus): {m_total:.4f} kg/s, required {d['mg']:.4f} kg/s -> capacity {(m_total/d['mg']-1)*100:+.1f} %")
@@ -390,7 +390,7 @@ def post():
         pr(f"  {rows[k,0]:7.2f}{rows[k,1]:9.1f}{a2:13.1f}{rows[k,4]:7.2f}{rows[k,3]/1e5:8.3f}{d['p_exit'](rr*1e-3)/1e5:14.3f}"
            f"{rows[k,2]/d['P03']:9.3f}   ({name})")
     pr("")
-    pr("  Euler: no viscous deviation and no loss; the 2D RANS deviation was ~+0.5–1° relative to Euler-type turning,")
+    pr("  Euler: no viscous deviation and no loss; the 2D RANS deviation was ~+0.5-1° relative to Euler-type turning,")
     pr("  so the viscous exit angle is expected slightly lower than the 3D Euler value.")
     if NBANDS == 1:
         pr("  Outlet boundary: SU2 imposes a uniform static pressure (design mid-span value), while the swirling flow needs p")
@@ -414,7 +414,7 @@ def post():
     axs[2].set_xlabel("static pressure (bar)"); axs[2].legend(fontsize=8)
     for a_ in axs:
         a_.grid(alpha=0.3)
-    fig.suptitle(f"NGV v5 — 3D Euler, plane 0.5 chord behind TE — capacity {(m_total/d['mg']-1)*100:+.1f} %")
+    fig.suptitle(f"NGV v5: 3D Euler, plane 0.5 chord behind TE, capacity {(m_total/d['mg']-1)*100:+.1f} %")
     fig.tight_layout(); fig.savefig(os.path.join(CASE, "ngv3d_spanwise.png"), dpi=130)
 
 

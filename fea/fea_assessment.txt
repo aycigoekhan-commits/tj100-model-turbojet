@@ -1,4 +1,4 @@
-TURBINE STRENGTH ASSESSMENT — Inconel 713C, 103 470 rpm (fem_rotor.py turbine_in713c)
+TURBINE STRENGTH ASSESSMENT: Inconel 713C, 103 470 rpm (fem_rotor.py turbine_in713c)
 
 FEA (single sector, cyclic symmetry, 107 k P1 elements, sharp-cornered root):
   blade mid-span mean          140 MPa

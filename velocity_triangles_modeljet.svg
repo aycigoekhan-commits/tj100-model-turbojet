@@ -5,7 +5,7 @@
 <marker id="arrW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
 <marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
 </defs>
-<text x="12" y="20" font-size="15" font-weight="bold">MODEL JET — CAD v2 (12+12 splitter blades, b2 = 5.5 mm, 40 cambered turbine blades) — velocity triangles (m/s)</text>
+<text x="12" y="20" font-size="15" font-weight="bold">MODEL JET: CAD v2 (12+12 splitter blades, b2 = 5.5 mm, 40 cambered turbine blades), velocity triangles (m/s)</text>
 <text x="14" y="46" font-size="13" font-weight="bold">Inducer tip</text>
 <text x="14" y="63" fill="#666">Ø47 mm, β1=59°</text>
 <line x1="315.0" y1="239.1" x2="315.0" y2="80.0" stroke="#1f6fd1" stroke-width="2.2" marker-end="url(#arrC)"/>

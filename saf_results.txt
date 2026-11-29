@@ -1,4 +1,4 @@
-SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
+SAF ASSESSMENT: TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
 ============================================================================================================
 1. Fuel properties (typical values; use the batch certificate for a real test)
                                                Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
@@ -21,7 +21,7 @@ SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
   TSFC (g/(N·h))                                 165.4             163.7             162.0             162.8
   TSFC change                                   +0.0 %            -1.0 %            -2.0 %            -1.6 %
 
-  b) operating line, same geometry, η_c peak 0.73 (offdesign.py) — ECU holds the speed
+  b) operating line, same geometry, η_c peak 0.73 (offdesign.py), ECU holds the speed
   100 % (103470 rpm)                           Jet A-1  50/50 HEFA blend    HEFA-SPK 100 %     ATJ-SPK 100 %
   thrust (N)                                      99.8              99.8              99.8              99.8
   TIT (K)                                         1000              1000              1000              1000
@@ -64,11 +64,11 @@ SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
 
   - Equivalence ratios are practically unchanged (+0.2 % at idle): SAF needs ~2 % less fuel mass, but its
     higher hydrogen content also needs ~2 % more air per kg fuel (heat released per kg of air is nearly the same).
-    Primary zone stays near stoichiometric (φ ≈ 1.0–1.07); lean blow-out margin is unchanged in this model.
+    Primary zone stays near stoichiometric (φ ≈ 1.0-1.07); lean blow-out margin is unchanged in this model.
     Check on the test stand: lowest stable speed with each fuel.
   - Paraffinic SAF burns with far fewer soot particles (no aromatics): less carbon on the liner, the vaporiser
     sticks and the turbine; flame radiation to the liner walls is lower, so liner temperatures fall slightly.
-  - Boiling range is similar (T10 165–178 °C vs 170 °C), so vaporisation in the sticks is unchanged. HEFA ends
+  - Boiling range is similar (T10 165-178 °C vs 170 °C), so vaporisation in the sticks is unchanged. HEFA ends
     a little higher (FBP ~270 °C): watch for carbon deposits at the stick exits after the first runs.
   - The hole sizes of combustor.py do not need to change; air split and geometry are fuel-independent.
 
@@ -77,7 +77,7 @@ SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
   50/50 HEFA blend   pump volume flow at 100 %:  349.3 mL/min (+1.7 %), oil delivered with 5 % premix: 17.46 mL/min
   HEFA-SPK 100 %     pump volume flow at 100 %:  355.4 mL/min (+3.5 %), oil delivered with 5 % premix: 17.77 mL/min
   ATJ-SPK 100 %      pump volume flow at 100 %:  356.6 mL/min (+3.9 %), oil delivered with 5 % premix: 17.83 mL/min
-  - Volume flow rises only ~3–4 % with neat SAF: the gear pump and the ECU pump-voltage range are sufficient.
+  - Volume flow rises only ~3-4 % with neat SAF: the gear pump and the ECU pump-voltage range are sufficient.
     The ECU holds the speed in closed loop; only the open-loop start ramp and the acceleration limit (pump
     voltage vs. speed) need a new calibration run, otherwise starts and accelerations are ~3 % leaner.
   - Seals: low-aromatic fuel makes nitrile (NBR) seals shrink and leak, especially after they had swollen in
@@ -86,7 +86,7 @@ SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry
   - Lubricity: neat paraffinic SAF has noticeably poorer lubricity than Jet A-1 (no sulphur/polar compounds).
     The 5 % turbine-oil premix (synthetic ester, MIL-PRF-23699 type) restores it for the pump gears and the
     bearings. Keep 5 %; do not reduce the oil share with SAF.
-  - Miscibility check before the first run: mix the oil and the SAF in a glass jar, keep it 24 h at 0–5 °C and
+  - Miscibility check before the first run: mix the oil and the SAF in a glass jar, keep it 24 h at 0-5 °C and
     look for haze or separation.
   - Electrical conductivity of neat SAF is very low: ground the tank and the refuelling can when transferring fuel.
   - Approval context: ASTM D7566 currently allows up to 50 % SAF in aviation turbine fuel; 100 % SAF is in

@@ -24,5 +24,5 @@ NGV v5d (final, metal exit angle 64 / 66 / 68°: hub opened 2°, mid/tip 1°)
 Rotor (40 blades)
   throat o: hub 1.914, mid 2.346, tip 2.540 mm
   geometric throat area 11.002 cm²; relative total P 1.752 bar, T 931 K, exit p3 1.258 bar
-  capacity 0.2249 kg/s; required 0.2571 -> ratio 0.875 (excl. tip leakage, ~2–3 % more)
-  (this throat estimate is crude; the rotor section CFDs integrated over the span give ≈ −2 %)
+  capacity 0.2249 kg/s; required 0.2571 -> ratio 0.875 (excl. tip leakage, ~2-3 % more)
+  (this throat estimate is crude; the rotor section CFDs integrated over the span give ≈ -2 %)

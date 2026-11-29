@@ -24,7 +24,7 @@ def crop(img, thr=0.035):
     return img[max(ys.min() - p, 0):ys.max() + p, max(xs.min() - p, 0):xs.max() + p]
 
 
-SUMMARY = """TJ-100 MODEL TURBOJET — CAD v5 (manufacturing model)
+SUMMARY = """TJ-100 MODEL TURBOJET: CAD v5 (manufacturing model)
 
 Performance (design point, sea-level static)
   Thrust ≈ 100 N · air 0.2525 kg/s · fuel 4.6 g/s
@@ -36,7 +36,7 @@ Compressor: radial impeller Ø66 mm, 12 main + 12 splitter
   η_c ≈ 0.73 (hex RANS) · 17-vane diffuser 72.7°→55°
   surge margin ≈ 26 % (design), ≈ 18 % (idle)
 
-Combustor: annular, r 18–46 mm, Hastelloy X
+Combustor: annular, r 18-46 mm, Hastelloy X
   6 vaporisers · 6+6 holes × 3 rows · 116 cooling holes
 
 Turbine: single-stage axial, constant nozzle angle
@@ -61,7 +61,7 @@ def main():
         ax.axis("off")
     ax = fig.add_subplot(gs[0, 3]); ax.axis("off")
     ax.text(0.0, 0.99, SUMMARY, va="top", ha="left", fontsize=10.2, family="monospace", linespacing=1.4)
-    fig.suptitle("TJ-100 model turbojet — design dashboard (SolidWorks)", fontsize=17, fontweight="bold", y=1.0)
+    fig.suptitle("TJ-100 model turbojet: design dashboard (SolidWorks)", fontsize=17, fontweight="bold", y=1.0)
     fig.savefig(os.path.join(HERE, "design_dashboard.png"), dpi=110, bbox_inches="tight")
 
 

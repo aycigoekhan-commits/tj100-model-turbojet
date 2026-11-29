@@ -1,4 +1,4 @@
-"""Model jet vaned diffuser — 2D RANS (SU2, k-ω SST), single vane passage (360/17°), rotationally periodic.
+"""Model jet vaned diffuser: 2D RANS (SU2, k-ω SST), single vane passage (360/17°), rotationally periodic.
 
 The diffuser is a constant-width (6.7 mm) radial channel, so a planar 2D model (r-θ plane) is used;
 there are no endwall boundary layers. Inlet: r = 34 mm (vaneless gap), total conditions and a point-wise flow
@@ -319,7 +319,7 @@ def post():
         ax.fill([q[0] * 1e3 for q in pr], [q[1] * 1e3 for q in pr], color="0.3", zorder=3)
     ax.add_patch(plt.Circle((0, 0), 33, color="0.85", zorder=2))
     ax.set_aspect("equal"); ax.set_xlabel("y (mm)"); ax.set_ylabel("z (mm)")
-    ax.set_title(f"Vaned diffuser (2D RANS) — Mach; Cp = {Cp:.2f}, ζ = {zeta:.3f}")
+    ax.set_title(f"Vaned diffuser (2D RANS): Mach; Cp = {Cp:.2f}, ζ = {zeta:.3f}")
     fig.colorbar(cs, ax=ax, shrink=0.75, label="Mach")
     fig.tight_layout(); fig.savefig(os.path.join(CASE, "diffuser_mach.png"), dpi=130)
     print("image:", os.path.relpath(os.path.join(CASE, "diffuser_mach.png"), HERE))

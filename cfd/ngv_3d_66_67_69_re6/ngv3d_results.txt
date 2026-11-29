@@ -1,4 +1,4 @@
-3D NGV CFD — 23 vanes, SU2 Euler, one periodic passage; exit metal angles 66° / 67° / 69° at r 19.0 / 25.25 / 31.5 mm
+3D NGV CFD: 23 vanes, SU2 Euler, one periodic passage; exit metal angles 66° / 67° / 69° at r 19.0 / 25.25 / 31.5 mm
   evaluation plane x = 12.0 mm (0.5 chord behind the trailing edge), 40×80 points
   mass flow (whole annulus): 0.2464 kg/s, required 0.2571 kg/s -> capacity -4.2 %
   max. Mach in the hub region (r < 20.5 mm): 1.58; overall max. Mach 1.58
@@ -10,7 +10,7 @@
     25.11     61.1         64.6   0.84   1.519         1.523    0.991   (mid)
     30.86     60.0         64.4   0.72   1.725         1.717    1.000   (tip)
 
-  Euler: no viscous deviation and no loss; the 2D RANS deviation was ~+0.5–1° relative to Euler-type turning,
+  Euler: no viscous deviation and no loss; the 2D RANS deviation was ~+0.5-1° relative to Euler-type turning,
   so the viscous exit angle is expected slightly lower than the 3D Euler value.
   Outlet boundary: radial-equilibrium design pressure profile (constant nozzle angle, stepwise in bands), so the
   capacity is evaluated against the pressure field the turbine rotor actually imposes at the design point.

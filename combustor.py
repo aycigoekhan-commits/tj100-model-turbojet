@@ -1,6 +1,6 @@
-"""Combustor preliminary design (model jet v3) — air split and liner hole sizes.
+"""Combustor preliminary design (model jet v3): air split and liner hole sizes.
 
-Annular combustor, CAD: liner r 18–46 mm, x 60–163 mm (build_turbojet_v5.ps1, Combustor).
+Annular combustor, CAD: liner r 18-46 mm, x 60-163 mm (build_turbojet_v5.ps1, Combustor).
 Method (Lefebvre-type preliminary sizing): hole jet velocity from the liner pressure drop, Cd = 0.6.
 Usage: py -X utf8 combustor.py   -> combustor_design.txt, combustor_holes.json (read by the CAD script)
 """
@@ -42,7 +42,7 @@ def main():
 
     def p(s=""):
         print(s); out.append(s)
-    p("COMBUSTOR PRELIMINARY DESIGN — model jet v3")
+    p("COMBUSTOR PRELIMINARY DESIGN: model jet v3")
     p(f"  Air flow {m:.4f} kg/s, fuel {f*m*1e3:.2f} g/s (f = {f:.4f}, overall φ = {phi:.3f})")
     p(f"  Inlet T3 = {T3:.1f} K, P3 = {P3/1e5:.3f} bar, ρ3 = {rho3:.3f} kg/m³")
     p(f"  Liner pressure drop {DP_LINER*100:.0f} % → hole jet velocity {Vj:.1f} m/s (Cd = {CD})")

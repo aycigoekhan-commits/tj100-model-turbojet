@@ -1,4 +1,4 @@
-"""Off-design operation — model jet engine matching (operating line, idle, self-sustaining speed).
+"""Off-design operation: model jet engine matching (operating line, idle, self-sustaining speed).
 
 Component models:
   Compressor (semi-empirical map, calibrated with CFD):
@@ -152,7 +152,7 @@ def main():
 
     def p(s=""):
         print(s); out.append(s)
-    p("OFF-DESIGN OPERATION — model jet (semi-empirical compressor map, CFD calibrated)")
+    p("OFF-DESIGN OPERATION: model jet (semi-empirical compressor map, CFD calibrated)")
     p(f"  Capacity areas (from design): turbine A_t = {AT*1e4:.2f} cm², nozzle A5 = {A5*1e4:.2f} cm² "
       f"(cycle A5 {CYC0['A5']*1e4:.2f}), peak η_c = {ETA_PK}")
     p("")
@@ -173,7 +173,7 @@ def main():
             p(f"  {pct:5.0f}  no solution (the engine does not reach equilibrium at this speed)")
             break
         if r["TIT"] > 1700:
-            p(f"  {pct:5.0f}  TIT > 1700 K — the engine cannot sustain itself at this speed, scan stopped")
+            p(f"  {pct:5.0f}  TIT > 1700 K, the engine cannot sustain itself at this speed, scan stopped")
             break
         x = [r["m"], r["TIT"], r["PRt"]]
         prev = (x, prev[0] if prev else None)
@@ -236,7 +236,7 @@ def main():
         a.axvline(IDLE_PCT, color="g", ls=":", lw=1)
         a.set_xlabel("speed (% design)"); a.set_ylabel(lab); a.grid(alpha=0.3)
     axs[1, 1].axhline(0.15, color="r", ls="--", lw=1)
-    fig.suptitle("Model jet — off-design performance (green: idle)")
+    fig.suptitle("Model jet: off-design performance (green: idle)")
     fig.tight_layout(); fig.savefig(os.path.join(HERE, "offdesign_performance.png"), dpi=130)
 
 

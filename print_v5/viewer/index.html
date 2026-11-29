@@ -34,10 +34,10 @@
   <h1>TJ-100 · 3D print simulation</h1>
   <div class="sub">PETG · 0.4 mm nozzle · 0.2 mm layers · 3 walls · 20 % gyroid · 250×210 mm bed</div>
   <div class="row"><span>Stage</span><span id="stage">loading</span></div>
-  <div class="row"><span>Plate</span><span id="plate">–</span></div>
-  <div class="row"><span>Layer</span><span id="layer">–</span></div>
-  <div class="row"><span>Print time</span><span id="time">–</span></div>
-  <div class="row"><span>Filament</span><span id="fil">–</span></div>
+  <div class="row"><span>Plate</span><span id="plate">-</span></div>
+  <div class="row"><span>Layer</span><span id="layer">-</span></div>
+  <div class="row"><span>Print time</span><span id="time">-</span></div>
+  <div class="row"><span>Filament</span><span id="fil">-</span></div>
   <div class="bar"><i id="prog"></i></div>
   <div class="btns">
     <button id="play" class="on">Pause</button>
@@ -201,7 +201,7 @@ function startAssembly() {
     p.row.className = 'p' + (SKIP.has(p.name) ? ' skip' : ' done');
   }
   controls.target.set(0, 0, 150); camera.position.set(240, -470, 330);
-  $('plate').textContent = 'All printed'; $('layer').textContent = '–'; $('fil').textContent = `${totalG.toFixed(0)} g PETG`;
+  $('plate').textContent = 'All printed'; $('layer').textContent = '-'; $('fil').textContent = `${totalG.toFixed(0)} g PETG`;
 }
 function restart() {
   mode = 'print'; simMin = 0; shownPlate = -1; head.visible = gantry.visible = true;

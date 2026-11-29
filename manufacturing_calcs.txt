@@ -9,32 +9,32 @@
 2) PRELOAD CHANGE WITH THERMAL EXPANSION (rear stack: shoulder x176 -> nut x197.5)
    bearing inner ring + spacer    shaft +13.2 µm, part +12.2 µm
    turbine hub (713C)             shaft +71.8 µm, part +74.6 µm
-   Net stack growth − shaft growth = +1.9 µm -> preload change +552 N (k_eff 298 N/µm)
-   With the hot modulus (−15 %) the preload is ~3,400 N + 552 N = 3,952 N (required 3,501 N) -> SUFFICIENT
+   Net stack growth - shaft growth = +1.9 µm -> preload change +552 N (k_eff 298 N/µm)
+   With the hot modulus (-15 %) the preload is ~3,400 N + 552 N = 3,952 N (required 3,501 N) -> SUFFICIENT
 
 3) O-RING BEARING MOUNTS
    Seat Ø22.1 (50 µm radial clearance to the Ø22.0 bearing), groove bottom Ø23.7, width 1.4 mm
-   O-ring 22 × 1 FKM (Viton) 75 ShA: gland depth 0.85 mm -> squeeze 15 % (target 10–20 %)
+   O-ring 22 × 1 FKM (Viton) 75 ShA: gland depth 0.85 mm -> squeeze 15 % (target 10-20 %)
    k = 5e+05 N/m: critical speeds 14 %, 14 %, 126 %
    k = 1e+06 N/m: critical speeds 20 %, 20 %, 126 %
    k = 2e+06 N/m: critical speeds 27 %, 29 %, 127 %
    k = 3e+06 N/m: critical speeds 32 %, 35 %, 128 %
    k = 6e+06 N/m: critical speeds 43 %, 48 %, 131 %
-   Estimated stiffness (2 O-rings): 0.5–2×10⁶ N/m. Rigid-body criticals ≤ 35 % (passed during start), bending ≥ 125 %.
+   Estimated stiffness (2 O-rings): 0.5-2×10⁶ N/m. Rigid-body criticals ≤ 35 % (passed during start), bending ≥ 125 %.
    Limit: k ≤ 3×10⁶ N/m (above it the rigid-body modes approach the idle region). Static check at first assembly:
-   20 N radial load on the bearing, deflection by dial gauge; k = 20 N / deflection (expected 10–40 µm).
+   20 N radial load on the bearing, deflection by dial gauge; k = 20 N / deflection (expected 10-40 µm).
 
-4) IMPELLER TIP CLEARANCE (exit, axial) TOLERANCE CHAIN — nominal 0.40 mm
+4) IMPELLER TIP CLEARANCE (exit, axial) TOLERANCE CHAIN, nominal 0.40 mm
    ±0.02  Diffuser plate rear face -> vane tip (41.5 + 6.45 + 1.0 thickness)
    ±0.02  Tunnel flange face -> circlip groove front face
    ±0.03  Circlip thickness (DIN 472, 1.0 mm)
-   ±0.06  608 bearing width (0/−0.12 -> ±0.06)
+   ±0.06  608 bearing width (0/-0.12 -> ±0.06)
    ±0.01  Bearing axial play (under preload)
    ±0.02  Impeller hub face -> blade exit edge (14.5 mm)
    ±0.02  Flatness of the cover front-wall inner face
-   Worst case ±0.18 mm, statistical (RSS) ±0.08 mm -> without a shim the clearance is 0.22–0.58 mm (not acceptable)
-   Shim (front, nominal 0.50 mm, set 0.30–0.70 mm in 0.02 mm steps): fit the impeller without torquing the nut,
-   measure the clearance at the impeller exit at 4 points with feeler / depth micrometer, shim = 0.50 + (measured − 0.40).
+   Worst case ±0.18 mm, statistical (RSS) ±0.08 mm -> without a shim the clearance is 0.22-0.58 mm (not acceptable)
+   Shim (front, nominal 0.50 mm, set 0.30-0.70 mm in 0.02 mm steps): fit the impeller without torquing the nut,
+   measure the clearance at the impeller exit at 4 points with feeler / depth micrometer, shim = 0.50 + (measured - 0.40).
    Remaining uncertainty ±0.03 mm (measurement + shim step).
    Radial centring chain: bearing seats ↔ tunnel front pilot (one setup, ≤ 0.01) ↔ diffuser bore (H7/g6)
    ↔ diffuser arm ends R51.6 ↔ cover sleeve (H7/g6) ↔ shroud contour (one setup, ≤ 0.01) -> total ≤ 0.05 mm.

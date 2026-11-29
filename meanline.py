@@ -1,4 +1,4 @@
-﻿"""1D meanline preliminary design — the stage before CFD.
+﻿"""1D meanline preliminary design: the stage before CFD.
 
 Links the thermodynamic states of the 0D cycle (cycle.py) to real geometry:
   * Radial compressor: inducer velocity triangles, slip (Stanitz), impeller exit,
@@ -154,20 +154,20 @@ def compressor(m, N, D2, D1t, D1h, Z, b2, eta_c, mu=1.04, sides=1, eta_imp=None,
 
 
 def print_compressor(c):
-    p(" Compressor — inducer (inlet)")
+    p(" Compressor: inducer (inlet)")
     row("Axial velocity C1 / Mach", f"{c['C1']:.1f} / {c['M1']:.3f}", "m/s / -")
     for name, d in c["inducer"].items():
         row(f"  {name:6s} Ø{d['D']*1e3:.1f}: U / W / β (from axis)",
             f"{d['U']:.0f} / {d['W']:.0f} / {d['beta']:.1f}°", "")
     row("Tip relative Mach M_rel1t", f"{c['inducer']['tip']['M_rel']:.3f}", "(< 0.9 good)")
-    p(" Compressor — impeller")
+    p(" Compressor: impeller")
     row(f"Blade count / slip factor σ ({c['sigma_source']})", f"{c['Z']} / {c['sigma']:.3f}", "")
     row("Tip speed U2", f"{c['U2']:.1f}", "m/s")
     row("Specific work (σ·μ·U2²)", f"{c['w']/1e3:.1f}", "kJ/kg")
     row("Pressure ratio (with η_c)", f"{c['PR']:.3f}", "")
     row("Exit width b2 (CAD) / suggested", f"{c['b2']*1e3:.1f} / {c['b2_suggested']*1e3:.1f}", "mm")
     if c["choked"]:
-        p("  !! The impeller exit CHOKES with this b2 — the flow cannot pass, b2 must be increased.")
+        p("  !! The impeller exit CHOKES with this b2, the flow cannot pass, b2 must be increased.")
         return
     row("Radial velocity Cr2 / tangential Cθ2", f"{c['Cr2']:.1f} / {c['Ct2']:.1f}", "m/s")
     row("Absolute velocity C2 / Mach M2", f"{c['C2']:.1f} / {c['M2']:.3f}", "")
@@ -193,7 +193,7 @@ def print_compressor(c):
 # ---------------------------------------------------------------- vaned diffuser
 def vaned_diffuser(c, r3, r4, b, Zv, a4, zeta=0.12):
     """Vaneless gap (r2->r3, rCθ constant) + vaned diffuser (r3->r4, exit flow angle a4 from radial).
-    zeta: total-pressure loss of the vaned part in inlet dynamic heads (typically 0.08–0.15)."""
+    zeta: total-pressure loss of the vaned part in inlet dynamic heads (typically 0.08-0.15)."""
     m, r2 = c["m"], c["D2"] / 2
     T0_, P0_ = c["T02"], c["P02i"]
 
@@ -230,7 +230,7 @@ def print_diffuser(d):
     row("Inlet throat (approx., excl. thickness)", f"{d['throat']*1e3:.2f}", "mm")
     row(f"Exit r={g4['r']*1e3:.1f} mm: Mach / α", f"{g4['M']:.3f} / {g4['alpha']:.1f}°", "")
     row("Static pressure: vaned / vaneless (same r)", f"{g4['p']/1e5:.3f} / {gv['p']/1e5:.3f}", "bar")
-    row("Pressure recovery coefficient Cp (r3→r4)", f"{d['Cp']:.2f}", "(0.5–0.7 typical)")
+    row("Pressure recovery coefficient Cp (r3→r4)", f"{d['Cp']:.2f}", "(0.5-0.7 typical)")
 
 
 # ---------------------------------------------------------------- turbine
@@ -291,20 +291,20 @@ def turbine(m_g, N, r_h, r_t, w_t, T03, P03, Z, cx, alpha3=0.0, eta_N=0.95, ro=7
 
 
 def print_turbine(t):
-    p(" Turbine — mean radius")
+    p(" Turbine: mean radius")
     if t["choked"]:
-        p("  !! The flow does not pass the turbine annulus (choked) — the annulus area must be increased.")
+        p("  !! The flow does not pass the turbine annulus (choked), the annulus area must be increased.")
         return
     row("Hub / mid / tip radius", f"{t['r_h']*1e3:.1f} / {t['r_m']*1e3:.1f} / {t['r_t']*1e3:.1f}", "mm")
     row("Mean blade speed U", f"{t['U']:.1f}", "m/s")
     row("Loading coefficient ψ = Δh/U²", f"{t['psi']:.2f}", "(single stage ≤ ~2)")
-    row("Flow coefficient φ = Ca/U", f"{t['phi']:.2f}", "(0.4–1.0)")
+    row("Flow coefficient φ = Ca/U", f"{t['phi']:.2f}", "(0.4-1.0)")
     row("Axial velocity Ca", f"{t['Ca']:.1f}", "m/s")
     row("Rotor inlet Cθ2 / α2 (from axis)", f"{t['v2']:.1f} / {t['alpha2']:.1f}°", "")
     row("Rotor inlet M2 / M_rel2", f"{t['M2']:.3f} / {t['M_rel2']:.3f}", "")
     row("Rotor exit α3 / M_rel3", f"{t['alpha3']:.1f}° / {t['M_rel3']:.3f}", "")
     row("Rotor inlet static P / T", f"{t['P2']/1e5:.3f} / {t['T2']:.1f}", "bar / K")
-    p(" Turbine — free-vortex sections (angles from axis)")
+    p(" Turbine: free-vortex sections (angles from axis)")
     p(f"  {'section':<8}{'r mm':>8}{'α2':>9}{'β2 (in)':>12}{'β3 (out)':>12}{'turning':>9}{'reaction':>11}")
     for name, k in t["sections"].items():
         p(f"  {name:<8}{k['r']*1e3:>8.1f}{k['alpha2']:>8.1f}°{k['beta2']:>11.1f}°{k['beta3']:>11.1f}°"
@@ -332,9 +332,9 @@ def combustor_loading(m, f, T_in, P_in, T_out, A_ref, L, dp):
 def print_combustor(y):
     p(" Combustor")
     row("Reference area / length", f"{y['A']*1e4:.1f} / {y['L']*1e3:.0f}", "cm² / mm")
-    row("Reference velocity (inlet density)", f"{y['V']:.1f}", "m/s (10–25 typical)")
-    row("Mean residence time", f"{y['tau']*1e3:.1f}", "ms (>3–5 ms good)")
-    row("Pressure-loss factor ΔP/q_ref", f"{y['PLF']:.1f}", "(20–40 typical)")
+    row("Reference velocity (inlet density)", f"{y['V']:.1f}", "m/s (10-25 typical)")
+    row("Mean residence time", f"{y['tau']*1e3:.1f}", "ms (>3-5 ms good)")
+    row("Pressure-loss factor ΔP/q_ref", f"{y['PLF']:.1f}", "(20-40 typical)")
 
 
 # ---------------------------------------------------------------- SVG velocity triangles
@@ -424,7 +424,7 @@ def engine(name, short, comp_kw, TIT, eta_t, dp_b, turb_kw, comb_kw, eta_m=0.98)
     row("Pressure ratio / choked / exit area",
         f"{cyc['NPR']:.2f} / {'yes' if cyc['choked'] else 'no'} / {cyc['A5']*1e4:.1f}", "- / - / cm²")
     svg_triangles(triangle_panels(c, t), os.path.join(HERE, f"velocity_triangles_{short}.svg"),
-                  f"{name} — velocity triangles (m/s)")
+                  f"{name}: velocity triangles (m/s)")
     return c, cyc, t, yk
 
 
@@ -457,7 +457,7 @@ if __name__ == "__main__":
     result = {}
     # ---------------- Whittle WU (1937): dimensions as in CAD (build_wu.ps1)
     c, cyc, t, y = engine(
-        "WHITTLE WU (1937) — representative model", "wu",
+        "WHITTLE WU (1937): representative model", "wu",
         dict(m=11.7, N=17750, D2=0.4826, D1t=0.260, D1h=0.152, Z=30, b2=0.014, eta_c=0.80,
              sides=2, b_dif=0.050, r_dif=0.3915, rho_wheel=2810.0, L_mer=0.18),
         TIT=1052.0, eta_t=0.80, dp_b=0.05,
@@ -470,13 +470,13 @@ if __name__ == "__main__":
               b_dif=0.005, r_dif=0.046, L_mer=0.030)
     mj_t = dict(turb_kw=dict(r_h=0.0193, r_t=0.0319, Z=27, cx=0.005),
                 comb_kw=dict(A_ref=math.pi * (0.046 ** 2 - 0.016 ** 2), L=0.106))
-    engine("MODEL JET — CAD v1 (12 blades, b2 = 2 mm, 27 turbine blades)", "modeljet_v1", mj,
+    engine("MODEL JET: CAD v1 (12 blades, b2 = 2 mm, 27 turbine blades)", "modeljet_v1", mj,
            TIT=1000.0, eta_t=0.80, dp_b=0.05, **mj_t)
 
     # ---------------- Model jet: CAD v2 (build_turbojet.ps1 -> cad_v2)
     mj2 = dict(mj, Z=24, b2=0.0055, b_dif=0.0067)
     mj2_t = dict(turb_kw=dict(r_h=0.0193, r_t=0.0319, Z=40, cx=0.0076), comb_kw=mj_t["comb_kw"])
-    c, cyc, t, y = engine("MODEL JET — CAD v2 (12+12 splitter blades, b2 = 5.5 mm, 40 cambered turbine blades)",
+    c, cyc, t, y = engine("MODEL JET: CAD v2 (12+12 splitter blades, b2 = 5.5 mm, 40 cambered turbine blades)",
                           "modeljet", mj2, TIT=1000.0, eta_t=0.80, dp_b=0.05, **mj2_t)
     result["model_jet"] = cfd_bc(c, cyc, t, "Model jet (corrected)")
 
@@ -484,7 +484,7 @@ if __name__ == "__main__":
     # speed that delivers the required specific work (v2 design: σ_Stanitz·μ·U2²) with σ_CFD:
     N3 = round(mj2["N"] * math.sqrt(c["sigma"] / 0.886), -1)
     mj3 = dict(mj2, N=N3, sigma=0.886)
-    c3, cyc3, t3, y3 = engine(f"MODEL JET — v3 (σ = 0.886 CFD, {N3:,.0f} rpm, vaned diffuser)", "modeljet_v3",
+    c3, cyc3, t3, y3 = engine(f"MODEL JET: v3 (σ = 0.886 CFD, {N3:,.0f} rpm, vaned diffuser)", "modeljet_v3",
                               mj3, TIT=1000.0, eta_t=0.80, dp_b=0.05, **mj2_t)
     dif = vaned_diffuser(c3, r3=0.0355, r4=0.0450, b=0.0067, Zv=17, a4=55.0)
     print_diffuser(dif)

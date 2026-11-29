@@ -1,11 +1,11 @@
-"""Model jet compressor impeller — 3D single-sector CFD (SU2, rotating frame, Euler).
+"""Model jet compressor impeller: 3D single-sector CFD (SU2, rotating frame, Euler).
 
 30° periodic sector = 1 main blade + 1 splitter blade. Flow volume: casing inner surface (wall mid-line offset
 1 mm inwards), impeller hub, vaneless diffuser up to r = 40 mm. Tip clearance included.
 Euler (inviscid): to check slip factor, pressure ratio and mass flow against the meanline.
 Steps:  py -X utf8 compressor_cfd.py mesh | run | post
 Environment: COMP_N = speed (v3: 103470; default v2 speed -> cfd/compressor_euler), COMP_PS8 = s8 back pressure (Pa),
-             CASING_VERSION = v4 for the original shroud (tip gap 0.5–1.1 mm), otherwise v5 (0.4 mm)
+             CASING_VERSION = v4 for the original shroud (tip gap 0.5-1.1 mm), otherwise v5 (0.4 mm)
 """
 import math
 import os
@@ -28,7 +28,7 @@ OMEGA = 2 * math.pi * MJ2["N"] / 60
 SECTOR, A0 = 30.0, -7.5           # deg; sector -7.5° .. +22.5° (main blade 0°, splitter 15°)
 R_OUT = 40.0                      # mm, outlet (inside the diffuser)
 
-# casing wall mid-line (CAD) — inner surface = 1 mm towards the flow
+# casing wall mid-line (CAD): inner surface = 1 mm towards the flow
 CASING_V4 = [(8, 26.5), (18, 24.9), (24, 25.1), (28, 26.0), (30.4, 27.8), (32.0, 30.0), (33.2, 32.4), (33.8, 35), (33.8, 48)]
 # v5: 0.4 mm clearance to the blade tip everywhere (after the hex RANS study)
 CASING = [(8, 26.5), (17.95, 24.8), (23.82, 24.99), (27.49, 25.82), (30.11, 27.3), (32.15, 29.61), (33.55, 32.14),

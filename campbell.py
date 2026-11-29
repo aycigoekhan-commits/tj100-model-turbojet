@@ -1,10 +1,10 @@
-"""Campbell diagrams — impeller and turbine (fem_rotor.py modal_analysis, cyclic symmetry ND0).
+"""Campbell diagrams: impeller and turbine (fem_rotor.py modal_analysis, cyclic symmetry ND0).
 
-Excitation sources (engine orders, EO) — stationary sources only (a rotor does not excite itself with its own
+Excitation sources (engine orders, EO), stationary sources only (a rotor does not excite itself with its own
 blade count):
-  impeller: EO1–4 (unbalance, casing), EO17 (vaned diffuser), EO4 (4 diffuser arms, v5)
-  turbine:  EO1–4, EO6 (6 vaporisers + 6/6 holes), EO22 / EO24 (liner cooling holes, v5), EO23 (NGV), EO3 (struts, pins)
-Operating range: 40–105 % speed. Resonance: a frequency line crossing an EO line inside this range (±5 % margin).
+  impeller: EO1-4 (unbalance, casing), EO17 (vaned diffuser), EO4 (4 diffuser arms, v5)
+  turbine:  EO1-4, EO6 (6 vaporisers + 6/6 holes), EO22 / EO24 (liner cooling holes, v5), EO23 (NGV), EO3 (struts, pins)
+Operating range: 40-105 % speed. Resonance: a frequency line crossing an EO line inside this range (±5 % margin).
 Usage: py -X utf8 campbell.py [impeller_v5 turbine_v5 ...] -> fea/campbell_<name>.txt, fea/campbell_<name>.png
 """
 import os
@@ -57,9 +57,9 @@ def main():
         if cross:
             for eo, j, rr in cross:
                 state = "IN OPERATING RANGE" if 0.40 * N0 <= rr <= 1.05 * N0 else "edge of range"
-                lines.append(f"  ! EO{eo} × mode {j}: {rr:,.0f} rpm ({rr/N0*100:.0f} %) — {state}")
+                lines.append(f"  ! EO{eo} × mode {j}: {rr:,.0f} rpm ({rr/N0*100:.0f} %), {state}")
         else:
-            lines.append("  No excitation line crosses a natural frequency in the operating range (40–105 %).")
+            lines.append("  No excitation line crosses a natural frequency in the operating range (40-105 %).")
         # margin: nearest EO line at design speed
         i0 = list(rp).index(1.0 * N0)
         for eo in EXCITATION[name]:
@@ -84,7 +84,7 @@ def main():
         ax.set_ylim(0, F.max() / 1e3 * 1.15)
         ax.set_xlim(0, 118)
         ax.set_xlabel("speed (% design, 100 % = 103 470 rpm)"); ax.set_ylabel("frequency (kHz)")
-        ax.set_title(f"Campbell — {TITLE[name]}\n(blue: blade mode, green: disc mode; grey: operating range)", fontsize=10)
+        ax.set_title(f"Campbell: {TITLE[name]}\n(blue: blade mode, green: disc mode; grey: operating range)", fontsize=10)
         ax.grid(alpha=0.3)
         fig.tight_layout(); fig.savefig(os.path.join(OUT, f"campbell_{name}.png"), dpi=130)
 

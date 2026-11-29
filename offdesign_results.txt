@@ -1,4 +1,4 @@
-OFF-DESIGN OPERATION — model jet (semi-empirical compressor map, CFD calibrated)
+OFF-DESIGN OPERATION: model jet (semi-empirical compressor map, CFD calibrated)
   Capacity areas (from design): turbine A_t = 8.59 cm², nozzle A5 = 15.57 cm² (cycle A5 16.08), peak η_c = 0.73
 
     N %      rpm   m kg/s  m/m_d   PR_c   η_c   TIT K   EGT K  fuel g/s thrust N    TSFC  surge %
@@ -16,7 +16,7 @@ OFF-DESIGN OPERATION — model jet (semi-empirical compressor map, CFD calibrate
      50    51735   0.0923  0.731  1.275 0.680     990     962      1.89     15.3   445.5      4.3
      45    46562   0.0748  0.658  1.214 0.659    1082    1059      1.76     11.2   568.5     -4.5
      40    41388   0.0557  0.552  1.160 0.624    1271    1253      1.66      7.4   800.6    -18.4
-     35  TIT > 1700 K — the engine cannot sustain itself at this speed, scan stopped
+     35  TIT > 1700 K: the engine cannot sustain itself at this speed, scan stopped
 
   Lowest TIT: 894 K at 70 % speed
   Lowest speed with TIT ≤ 1100 K: 45 %  (self-sustaining estimate; optimistic because η_t is assumed constant)

@@ -100,7 +100,7 @@ def main():
     out("   integration had balanced with the tip; 3D Euler (ngv3d.py): annulus capacity well below the requirement)")
 
     # ---------------- retwisted NGV (v5c): annulus-consistent exit angle
-    # The NGV flow path (r 19.5–31.0, 18.24 cm²) is 10 % smaller than the meanline turbine annulus (r 19.3–31.9,
+    # The NGV flow path (r 19.5-31.0, 18.24 cm²) is 10 % smaller than the meanline turbine annulus (r 19.3-31.9,
     # 20.27 cm²). Same mass flow and same swirl Cθ2 (turbine work) need an 11 % higher axial velocity at the NGV exit,
     # i.e. an exit flow angle of ≈ 61° instead of 64.3°.
     A_ngv_ann = math.pi * (0.031 ** 2 - 0.0195 ** 2)
@@ -120,7 +120,7 @@ def main():
     out(f"  throat o: hub {o5[0]:.3f}, mid {np.interp(25.25, rr, o5):.3f}, tip {o5[-1]:.3f} mm")
     out(f"  geometric throat area {A_d*1e4:.3f} cm² -> capacity {m_d:.4f} kg/s -> ratio {m_d/mg:.3f}")
 
-    # ---------------- rotor: 40 blades, hub/mid/tip sections, cx 7.6, t 1.0, passage r 20.0–31.9
+    # ---------------- rotor: 40 blades, hub/mid/tip sections, cx 7.6, t 1.0, passage r 20.0-31.9
     sec = [(19.0, 46.1, -51.7), (25.6, 37.3, -57.7), (31.9, 21.0, -64.9)]
     rr2 = np.linspace(20.0, 31.9, 41)
     o3 = []
@@ -142,8 +142,8 @@ def main():
     out("\nRotor (40 blades)")
     out(f"  throat o: hub {o3[0]:.3f}, mid {np.interp(25.6, rr2, o3):.3f}, tip {o3[-1]:.3f} mm")
     out(f"  geometric throat area {A_rot*1e4:.3f} cm²; relative total P {P02r/1e5:.3f} bar, T {T02r:.0f} K, exit p3 {p3/1e5:.3f} bar")
-    out(f"  capacity {m_rot:.4f} kg/s; required {mg:.4f} -> ratio {m_rot/mg:.3f} (excl. tip leakage, ~2–3 % more)")
-    out("  (this throat estimate is crude; the rotor section CFDs integrated over the span give ≈ −2 %)")
+    out(f"  capacity {m_rot:.4f} kg/s; required {mg:.4f} -> ratio {m_rot/mg:.3f} (excl. tip leakage, ~2-3 % more)")
+    out("  (this throat estimate is crude; the rotor section CFDs integrated over the span give ≈ -2 %)")
     with open(os.path.join(HERE, "turbine_throat.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 

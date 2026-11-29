@@ -1,4 +1,4 @@
-# TJ-100 — 100 N class model turbojet
+# TJ-100: 100 N class model turbojet
 
 Clean-sheet design of a model turbojet with a radial compressor, annular combustor and single-stage axial turbine:
 0D cycle → 1D meanline → CFD (SU2) → FEA and vibration → rotordynamics → manufacturing model with dimensioned drawings.
@@ -31,7 +31,7 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | Path | Content |
 |---|---|
 | [`WORK_SUMMARY.md`](WORK_SUMMARY.md) | Step-by-step log of the whole project (most complete document) |
-| [`design_review.html`](design_review.html) | Manufacturing-readiness design review (Rev D) — download and open in a browser |
+| [`design_review.html`](design_review.html) | Manufacturing-readiness design review (Rev D), download and open in a browser |
 | [`cad_v5/`](cad_v5) | **Current manufacturing model**: SolidWorks parts and assembly, `step/` (STEP AP214), `drawings/TJ-100_manufacturing_drawings.pdf` (20 A3 sheets) |
 | `cad_v2/` | STEP files and images of the v4 layout model (before the manufacturing redesign) |
 | `cad_wu/` | Whittle WU reconstruction (STEP, images) |
@@ -82,7 +82,7 @@ All code, comments, outputs, file names and documents are in English (only the S
   python -X utf8 manufacturing_drawings.py
   python -X utf8 saf_fuel.py
   ```
-- CFD runs take hours (compressor RANS ≈ 3–4 h on 10 cores).
+- CFD runs take hours (compressor RANS ≈ 3-4 h on 10 cores).
 
 ## Running on SAF
 
@@ -92,10 +92,10 @@ All code, comments, outputs, file names and documents are in English (only the S
 | at 100 % speed | Jet A-1 | 50/50 HEFA | HEFA 100 % | ATJ 100 % |
 |---|---|---|---|---|
 | Thrust (N) | 99.8 | 99.8 | 99.8 | 99.8 |
-| Fuel mass flow | ref. | −1.0 % | −2.0 % | −1.6 % |
+| Fuel mass flow | ref. | -1.0 % | -2.0 % | -1.6 % |
 | Fuel volume flow (pump) | 343 mL/min | +1.7 % | +3.5 % | +3.9 % |
 | TSFC (g/(N·h)) | 165.2 | 163.5 | 161.8 | 162.6 |
-| Life-cycle CO2 (CORSIA defaults, HEFA from used cooking oil) | ref. | ≈ −42 % | ≈ −84 % | feedstock dependent |
+| Life-cycle CO2 (CORSIA defaults, HEFA from used cooking oil) | ref. | ≈ -42 % | ≈ -84 % | feedstock dependent |
 
 - No geometry change is needed; TIT, EGT, surge margin and combustor equivalence ratios are practically unchanged.
 - Required: FKM/PTFE in the whole fuel path (low-aromatic fuel shrinks NBR seals), keep the 5 % oil premix
@@ -103,7 +103,7 @@ All code, comments, outputs, file names and documents are in English (only the S
 - Fuel properties are typical literature values; the test plan in `saf_results.txt` (Jet A-1 → 50/50 → 100 %) has to
   confirm them on the test stand.
 - Chemical kinetics (`combustor_crn.py`, n-dodecane/benzene surrogates with the real H/C ratio): combustion efficiency
-  97–98 % for all fuels, CO and lean blow-out margin unchanged, soot precursors (PAH) in the fuel-rich vaporiser-exit
+  97-98 % for all fuels, CO and lean blow-out margin unchanged, soot precursors (PAH) in the fuel-rich vaporiser-exit
   pockets drop from ≈ 17 ppm (Jet A-1) to ≈ 5 ppm (50/50) and ≈ 0 (neat paraffinic SAF).
 
 ## 3D-printed display model
@@ -129,11 +129,11 @@ are far beyond any printed plastic (PETG softens near 80 °C).
 
 - NGV capacity: the 3D Euler check (`ngv3d.py`) found a 20 % capacity deficit of the 70/71/73° NGV (annulus 10 % smaller
   than the meanline turbine annulus); the vanes were retwisted to 64/66/68° (Rev d, geometric throat +18 %). With a
-  radial-equilibrium outlet the 3D capacity is −1.0 … +0.2 % (inviscid); boundary-layer blockage is not included, so
+  radial-equilibrium outlet the 3D capacity is -1.0 … +0.2 % (inviscid); boundary-layer blockage is not included, so
   the capacity has to be confirmed by measured thrust, speed and EGT in the first test (`ngv_capacity_effect.py`).
-- The compressor RANS did not fully converge (mass-flow balance 2–7 %); efficiency is consistent at 0.72–0.74 over three
+- The compressor RANS did not fully converge (mass-flow balance 2-7 %); efficiency is consistent at 0.72-0.74 over three
   operating points.
-- O-ring bearing-mount stiffness is estimated (0.5–2×10⁶ N/m) and should be measured at assembly.
+- O-ring bearing-mount stiffness is estimated (0.5-2×10⁶ N/m) and should be measured at assembly.
 - No combustion CFD or full-engine 3D CFD; the combustor is checked with a chemical reactor network
   (`combustor_crn.py`) and the NGV with an inviscid 3D passage model.
 

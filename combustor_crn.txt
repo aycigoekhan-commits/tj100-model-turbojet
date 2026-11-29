@@ -1,4 +1,4 @@
-COMBUSTOR REACTOR NETWORK — TJ-100, Cantera 3.2.0, nDodecane_Reitz.yaml (100 species)
+COMBUSTOR REACTOR NETWORK: TJ-100, Cantera 3.2.0, nDodecane_Reitz.yaml (100 species)
   PZ/SZ/DZ air shares 30/20/50 %, effective volumes 50 %, fuel vaporised at 500 K; adiabatic, ideal mixing
 
   100 %      Jet A-1           done: exit 1081 K, η 98.17 %
@@ -50,12 +50,12 @@ COMBUSTOR REACTOR NETWORK — TJ-100, Cantera 3.2.0, nDodecane_Reitz.yaml (100 s
     ≥ 97.3 % for all fuels. The cycle value η_b = 0.90 is therefore dominated by
     mixing quality, evaporation and liner heat loss, not by chemistry; it stays a conservative assumption.
   - SAF vs Jet A-1: exit temperature, efficiency and CO are practically equal (CO 1366 vs 1449 ppm at 100 %, 1850 vs 1958 ppm at idle).
-  - Soot precursors in the fuel-rich pockets at the stick exits (PAH A2–A4) with the paraffinic SAF: < 1 % of
+  - Soot precursors in the fuel-rich pockets at the stick exits (PAH A2-A4) with the paraffinic SAF: < 1 % of
     the Jet A-1 value (C2H2 110 %): the aromatics of Jet A-1 are the main PAH source, consistent
     with the much lower soot of SAF in engine tests (indicator only, no soot model).
   - The adiabatic exit temperature is ~80 K above the cycle TIT because the cycle fuel flow contains η_b = 0.90
-    (heat loss, incomplete evaporation/mixing); the network itself burns 97–98 % of the fuel.
-  - CO is high (1400–2000 ppm) because the dilution air freezes CO oxidation — typical for small model-jet combustors.
+    (heat loss, incomplete evaporation/mixing); the network itself burns 97-98 % of the fuel.
+  - CO is high (1400-2000 ppm) because the dilution air freezes CO oxidation, typical for small model-jet combustors.
   - Lean blow-out: the primary zone still burns at the listed fuel fraction and goes out at the next 5 % step;
     the margin is the same for all fuels. The real limit is set by evaporation and mixing (test stand).
   - NO is very low (low pressure ratio, short hot residence time); the estimate is only an order of magnitude.

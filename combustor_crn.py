@@ -1,10 +1,10 @@
-"""Combustor chemical reactor network (CRN) — combustion efficiency, CO, lean blow-out and soot-precursor indicator,
+"""Combustor chemical reactor network (CRN): combustion efficiency, CO, lean blow-out and soot-precursor indicator,
 Jet A-1 vs SAF, at design speed and at idle (Cantera, skeletal n-dodecane mechanism nDodecane_Reitz.yaml).
 
-Network (TJ-100 annular combustor, combustor.py air split, liner r 18–46 mm):
-  PZ  primary zone      x 60–87 mm   vaporiser air 10 % + primary holes 15 % + cooling 5 %   well-stirred reactor (PSR)
-  SZ  secondary zone    x 87–117 mm  + secondary holes 15 % + cooling 5 %                     PSR
-  DZ  dilution zone     x 117–163 mm + dilution holes 45 % + cooling 5 %                     4 PSRs in series (≈ plug flow)
+Network (TJ-100 annular combustor, combustor.py air split, liner r 18-46 mm):
+  PZ  primary zone      x 60-87 mm   vaporiser air 10 % + primary holes 15 % + cooling 5 %   well-stirred reactor (PSR)
+  SZ  secondary zone    x 87-117 mm  + secondary holes 15 % + cooling 5 %                     PSR
+  DZ  dilution zone     x 117-163 mm + dilution holes 45 % + cooling 5 %                     4 PSRs in series (≈ plug flow)
   Only the recirculating core of each zone is assumed well mixed: effective volume = 50 % of the geometric volume.
 Fuel enters the primary zone fully vaporised (vaporiser sticks) at 500 K.
 Surrogates (same H/C ratio as the real fuels):
@@ -147,7 +147,7 @@ def main():
 
     def p(s=""):
         print(s, flush=True); out.append(s)
-    p("COMBUSTOR REACTOR NETWORK — TJ-100, Cantera " + ct.__version__ + ", " + MECH + f" ({gas.n_species} species)")
+    p("COMBUSTOR REACTOR NETWORK: TJ-100, Cantera " + ct.__version__ + ", " + MECH + f" ({gas.n_species} species)")
     p("  PZ/SZ/DZ air shares 30/20/50 %, effective volumes 50 %, fuel vaporised at 500 K; adiabatic, ideal mixing")
     p("")
     pts = {}
@@ -176,7 +176,7 @@ def main():
         T_in = c["T3"]
         eta = (T_ex - T_in) / (T_eq - T_in)
         Tpz, Ypz, taupz = res["PZ"]
-        # fuel-rich pocket at the vaporiser-stick exits (stick air 10 % + all fuel) — where soot forms
+        # fuel-rich pocket at the vaporiser-stick exits (stick air 10 % + all fuel), where soot forms
         # the stick jets entrain hot recirculated primary-zone gas (mass ratio R_RECIRC), otherwise φ 2.5 cannot burn
         Tr, Yr, mr = mix(gas, [((c["T3"], "o2:0.21, n2:0.79", False), 0.10 * c["m"]), ((T_FUEL, X, False), mf),
                                ((Tpz, Ypz, True), R_RECIRC * (0.10 * c["m"] + mf))], c["P"])
@@ -249,12 +249,12 @@ def main():
     p(f"  - SAF vs Jet A-1: exit temperature, efficiency and CO are practically equal (CO {h['co']:.0f} vs {j['co']:.0f} ppm"
       f" at 100 %, {hi['co']:.0f} vs {ji['co']:.0f} ppm at idle).")
     rat = h["pah"] / j["pah"] if j["pah"] > 0 else float("nan")
-    p(f"  - Soot precursors in the fuel-rich pockets at the stick exits (PAH A2–A4) with the paraffinic SAF: {'< 1' if rat < 0.01 else f'{rat*100:.0f}'} % of")
+    p(f"  - Soot precursors in the fuel-rich pockets at the stick exits (PAH A2-A4) with the paraffinic SAF: {'< 1' if rat < 0.01 else f'{rat*100:.0f}'} % of")
     p(f"    the Jet A-1 value (C2H2 {h['c2h2']/j['c2h2']*100:.0f} %): the aromatics of Jet A-1 are the main PAH source, consistent")
     p("    with the much lower soot of SAF in engine tests (indicator only, no soot model).")
     p("  - The adiabatic exit temperature is ~80 K above the cycle TIT because the cycle fuel flow contains η_b = 0.90")
-    p("    (heat loss, incomplete evaporation/mixing); the network itself burns 97–98 % of the fuel.")
-    p("  - CO is high (1400–2000 ppm) because the dilution air freezes CO oxidation — typical for small model-jet combustors.")
+    p("    (heat loss, incomplete evaporation/mixing); the network itself burns 97-98 % of the fuel.")
+    p("  - CO is high (1400-2000 ppm) because the dilution air freezes CO oxidation, typical for small model-jet combustors.")
     p("  - Lean blow-out: the primary zone still burns at the listed fuel fraction and goes out at the next 5 % step;")
     p("    the margin is the same for all fuels. The real limit is set by evaporation and mixing (test stand).")
     p("  - NO is very low (low pressure ratio, short hot residence time); the estimate is only an order of magnitude.")

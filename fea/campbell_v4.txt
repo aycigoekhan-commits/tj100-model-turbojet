@@ -10,9 +10,9 @@ Compressor impeller v4 (7075-T6)
     6       35.9k     35.9k     35.9k     35.9k     35.9k  disc
     7       40.9k     40.9k     41.0k     41.1k     41.1k  blade
     8       41.3k     41.3k     41.4k     41.5k     41.5k  disc
-  ! EO17 × mode 3: 58,379 rpm (56 %) — IN OPERATING RANGE
-  ! EO17 × mode 4: 79,673 rpm (77 %) — IN OPERATING RANGE
-  ! EO17 × mode 5: 83,853 rpm (81 %) — IN OPERATING RANGE
+  ! EO17 × mode 3: 58,379 rpm (56 %), IN OPERATING RANGE
+  ! EO17 × mode 4: 79,673 rpm (77 %), IN OPERATING RANGE
+  ! EO17 × mode 5: 83,853 rpm (81 %), IN OPERATING RANGE
   EO1   at design speed    1.7 kHz; nearest mode 1    8.2 kHz (margin +377 %)
   EO2   at design speed    3.4 kHz; nearest mode 1    8.2 kHz (margin +139 %)
   EO3   at design speed    5.2 kHz; nearest mode 1    8.2 kHz (margin +59 %)
@@ -29,14 +29,14 @@ Turbine (Inconel 713C), v4 stator layout
     6       45.6k     45.7k     46.0k     46.3k     46.4k  blade
     7       55.1k     55.2k     55.3k     55.6k     55.6k  blade
     8       61.3k     61.3k     61.3k     61.3k     61.3k  blade
-  ! EO5 × mode 1: 95,767 rpm (93 %) — IN OPERATING RANGE
-  ! EO15 × mode 2: 54,825 rpm (53 %) — IN OPERATING RANGE
-  ! EO15 × mode 3: 66,309 rpm (64 %) — IN OPERATING RANGE
-  ! EO15 × mode 4: 75,091 rpm (73 %) — IN OPERATING RANGE
-  ! EO21 × mode 2: 39,086 rpm (38 %) — edge of range
-  ! EO21 × mode 3: 47,235 rpm (46 %) — IN OPERATING RANGE
-  ! EO21 × mode 4: 53,487 rpm (52 %) — IN OPERATING RANGE
-  ! EO21 × mode 5: 94,457 rpm (91 %) — IN OPERATING RANGE
+  ! EO5 × mode 1: 95,767 rpm (93 %), IN OPERATING RANGE
+  ! EO15 × mode 2: 54,825 rpm (53 %), IN OPERATING RANGE
+  ! EO15 × mode 3: 66,309 rpm (64 %), IN OPERATING RANGE
+  ! EO15 × mode 4: 75,091 rpm (73 %), IN OPERATING RANGE
+  ! EO21 × mode 2: 39,086 rpm (38 %), edge of range
+  ! EO21 × mode 3: 47,235 rpm (46 %), IN OPERATING RANGE
+  ! EO21 × mode 4: 53,487 rpm (52 %), IN OPERATING RANGE
+  ! EO21 × mode 5: 94,457 rpm (91 %), IN OPERATING RANGE
   EO1   at design speed    1.7 kHz; nearest mode 1    8.0 kHz (margin +365 %)
   EO2   at design speed    3.4 kHz; nearest mode 1    8.0 kHz (margin +132 %)
   EO3   at design speed    5.2 kHz; nearest mode 1    8.0 kHz (margin +55 %)

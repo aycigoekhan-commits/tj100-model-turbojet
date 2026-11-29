@@ -1,4 +1,4 @@
-"""SAF (sustainable aviation fuel) assessment — what changes when the TJ-100 runs on SAF instead of Jet A-1.
+"""SAF (sustainable aviation fuel) assessment: what changes when the TJ-100 runs on SAF instead of Jet A-1.
 
 Fuels compared (typical literature values; for a real test take the values from the batch certificate of analysis):
   Jet A-1            fossil kerosene (ASTM D1655), reference
@@ -102,7 +102,7 @@ def main():
             p(f"  {lab:<34}" + "".join(f"{v:>{w}}" for v in vals))
         p("")
 
-    p("SAF ASSESSMENT — TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry")
+    p("SAF ASSESSMENT: TJ-100 model turbojet (Jet A-1 vs SAF), same engine geometry")
     p("=" * (36 + w * len(names)))
     p("1. Fuel properties (typical values; use the batch certificate for a real test)")
     for n, F in FUELS.items():
@@ -146,7 +146,7 @@ def main():
         ("TSFC (g/(N·h))", [f"{des[n]['TSFC']:.1f}" for n in names]),
         ("TSFC change", [rel(des[n]["TSFC"], des[REF]["TSFC"]) for n in names]),
     ])
-    p(f"  b) operating line, same geometry, η_c peak {od.ETA_PK} (offdesign.py) — ECU holds the speed")
+    p(f"  b) operating line, same geometry, η_c peak {od.ETA_PK} (offdesign.py), ECU holds the speed")
     for lab, op in ((f"100 % ({od.N0:.0f} rpm)", op100), (f"idle {od.IDLE_PCT} % ({od.N0*od.IDLE_PCT/100:.0f} rpm)", opidle)):
         table(lab, [
             ("thrust (N)", [f"{op[n]['F']:.1f}" for n in names]),
@@ -185,11 +185,11 @@ def main():
     dphi = (opidle["HEFA-SPK 100 %"]["f"] / FUELS["HEFA-SPK 100 %"]["fst"]) / (opidle[REF]["f"] / FUELS[REF]["fst"]) - 1
     p(f"  - Equivalence ratios are practically unchanged ({dphi*100:+.1f} % at idle): SAF needs ~2 % less fuel mass, but its")
     p("    higher hydrogen content also needs ~2 % more air per kg fuel (heat released per kg of air is nearly the same).")
-    p("    Primary zone stays near stoichiometric (φ ≈ 1.0–1.07); lean blow-out margin is unchanged in this model.")
+    p("    Primary zone stays near stoichiometric (φ ≈ 1.0-1.07); lean blow-out margin is unchanged in this model.")
     p("    Check on the test stand: lowest stable speed with each fuel.")
     p("  - Paraffinic SAF burns with far fewer soot particles (no aromatics): less carbon on the liner, the vaporiser")
     p("    sticks and the turbine; flame radiation to the liner walls is lower, so liner temperatures fall slightly.")
-    p("  - Boiling range is similar (T10 165–178 °C vs 170 °C), so vaporisation in the sticks is unchanged. HEFA ends")
+    p("  - Boiling range is similar (T10 165-178 °C vs 170 °C), so vaporisation in the sticks is unchanged. HEFA ends")
     p("    a little higher (FBP ~270 °C): watch for carbon deposits at the stick exits after the first runs.")
     p("  - The hole sizes of combustor.py do not need to change; air split and geometry are fuel-independent.")
     p("")
@@ -201,7 +201,7 @@ def main():
         v = op100[n]["mf"] / FUELS[n]["rho"]
         p(f"  {n:<18} pump volume flow at 100 %: {v*6e4:6.1f} mL/min ({rel(v, v0)}), "
           f"oil delivered with {OIL_VOL*100:.0f} % premix: {v*6e4*OIL_VOL:5.2f} mL/min")
-    p("  - Volume flow rises only ~3–4 % with neat SAF: the gear pump and the ECU pump-voltage range are sufficient.")
+    p("  - Volume flow rises only ~3-4 % with neat SAF: the gear pump and the ECU pump-voltage range are sufficient.")
     p("    The ECU holds the speed in closed loop; only the open-loop start ramp and the acceleration limit (pump")
     p("    voltage vs. speed) need a new calibration run, otherwise starts and accelerations are ~3 % leaner.")
     p("  - Seals: low-aromatic fuel makes nitrile (NBR) seals shrink and leak, especially after they had swollen in")
@@ -210,7 +210,7 @@ def main():
     p("  - Lubricity: neat paraffinic SAF has noticeably poorer lubricity than Jet A-1 (no sulphur/polar compounds).")
     p("    The 5 % turbine-oil premix (synthetic ester, MIL-PRF-23699 type) restores it for the pump gears and the")
     p("    bearings. Keep 5 %; do not reduce the oil share with SAF.")
-    p("  - Miscibility check before the first run: mix the oil and the SAF in a glass jar, keep it 24 h at 0–5 °C and")
+    p("  - Miscibility check before the first run: mix the oil and the SAF in a glass jar, keep it 24 h at 0-5 °C and")
     p("    look for haze or separation.")
     p("  - Electrical conductivity of neat SAF is very low: ground the tank and the refuelling can when transferring fuel.")
     p("  - Approval context: ASTM D7566 currently allows up to 50 % SAF in aviation turbine fuel; 100 % SAF is in")

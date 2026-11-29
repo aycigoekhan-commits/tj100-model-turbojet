@@ -5,6 +5,6 @@
   Exit (relative) flow angle β3 (0.5 cx down)                 64.4°  64.3°
   Deviation (from metal 73.0°)                               -8.6°  
   Passage mass flow (per unit height)                0.99 kg/(s·m)  0.89
-  Total-pressure loss coefficient Y                          0.050  typical 0.05–0.15
+  Total-pressure loss coefficient Y                          0.050  typical 0.05-0.15
   Outlet static pressure                                 1.717 bar  1.717 (boundary condition)
   Max. Mach                                                   0.86  

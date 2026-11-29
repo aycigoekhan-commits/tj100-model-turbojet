@@ -17,7 +17,7 @@ def main():
 
     def p(s=""):
         print(s); out.append(s)
-    p("NGV CAPACITY SENSITIVITY — engine re-matched with reduced turbine capacity (offdesign.py, η_c peak 0.73)")
+    p("NGV CAPACITY SENSITIVITY: engine re-matched with reduced turbine capacity (offdesign.py, η_c peak 0.73)")
     p(f"  {'A_t factor':>10}{'speed':>8}{'m kg/s':>9}{'PR_c':>7}{'TIT K':>7}{'EGT K':>7}{'thrust N':>10}{'surge %':>9}")
     at0 = od.AT
     res = {}

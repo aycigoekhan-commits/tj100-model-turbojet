@@ -10,17 +10,17 @@ Turbine v5 (Inconel 713C), final stator layout
     6       45.7k     45.8k     46.0k     46.4k     46.4k  blade
     7       55.2k     55.3k     55.4k     55.7k     55.8k  blade
     8       61.3k     61.3k     61.3k     61.3k     61.3k  blade
-  ! EO6 × mode 1: 79,071 rpm (76 %) — IN OPERATING RANGE
-  ! EO22 × mode 2: 37,321 rpm (36 %) — edge of range
-  ! EO22 × mode 3: 45,079 rpm (44 %) — IN OPERATING RANGE
-  ! EO22 × mode 4: 51,070 rpm (49 %) — IN OPERATING RANGE
-  ! EO22 × mode 5: 90,143 rpm (87 %) — IN OPERATING RANGE
-  ! EO23 × mode 3: 43,107 rpm (42 %) — IN OPERATING RANGE
-  ! EO23 × mode 4: 48,837 rpm (47 %) — IN OPERATING RANGE
-  ! EO23 × mode 5: 86,194 rpm (83 %) — IN OPERATING RANGE
-  ! EO24 × mode 3: 41,300 rpm (40 %) — edge of range
-  ! EO24 × mode 4: 46,790 rpm (45 %) — IN OPERATING RANGE
-  ! EO24 × mode 5: 82,576 rpm (80 %) — IN OPERATING RANGE
+  ! EO6 × mode 1: 79,071 rpm (76 %), IN OPERATING RANGE
+  ! EO22 × mode 2: 37,321 rpm (36 %), edge of range
+  ! EO22 × mode 3: 45,079 rpm (44 %), IN OPERATING RANGE
+  ! EO22 × mode 4: 51,070 rpm (49 %), IN OPERATING RANGE
+  ! EO22 × mode 5: 90,143 rpm (87 %), IN OPERATING RANGE
+  ! EO23 × mode 3: 43,107 rpm (42 %), IN OPERATING RANGE
+  ! EO23 × mode 4: 48,837 rpm (47 %), IN OPERATING RANGE
+  ! EO23 × mode 5: 86,194 rpm (83 %), IN OPERATING RANGE
+  ! EO24 × mode 3: 41,300 rpm (40 %), edge of range
+  ! EO24 × mode 4: 46,790 rpm (45 %), IN OPERATING RANGE
+  ! EO24 × mode 5: 82,576 rpm (80 %), IN OPERATING RANGE
   EO1   at design speed    1.7 kHz; nearest mode 1    8.0 kHz (margin +365 %)
   EO2   at design speed    3.4 kHz; nearest mode 1    8.0 kHz (margin +133 %)
   EO3   at design speed    5.2 kHz; nearest mode 1    8.0 kHz (margin +55 %)

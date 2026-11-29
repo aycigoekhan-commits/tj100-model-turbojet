@@ -175,7 +175,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
     <article class="finding ok">
       <div class="head"><span class="id">B4</span><h3>Impeller bore stress</h3><span class="chip ok">Closed</span></div>
       <dl>
-        <dt>Done</dt><dd>5 mm hub boss added behind the impeller, front bearing moved 5 mm aft (x 50.5–57.5). FEA repeated (158 k elements).</dd>
+        <dt>Done</dt><dd>5 mm hub boss added behind the impeller, front bearing moved 5 mm aft (x 50.5-57.5). FEA repeated (158 k elements).</dd>
         <dt>Result</dt><dd>Peak bore stress 397 → <b>261 MPa</b>, 99.5 % value 284 → 200 MPa. Safety factor to yield 1.3 → <b>1.93</b>; 1.59 at 110 % speed; 1.34 in a 120 % spin test (no yield). Rotordynamics repeated with the new bearing position: bending critical 126 %.</dd>
       </dl>
     </article>
@@ -183,7 +183,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
       <div class="head"><span class="id">B5</span><h3>O-ring bearing mounts</h3><span class="chip ok">Closed</span></div>
       <dl>
         <dt>Done</dt><dd>Tunnel changed to stainless steel (AISI 321). Seats Ø22.1 (50 µm radial clearance to the bearing), two O-ring grooves Ø23.7×1.4 per seat (22×1 FKM, 15 % squeeze), DIN 472 circlip grooves, 20 N wave-spring preload on the rear bearing.</dd>
-        <dt>Calculation</dt><dd>For stiffness 0.5–3×10⁶ N/m: rigid-body criticals 14–35 % (passed during start), bending critical 125–128 %. The shaft must stay a welded tube: a solid shaft drops the bending critical to 106 %.</dd>
+        <dt>Calculation</dt><dd>For stiffness 0.5-3×10⁶ N/m: rigid-body criticals 14-35 % (passed during start), bending critical 125-128 %. The shaft must stay a welded tube: a solid shaft drops the bending critical to 106 %.</dd>
       </dl>
     </article>
     <article class="finding ok">
@@ -203,7 +203,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
       <div class="head"><span class="id">B8</span><h3>Tip-clearance chain and centring</h3><span class="chip ok">Closed</span></div>
       <dl>
         <dt>Done</dt><dd>Axial datum: the diffuser vane tips bear on the cover front wall. Radial: tunnel front pilot → diffuser bore (H7/g6) → arm ends R51.6 → cover sleeve (H7/g6), total ≤ 0.05 mm.</dd>
-        <dt>Calculation</dt><dd>Worst-case chain ±0.18 mm (0.22–0.58 mm without a shim). A 0.30–0.70 mm shim set adjusts it to 0.40 ± 0.03 mm at assembly; the measuring method is on the drawing.</dd>
+        <dt>Calculation</dt><dd>Worst-case chain ±0.18 mm (0.22-0.58 mm without a shim). A 0.30-0.70 mm shim set adjusts it to 0.40 ± 0.03 mm at assembly; the measuring method is on the drawing.</dd>
       </dl>
     </article>
   </div>
@@ -240,21 +240,21 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
       <div class="head"><span class="id">N2</span><h3>Idle speed 60 % → 67 %</h3><span class="chip warn">Operation</span></div>
       <dl>
         <dt>Finding</dt><dd>The hub boss shifted the impeller modes: diffuser-vane excitation EO17 crosses mode 3 at 62 %, close to the former 60 % idle. Other crossings at 77 % and 81 %.</dd>
-        <dt>Decision</dt><dd>Idle <b>67 % (69 300 rpm)</b>, surge margin ≈ 18 %. No continuous running at 59–65 % and 74–84 % (dwell-free bands in the ECU); pass through only.</dd>
+        <dt>Decision</dt><dd>Idle <b>67 % (69 300 rpm)</b>, surge margin ≈ 18 %. No continuous running at 59-65 % and 74-84 % (dwell-free bands in the ECU); pass through only.</dd>
       </dl>
     </article>
     <article class="finding ok">
       <div class="head"><span class="id">N3</span><h3>NGV under-turned the flow</h3><span class="chip ok">Closed</span></div>
       <dl>
         <dt>Finding</dt><dd>The NGV had never been analysed with CFD. Throat geometry gave o/s = 0.58 (target cos 64.3° ≈ 0.43). 2D RANS confirmed: 23 vanes of 5.2 mm chord turned the flow to <b>52.5°</b> instead of 64.3° and passed 36 % too much mass flow. The turbine would have produced too little work for the engine to reach its design point.</dd>
-        <dt>Fix</dt><dd>Vane count kept at 23 (Campbell constraint). Axial chord 5.2 → <b>8.0 mm</b>, twisted vanes with metal exit angles 70° / 71° / 73° (hub / mid / tip). RANS: flow 65.1° / 64.6° / 64.4°, total capacity 1.4 % below target, loss Y 0.05–0.08. NGV moved 3 mm forward; combustor and sockets shortened.</dd>
+        <dt>Fix</dt><dd>Vane count kept at 23 (Campbell constraint). Axial chord 5.2 → <b>8.0 mm</b>, twisted vanes with metal exit angles 70° / 71° / 73° (hub / mid / tip). RANS: flow 65.1° / 64.6° / 64.4°, total capacity 1.4 % below target, loss Y 0.05-0.08. NGV moved 3 mm forward; combustor and sockets shortened.</dd>
       </dl>
     </article>
     <article class="finding ok">
       <div class="head"><span class="id">N4</span><h3>EO12 resonance in the turbine</h3><span class="chip ok">Closed</span></div>
       <dl>
         <dt>Finding</dt><dd>Turbine Campbell repeated with the final stator layout. The 12 inner-liner cooling holes (EO12) crossed blade mode 2 at 66 % (idle) and came within 9 % of mode 4 at design speed.</dd>
-        <dt>Fix</dt><dd>Inner rows 22 × Ø1.4 (same total area). All stationary excitations ≥ 12 % away at design speed, no crossing in the 62–72 % band.</dd>
+        <dt>Fix</dt><dd>Inner rows 22 × Ø1.4 (same total area). All stationary excitations ≥ 12 % away at design speed, no crossing in the 62-72 % band.</dd>
       </dl>
     </article>
     <article class="finding ok">
@@ -266,14 +266,14 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
     <article class="finding ok">
       <div class="head"><span class="id">N6</span><h3>NGV capacity deficit (3D)</h3><span class="chip ok">Closed</span></div>
       <dl>
-        <dt>Finding</dt><dd>3D Euler of one NGV passage: the 70/71/73° NGV passed only 0.206 kg/s (−20 %). The 2D sections had hidden it (hub choked at 79 %, balanced by the tip in the span integration). Root cause: the NGV annulus (r 19.5–31.0) is 10 % smaller than the meanline turbine annulus, so the design swirl needs an exit flow angle of ≈ 61°, not 64.3°. Unfixed, −15 % capacity would leave only ≈ 6 % surge margin at idle.</dd>
-        <dt>Fix</dt><dd>Vanes retwisted to <b>64 / 66 / 68°</b> (NGV Rev d, after an intermediate Rev c 66/67/69° that was still −3…−4 % short): geometric throat 8.03 → 9.48 cm² (+5.1 % vs requirement); 3D Euler with radial-equilibrium outlet −1.0 … +0.2 % instead of −20 %, exit angle 60.7° (target ≈ 61°), rotor incidence ≈ −6…−7° (tolerable). CAD, STEP, drawing sheet 12 and dashboard updated. Confirm with measured thrust/EGT in the first run (boundary-layer blockage not modelled).</dd>
+        <dt>Finding</dt><dd>3D Euler of one NGV passage: the 70/71/73° NGV passed only 0.206 kg/s (-20 %). The 2D sections had hidden it (hub choked at 79 %, balanced by the tip in the span integration). Root cause: the NGV annulus (r 19.5-31.0) is 10 % smaller than the meanline turbine annulus, so the design swirl needs an exit flow angle of ≈ 61°, not 64.3°. Unfixed, -15 % capacity would leave only ≈ 6 % surge margin at idle.</dd>
+        <dt>Fix</dt><dd>Vanes retwisted to <b>64 / 66 / 68°</b> (NGV Rev d, after an intermediate Rev c 66/67/69° that was still -3…-4 % short): geometric throat 8.03 → 9.48 cm² (+5.1 % vs requirement); 3D Euler with radial-equilibrium outlet -1.0 … +0.2 % instead of -20 %, exit angle 60.7° (target ≈ 61°), rotor incidence ≈ -6…-7° (tolerable). CAD, STEP, drawing sheet 12 and dashboard updated. Confirm with measured thrust/EGT in the first run (boundary-layer blockage not modelled).</dd>
       </dl>
     </article>
     <article class="finding ok">
       <div class="head"><span class="id">N7</span><h3>Combustor chemistry and SAF</h3><span class="chip ok">Checked</span></div>
       <dl>
-        <dt>Result</dt><dd>Reactor network (Cantera): kinetic combustion efficiency 98 % (100 %) / 97 % (idle), CO 1400–2000 ppm (frozen by dilution), primary-zone blow-out margin ≥ 30 % fuel. SAF (HEFA/ATJ, 50/50 blend): no geometry change, thrust unchanged, fuel volume +3.5 %, PAH soot precursors ≈ 0; FKM/PTFE in the fuel path, keep 5 % oil, recalibrate the ECU start ramp.</dd>
+        <dt>Result</dt><dd>Reactor network (Cantera): kinetic combustion efficiency 98 % (100 %) / 97 % (idle), CO 1400-2000 ppm (frozen by dilution), primary-zone blow-out margin ≥ 30 % fuel. SAF (HEFA/ATJ, 50/50 blend): no geometry change, thrust unchanged, fuel volume +3.5 %, PAH soot precursors ≈ 0; FKM/PTFE in the fuel path, keep 5 % oil, recalibrate the ECU start ramp.</dd>
       </dl>
     </article>
   </div>
@@ -290,7 +290,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
         <tr><td>Pilots</td><td class="num">Ø27.4 H7/g6, Ø103.2 H7/g6</td><td>Centring the shroud to the rotor</td></tr>
         <tr><td>Shroud contour / blade tip</td><td class="num">profile 0.05 / 0.03</td><td>0.40 mm tip clearance</td></tr>
         <tr><td>Tip clearance (assembly)</td><td class="num">0.40 ± 0.03 (shim)</td><td>η_c ≈ 0.73</td></tr>
-        <tr><td>Turbine tip / shroud ring</td><td class="num">Ø63.8 −0.02 / Ø65.0 +0.03</td><td>0.6 mm tip clearance</td></tr>
+        <tr><td>Turbine tip / shroud ring</td><td class="num">Ø63.8 -0.02 / Ø65.0 +0.03</td><td>0.6 mm tip clearance</td></tr>
         <tr><td>Balance</td><td class="num">G2.5: impeller ≤ 0.026, turbine ≤ 0.030 g·mm</td><td>103 470 rpm</td></tr>
       </tbody>
     </table>
@@ -303,7 +303,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
   <ol class="steps">
     <li><b>Part inspection:</b> dimensional check (CMM preferred), dye penetrant on impeller and turbine, X-ray of a cast turbine.</li>
     <li><b>Spin test:</b> impeller and turbine separately at 120 % (124 000 rpm) in a containment pit; measure diameters before and after.</li>
-    <li><b>O-ring stiffness:</b> 20 N radial load on the bearing, deflection by dial gauge; expected 10–40 µm (k 0.5–2×10⁶ N/m), limit 3×10⁶.</li>
+    <li><b>O-ring stiffness:</b> 20 N radial load on the bearing, deflection by dial gauge; expected 10-40 µm (k 0.5-2×10⁶ N/m), limit 3×10⁶.</li>
     <li><b>Tip-clearance setting</b> (shim selection) and <b>assembled-rotor balancing</b> (two planes, G2.5).</li>
     <li><b>Cold motoring</b> to 30 % (starter), vibration and bearing temperature; the rigid-body critical near 20 % should be passed with damping.</li>
     <li><b>Ignition and run-up:</b> propane → kerosene, idle 67 %; steps 70 % → 90 % → 100 %; no dwelling in the dwell-free bands. Record thrust, fuel flow and EGT.</li>
@@ -324,7 +324,7 @@ footer { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--ru
         <tr><td>Compressor</td><td class="num">PR 2.47 · η 0.73</td><td>Meanline, 3D Euler, hex RANS</td></tr>
         <tr><td>Performance</td><td class="num">≈ 100 N @ 1000 K · TSFC 166 g/(N·h)</td><td>Off-design matching (η_c 0.73)</td></tr>
         <tr><td>NGV (Rev d)</td><td class="num">64/66/68° · throat 9.48 cm² (+5.1 %)</td><td>Throat geometry, 3D Euler passage</td></tr>
-        <tr><td>Combustor</td><td class="num">Kinetic η 97–98 % · PZ blow-out margin ≥ 30 % fuel</td><td>Cantera reactor network</td></tr>
+        <tr><td>Combustor</td><td class="num">Kinetic η 97-98 % · PZ blow-out margin ≥ 30 % fuel</td><td>Cantera reactor network</td></tr>
         <tr><td>SAF</td><td class="num">No geometry change · fuel volume +3.5 %</td><td>Cycle + off-design + kinetics</td></tr>
         <tr><td>Turbine vibration</td><td class="num">Stationary excitations ≥ 12 % away</td><td>Campbell, final stator layout</td></tr>
         <tr><td>Impeller strength</td><td class="num">SF 1.93 (yield)</td><td>FEA, with hub boss</td></tr>
