@@ -110,7 +110,7 @@ All code, comments, outputs, file names and documents are in English (only the S
 
 ![TJ-100 print and assembly simulation (2x speed)](print_v5/TJ-100_print_simulation_preview.gif)
 
-**Live interactive simulation:** https://raw.githack.com/aycigoekhan-commits/tj100-model-turbojet/main/print_v5/viewer/index.html (served from this repository by raw.githack.com; confirm its one-time notice with *Open the page*)
+**Live interactive simulation:** https://aycigoekhan-commits.github.io/tj100-model-turbojet/print_v5/viewer/
 
 A 1:1 PETG display and teaching model of CAD v5. **It is not a running engine**: turbine inlet 1000 K and 103,470 rpm
 are far beyond any printed plastic (PETG softens near 80 °C).
@@ -128,7 +128,7 @@ are far beyond any printed plastic (PETG softens near 80 °C).
   ```
   python -m http.server 8765 --directory print_v5
   ```
-  and open http://localhost:8765/viewer/ (the same layout works on GitHub Pages). `viewer/index.html?capture=1&w=1920&h=1080` is the deterministic frame mode used to render the video.
+  and open http://localhost:8765/viewer/ (GitHub Pages serves the same layout). `viewer/index.html?capture=1&w=1920&h=1080` is the deterministic frame mode used to render the video.
 
 ## Known limitations
 
