@@ -37,6 +37,7 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | `cad_wu/` | Whittle WU reconstruction (STEP, images) |
 | `cfd/` | CFD result summaries, solver configs and plots (raw meshes/solutions not included) |
 | `fea/` | Stress and Campbell results |
+| [`print_v5/`](print_v5) | **3D-printed display model**: `stl/` (14 printable parts), `print_plan.txt`, and an interactive print and assembly simulation in `viewer/` |
 
 ### Scripts
 
@@ -61,6 +62,8 @@ Also includes a reconstruction of the historical **Power Jets Whittle WU (1937)*
 | `build_turbojet_v5.ps1` + `sw_lib.ps1` | CAD v5 via SolidWorks COM automation (PowerShell) |
 | `build_turbojet.ps1` | v4 layout model (cad_v2) |
 | `build_wu.ps1` | Whittle WU CAD |
+| `export_stl.ps1` | STL export of the printable v5 parts via SolidWorks COM → `print_v5/stl/` |
+| `print_plan.py` | Built-in slicing model: print orientation, supports, layers, filament and time per part → `print_v5/print_plan.txt`, `print_v5/viewer/parts.json` |
 | `dashboard.py`, `package_for_github.py` | design dashboard image, repository packaging |
 
 All code, comments, outputs, file names and documents are in English (only the SolidWorks material names come from the Turkish-language SolidWorks material library).
@@ -102,6 +105,25 @@ All code, comments, outputs, file names and documents are in English (only the S
 - Chemical kinetics (`combustor_crn.py`, n-dodecane/benzene surrogates with the real H/C ratio): combustion efficiency
   97–98 % for all fuels, CO and lean blow-out margin unchanged, soot precursors (PAH) in the fuel-rich vaporiser-exit
   pockets drop from ≈ 17 ppm (Jet A-1) to ≈ 5 ppm (50/50) and ≈ 0 (neat paraffinic SAF).
+
+## 3D-printed display model
+
+A 1:1 PETG display and teaching model of CAD v5. **It is not a running engine**: turbine inlet 1000 K and 103,470 rpm
+are far beyond any printed plastic (PETG softens near 80 °C).
+
+- `export_stl.ps1` writes 14 parts as fine binary STL in millimetres (`print_v5/stl/`). Shaft, bearings, circlips,
+  glow plug and fuel lines are bought parts; the two 0.5 mm shims (`Front_Shim`, `Rear_Spacer`) are metal shims.
+- `print_plan.py` stands every part on its engine axis (least support), slices it at 0.2 mm (3 walls, 20 % gyroid)
+  and estimates filament and time: **≈ 311 g PETG, ≈ 9 h, 3 plates** on a 250 × 210 mm bed
+  ([`print_v5/print_plan.txt`](print_v5/print_plan.txt)). A real slicer will differ by about ±15 %; slice the STLs in
+  PrusaSlicer / Bambu Studio / Cura before printing.
+- **Simulation** (`print_v5/viewer/index.html`, three.js): the plates print layer by layer (hot layer, nozzle, time and
+  filament counters), then the parts leave the bed and assemble into the engine, with a section view and a spinning
+  rotor. It loads `parts.json` and the STLs, so serve the folder instead of opening the file directly:
+  ```
+  python -m http.server 8765 --directory print_v5
+  ```
+  and open http://localhost:8765/viewer/ (the same layout works on GitHub Pages).
 
 ## Known limitations
 

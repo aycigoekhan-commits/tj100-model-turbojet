@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TJ-100 · 3D print simulation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg: #15161a; --panel: rgba(24,25,30,0.88); --ink: #ecebe6; --dim: #9a9890; --accent: #ff8a3d; --ok: #8fd16a; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  #c { position: fixed; inset: 0; display: block; }
+  .hud { position: fixed; left: 16px; top: 16px; width: 330px; background: var(--panel); border: 1px solid #2c2d33; border-radius: 10px; padding: 14px 16px; backdrop-filter: blur(6px); }
+  .hud h1 { margin: 0 0 2px; font-size: 17px; letter-spacing: .02em; }
+  .hud .sub { color: var(--dim); font-size: 12px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed #2a2b31; font-variant-numeric: tabular-nums; }
+  .row span:first-child { color: var(--dim); }
+  .bar { height: 6px; background: #2a2b31; border-radius: 3px; margin: 10px 0 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff8a3d, #ffc069); }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  button { background: #26272e; color: var(--ink); border: 1px solid #3a3b43; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  button.on { background: var(--accent); border-color: var(--accent); color: #1a1a1a; font-weight: 600; }
+  .list { position: fixed; right: 16px; top: 16px; width: 300px; max-height: calc(100% - 32px); overflow: auto; background: var(--panel); border: 1px solid #2c2d33; border-radius: 10px; padding: 12px 14px; font-size: 12.5px; }
+  .list h2 { margin: 0 0 6px; font-size: 13px; color: var(--dim); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .p { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .p b { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .p.done { color: var(--ok); } .p.now { color: var(--accent); font-weight: 600; } .p.skip { color: #6d6b65; }
+  .note { position: fixed; left: 16px; bottom: 14px; max-width: 620px; color: var(--dim); font-size: 12px; background: var(--panel); padding: 8px 12px; border-radius: 8px; border: 1px solid #2c2d33; }
+  #err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 40px; color: #ffb4a0; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <h1>TJ-100 · 3D print simulation</h1>
+  <div class="sub">PETG · 0.4 mm nozzle · 0.2 mm layers · 3 walls · 20 % gyroid · 250×210 mm bed</div>
+  <div class="row"><span>Stage</span><span id="stage">loading</span></div>
+  <div class="row"><span>Plate</span><span id="plate">–</span></div>
+  <div class="row"><span>Layer</span><span id="layer">–</span></div>
+  <div class="row"><span>Print time</span><span id="time">–</span></div>
+  <div class="row"><span>Filament</span><span id="fil">–</span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="btns">
+    <button id="play" class="on">Pause</button>
+    <button data-speed="1">1×</button><button data-speed="4" class="on">4×</button><button data-speed="16">16×</button>
+    <button id="asm">Go to assembly</button><button id="cut">Section</button><button id="restart">Restart</button>
+  </div>
+</div>
+<div class="list"><h2>Parts</h2><div id="parts"></div></div>
+<div class="note">Display and teaching model: a printed TJ-100 does not run (turbine inlet 1000 K, 103,470 rpm; PETG softens near 80 °C). Shaft, bearings, shims and glow plug are bought parts. Times and grams are estimates from the built-in slicing model (±15 % against a real slicer).</div>
+<div id="err"></div>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = (id) => document.getElementById(id);
+const fail = (m) => { $('err').style.display = 'flex'; $('err').textContent = m; };
+window.addEventListener('error', (e) => fail('Error: ' + e.message));
+
+const data = await (await fetch('parts.json')).json();
+const SKIP = new Set(['Front_Shim', 'Rear_Spacer']);          // 0.5 mm: bought as metal shims
+const COLORS = { Compressor_Impeller: 0xffb347, Turbine: 0xff7a3d, Spinner_Nut: 0xffd27a, Rear_Nut: 0xffd27a,
+  Combustor: 0xd9653b, NGV_Stator: 0xe8894f, Nozzle: 0x9aa3ad, Tail_Cone: 0xb8c0c8, Shaft_Tunnel: 0x7f8a96,
+  Outer_Casing: 0xc9ced4, Compressor_Cover: 0x8fb0c9, Diffuser: 0x6f93b0 };
+const BED = [250, 210], GAP = 8;
+
+// renderer, scene (Z up, millimetres)
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
+renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15161a);
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+const camera = new THREE.PerspectiveCamera(35, 1, 1, 5000); camera.up.set(0, 0, 1); camera.position.set(330, -470, 360);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 0, 50); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2622, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(200, -250, 400); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.6; Object.assign(key.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, far: 1500 }); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffc8a0, 0.8); rim.position.set(-300, 200, 150); scene.add(rim);
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+// the printer: a textured bed and a hot end
+const bedTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#23252b'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#30333b'; g.lineWidth = 2;
+  for (let i = 0; i <= 512; i += 512 / 25) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke(); }
+  return new THREE.CanvasTexture(c); })();
+const bed = new THREE.Mesh(new THREE.BoxGeometry(BED[0] + 16, BED[1] + 16, 4), new THREE.MeshStandardMaterial({ map: bedTex, roughness: 0.8, metalness: 0.2 }));
+bed.position.z = -2; bed.receiveShadow = true; scene.add(bed);
+const head = new THREE.Group();
+const block = new THREE.Mesh(new THREE.BoxGeometry(28, 22, 18), new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.5 })); block.position.z = 16;
+const nozzle = new THREE.Mesh(new THREE.ConeGeometry(3.2, 7, 24), new THREE.MeshStandardMaterial({ color: 0xc9a25a, metalness: 0.9, roughness: 0.3 }));
+nozzle.rotation.x = -Math.PI / 2; nozzle.position.z = 3.5; head.add(block, nozzle);
+const glow = new THREE.PointLight(0xff7a2a, 30, 60); glow.position.z = 2; head.add(glow); scene.add(head);
+const gantry = new THREE.Mesh(new THREE.BoxGeometry(BED[0] + 60, 10, 10), new THREE.MeshStandardMaterial({ color: 0x3a3d45, metalness: 0.6, roughness: 0.4 })); scene.add(gantry);
+
+// plates: shelf packing of the printed footprints
+const todo = data.parts.filter((p) => !SKIP.has(p.name)).sort((a, b) => b.size[1] - a.size[1] || b.size[0] - a.size[0]);
+const plates = []; let plate = null, x = 0, y = 0, rowH = 0;
+for (const p of todo) {
+  const w = p.size[0], h = p.size[1];
+  if (!plate || x + w > BED[0]) { y += rowH + (plate ? GAP : 0); x = 0; rowH = 0; }
+  if (!plate || y + h > BED[1]) { plate = []; plates.push(plate); x = 0; y = 0; rowH = 0; }
+  p.slot = [x + w / 2 - BED[0] / 2, y + h / 2 - BED[1] / 2]; p.plate = plates.length - 1; plate.push(p);
+  x += w + GAP; rowH = Math.max(rowH, h);
+}
+
+// parts: one geometry, centred on the engine axis; a printed pose and an assembled pose
+const loader = new STLLoader(); const X0 = 120;            // assembled engine centred near x = 120 mm in CAD
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), hotLo = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hotHi = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const cutPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+await Promise.all(data.parts.map(async (p) => {
+  const g = await loader.loadAsync(p.file); g.computeBoundingBox();
+  const bb = g.boundingBox, xm = (bb.min.x + bb.max.x) / 2;
+  g.translate(-xm, -p.axis[0], -p.axis[1]); g.computeVertexNormals();
+  p.geo = g; p.xmid = xm;
+  const col = COLORS[p.name] ?? 0xbbbbbb;
+  p.mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.55, metalness: 0.05, clippingPlanes: [clip], clipShadows: true, side: THREE.DoubleSide });
+  p.hot = new THREE.MeshStandardMaterial({ color: 0xffa060, emissive: 0xff5a10, emissiveIntensity: 1.6, clippingPlanes: [hotLo, hotHi], side: THREE.DoubleSide });
+  p.mesh = new THREE.Mesh(g, p.mat); p.mesh.castShadow = p.mesh.receiveShadow = true;
+  p.hotMesh = new THREE.Mesh(g, p.hot); p.mesh.add(p.hotMesh);
+  // printed pose: R maps the engine axis X onto Z; then the part sits on the bed at its slot
+  const R = p.R, m = new THREE.Matrix4().set(R[0][0], R[0][1], R[0][2], 0, R[1][0], R[1][1], R[1][2], 0, R[2][0], R[2][1], R[2][2], 0, 0, 0, 0, 1);
+  p.qPrint = new THREE.Quaternion().setFromRotationMatrix(m);
+  const box = new THREE.Box3().setFromObject(new THREE.Mesh(g)).applyMatrix4(m);
+  p.posPrint = new THREE.Vector3((p.slot?.[0] ?? 0), (p.slot?.[1] ?? 0), -box.min.z);
+  p.qAsm = new THREE.Quaternion(); p.posAsm = new THREE.Vector3(xm - X0, 0, 160);
+  p.mesh.visible = false; scene.add(p.mesh);
+}));
+
+// part list
+const list = $('parts');
+for (const p of data.parts) {
+  const d = document.createElement('div'); d.className = 'p' + (SKIP.has(p.name) ? ' skip' : '');
+  const name = p.name.replace(/_/g, ' ');
+  d.innerHTML = `<b style="background:#${(COLORS[p.name] ?? 0xbbbbbb).toString(16).padStart(6, '0')}"></b><span>${name}${SKIP.has(p.name) ? ' (metal shim)' : ''}</span><span>${SKIP.has(p.name) ? '' : `${p.grams.toFixed(0)} g · ${fmtMin(p.minutes)}`}</span>`;
+  p.row = d; list.appendChild(d);
+}
+function fmtMin(m) { const h = Math.floor(m / 60), mm = Math.round(m % 60); return h ? `${h} h ${String(mm).padStart(2, '0')} min` : `${mm} min`; }
+
+// timeline: each plate prints all its parts layer by layer; real minutes mapped to seconds at 1× (1 h = 20 s)
+const plateInfo = plates.map((pl) => ({ parts: pl, minutes: pl.reduce((s, p) => s + p.minutes, 0), height: Math.max(...pl.map((p) => p.size[2])), grams: pl.reduce((s, p) => s + p.grams, 0) }));
+const totalMin = plateInfo.reduce((s, q) => s + q.minutes, 0), totalG = plateInfo.reduce((s, q) => s + q.grams, 0);
+let speed = 4, playing = true, simMin = 0, mode = 'print', asmT = 0, cut = false;
+const SEC_PER_MIN = 20 / 60;
+
+function heightAt(info, min) {           // the bed fills by extruded volume: map elapsed minutes to height with the area profile
+  const prof = info.prof ??= (() => { const H = info.height, n = 200, a = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) { const z = (i + 0.5) / n * H; for (const p of info.parts) { const k = p.z.findIndex((zz) => zz >= z); if (k >= 0 && z <= p.size[2]) a[i + 1] += 40 + p.area[k]; } a[i + 1] += a[i]; } return a; })();
+  const f = Math.min(1, min / info.minutes) * prof[prof.length - 1]; let i = 0; while (i < prof.length - 1 && prof[i + 1] < f) i++;
+  const seg = prof[i + 1] - prof[i]; return ((i + (seg > 0 ? (f - prof[i]) / seg : 0)) / (prof.length - 1)) * info.height;
+}
+
+function setPlate(k) { for (const p of data.parts) { if (SKIP.has(p.name)) continue; const on = p.plate === k; p.mesh.visible = on; if (on) { p.mesh.position.copy(p.posPrint); p.mesh.quaternion.copy(p.qPrint); } } }
+let shownPlate = -1;
+
+function update(dt) {
+  if (mode === 'print') {
+    if (playing) simMin += dt / SEC_PER_MIN * speed;
+    if (simMin >= totalMin) { simMin = totalMin; startAssembly(); return; }
+    let k = 0, acc = 0; while (k < plateInfo.length - 1 && acc + plateInfo[k].minutes <= simMin) acc += plateInfo[k++].minutes;
+    const info = plateInfo[k], local = simMin - acc, h = heightAt(info, local);
+    if (k !== shownPlate) { setPlate(k); shownPlate = k; }
+    clip.constant = h; hotHi.constant = h; hotLo.constant = -(h - 0.8);
+    // the hot end traces the parts that still have a section at this height
+    const active = info.parts.filter((p) => p.size[2] > h);
+    const t = performance.now() / 1000 * speed;
+    if (active.length) {
+      const p = active[Math.floor(t * 0.7) % active.length], ang = t * 6, r = Math.max(4, p.size[0] / 2 * (0.55 + 0.4 * Math.abs(Math.sin(t * 1.3))));
+      head.position.set(p.posPrint.x + Math.cos(ang) * r, p.posPrint.y + Math.sin(ang) * r, h + 0.3);
+    } else head.position.z = h + 20;
+    gantry.position.set(0, head.position.y, head.position.z + 22);
+    glow.intensity = active.length ? 25 + 10 * Math.sin(t * 20) : 0;
+    const layers = Math.round(h / data.layer), maxL = Math.round(info.height / data.layer);
+    $('stage').textContent = 'Printing';
+    $('plate').textContent = `${k + 1} / ${plateInfo.length} · ${info.parts.map((p) => p.name.replace(/_/g, ' ')).join(', ')}`;
+    $('layer').textContent = `${layers} / ${maxL} · ${h.toFixed(1)} mm`;
+    $('time').textContent = `${fmtMin(simMin)} / ${fmtMin(totalMin)}`;
+    $('fil').textContent = `${(totalG * simMin / totalMin).toFixed(0)} g / ${totalG.toFixed(0)} g`;
+    $('prog').style.width = (simMin / totalMin * 100).toFixed(1) + '%';
+    for (const p of data.parts) { if (SKIP.has(p.name)) continue; p.row.className = 'p' + (p.plate < k || (p.plate === k && p.size[2] <= h) ? ' done' : p.plate === k ? ' now' : ''); }
+  } else {
+    asmT = Math.min(1, asmT + dt * 0.25 * Math.max(1, speed / 4));
+    for (const [i, p] of data.parts.entries()) {
+      const s = THREE.MathUtils.smoothstep(asmT * 1.6 - i * 0.04, 0, 1);
+      const explode = (1 - THREE.MathUtils.smoothstep(asmT, 0.55, 1)) * (p.xmid - 120) * 0.9;
+      p.mesh.position.lerpVectors(p.posPrint, p.posAsm.clone().add(new THREE.Vector3(explode, 0, 0)), s);
+      p.mesh.quaternion.slerpQuaternions(p.qPrint, p.qAsm, s);
+      if (['Compressor_Impeller', 'Turbine', 'Spinner_Nut', 'Rear_Nut'].includes(p.name) && asmT >= 1) p.mesh.rotateX(dt * 2.5);
+    }
+    $('stage').textContent = asmT < 1 ? 'Assembly' : 'Assembled · rotor spinning';
+    $('time').textContent = `${fmtMin(totalMin)} printing · ${plateInfo.length} plates`;
+    $('prog').style.width = '100%';
+  }
+}
+
+function startAssembly() {
+  mode = 'asm'; asmT = 0; head.visible = gantry.visible = false;
+  for (const p of data.parts) {
+    p.mesh.visible = true; p.mat.clippingPlanes = cut ? [cutPlane] : []; p.hotMesh.visible = false;
+    if (SKIP.has(p.name)) { p.posPrint = p.posAsm.clone().add(new THREE.Vector3(0, 0, 120)); p.qPrint = new THREE.Quaternion(); }
+    p.row.className = 'p' + (SKIP.has(p.name) ? ' skip' : ' done');
+  }
+  controls.target.set(0, 0, 150); camera.position.set(240, -470, 330);
+  $('plate').textContent = 'All printed'; $('layer').textContent = '–'; $('fil').textContent = `${totalG.toFixed(0)} g PETG`;
+}
+function restart() {
+  mode = 'print'; simMin = 0; shownPlate = -1; head.visible = gantry.visible = true;
+  for (const p of data.parts) { p.mat.clippingPlanes = [clip]; p.hotMesh.visible = true; p.mesh.visible = false; }
+  controls.target.set(0, 0, 50); camera.position.set(330, -470, 360);
+}
+
+$('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; e.target.classList.toggle('on', playing); };
+document.querySelectorAll('[data-speed]').forEach((b) => b.onclick = () => { speed = +b.dataset.speed; document.querySelectorAll('[data-speed]').forEach((x) => x.classList.toggle('on', x === b)); });
+$('asm').onclick = () => { simMin = totalMin; startAssembly(); };
+$('cut').onclick = (e) => { cut = !cut; e.target.classList.toggle('on', cut); if (mode === 'asm') for (const p of data.parts) p.mat.clippingPlanes = cut ? [cutPlane] : []; };
+$('restart').onclick = restart;
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => { const dt = Math.min(0.05, clock.getDelta()); update(dt); controls.update(); renderer.render(scene, camera); });
+window.SIM = { data, plates: plateInfo, totalMin, totalG };
+</script>
+</body>
+</html>

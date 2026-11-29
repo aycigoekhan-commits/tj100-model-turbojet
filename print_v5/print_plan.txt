@@ -1,0 +1,22 @@
+TJ-100 3D PRINT PLAN: display / teaching model, PETG, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % gyroid
+NOT a running engine: TIT 1000 K and 103 470 rpm are far beyond any printed plastic.
+
+part                        size (as printed) mm  orient  support mm2  layers       g      m     time  fits
+Combustor                 92.8 x   92.8 x  120.2      +X         7020     601    55.9  18.29    1h37  yes
+Compressor_Cover         109.2 x  109.2 x   50.4      +X         6961     252    60.1  19.67    1h28  yes
+Compressor_Impeller       66.0 x   66.0 x   32.0      +X         3204     160    30.6  10.03    0h46  yes
+Diffuser                 103.2 x  103.2 x   14.9      +X         7849      74    22.5   7.35    0h32  yes
+Front_Shim                13.0 x   13.0 x    0.5      +X            0       2     0.0   0.01    0h00  yes
+NGV_Stator                70.0 x   70.0 x   25.0      -X         2221     125    23.2   7.61    0h35  yes
+Nozzle                    71.6 x   71.6 x   43.1      +X           11     216     8.7   2.85    0h20  yes
+Outer_Casing             110.8 x  110.8 x  140.5      +X         6168     702    55.4  18.14    1h40  yes
+Rear_Nut                  13.0 x   13.0 x    6.0      +X            0      30     0.6   0.21    0h02  yes
+Rear_Spacer               13.0 x   13.0 x    0.5      +X            0       2     0.0   0.01    0h00  yes
+Shaft_Tunnel              39.9 x   40.0 x  136.0      -X         1318     680    29.3   9.58    1h06  yes
+Spinner_Nut               15.6 x   15.6 x   17.5      +X            0      87     1.9   0.62    0h06  yes
+Tail_Cone                 58.4 x   52.7 x   40.5      +X          391     202     4.5   1.47    0h14  yes
+Turbine                   64.1 x   64.1 x   14.0      +X         1582      70    18.5   6.06    0h26  yes
+
+TOTAL                                                                               311.3 101.91    8h55
+
+Estimates from a built-in slicer model (section area and contour length per layer); a real slicer will differ by about 15 %.
